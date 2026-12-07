@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Régates — Yacht Club du Lavandou</title>
+  <meta name="description" content="Challenge de la Baie 2026-2027 : calendrier des manches, avis de course, instructions de course, parcours, règlement et inscriptions.">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="preload" href="assets/fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="conteneur">
+      <a class="marque" href="index.html">
+        <img src="assets/img/logo.png" alt="" width="58" height="58">
+        <span>Yacht Club du Lavandou</span>
+      </a>
+      <button class="nav-bouton" aria-expanded="false" aria-controls="navigation">
+        <span class="sr-only">Menu</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav" id="navigation" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="regates.html" aria-current="page">Régates</a></li>
+          <li><a href="adherer.html">Adhérer</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="bandeau">
+      <img src="assets/img/flotte.jpg" alt="" width="2000" height="1129">
+      <div class="conteneur"><h1>Régates</h1></div>
+    </section>
+
+    <section class="section" id="documents">
+      <div class="conteneur">
+        <span class="surtitre">Documents de course</span>
+        <h2>À télécharger</h2>
+        <div class="documents">
+          <a class="document" href="assets/docs/avis-de-course.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 13h6M9 17h6"/></svg>
+            <span>Avis de course <small>PDF</small></span>
+          </a>
+          <a class="document" href="assets/docs/instructions-de-course.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 13h6M9 17h6"/></svg>
+            <span>Instructions de course <small>PDF</small></span>
+          </a>
+          <a class="document" href="assets/docs/parcours.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 13h6M9 17h6"/></svg>
+            <span>Parcours <small>PDF</small></span>
+          </a>
+          <a class="document" href="assets/docs/reglement-regates.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 13h6M9 17h6"/></svg>
+            <span>Règlement des régates <small>PDF</small></span>
+          </a>
+          <a class="document" href="assets/docs/tutoriel-inscription.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5M9 13h6M9 17h6"/></svg>
+            <span>Tutoriel d'inscription <small>PDF</small></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section sable" id="calendrier">
+      <div class="conteneur challenge">
+        <aside class="affiche">
+          <img src="assets/img/affiche-challenge.jpg" alt="Affiche du Challenge de la Baie 2026-2027, Le Lavandou – Bormes-les-Mimosas" width="1000" height="1441" loading="lazy">
+          <p>Organisé par le Yacht Club du Lavandou, l'École de Voile Municipale du Lavandou et le Club de Voile de Bormes.</p>
+        </aside>
+        <div>
+          <span class="surtitre">Calendrier</span>
+          <h2>Challenge de la Baie 2026-2027</h2>
+          <p class="texte-doux">Les inscriptions se font en ligne pour chaque manche, avant la date limite indiquée.</p>
+          <!-- La liste est générée à partir de assets/js/regates.js : c'est là qu'on modifie les manches. -->
+          <ol class="manches" id="liste-manches">
+            <li><noscript>Activez JavaScript pour afficher le calendrier, ou consultez l'avis de course ci-dessus.</noscript></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <div class="pied-grille">
+        <div>
+          <div class="marque-pied">
+            <img src="assets/img/logo.png" alt="" width="64" height="64" loading="lazy">
+            <span>Yacht Club<br>du Lavandou</span>
+          </div>
+          <p>Avenue de la Grande Plage, 83980 Le Lavandou<br>
+            <a href="tel:+33494710962">04 94 71 09 62</a> · <a href="mailto:info@yclavandou.com">info@yclavandou.com</a></p>
+          <div class="reseaux">
+            <a href="https://www.facebook.com/YachtclubLavandou/" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3V14h2.8v8h3.4Z"/></svg>
+            </a>
+            <a href="https://www.youtube.com/channel/UCy7ONifkKb8_cWLWgjub7Mg" target="_blank" rel="noopener" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.75 15V9l5.75 3-5.75 3Z"/></svg>
+            </a>
+            <!-- Instagram : ajouter ici le lien du compte du club quand il existe. -->
+          </div>
+        </div>
+        <div>
+          <h2>Le site</h2>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="regates.html">Régates</a></li>
+            <li><a href="adherer.html">Adhérer</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Informations</h2>
+          <ul>
+            <li><a href="mentions-legales.html">Mentions légales</a></li>
+            <li><a href="mentions-legales.html#confidentialite">Confidentialité</a></li>
+            <li><a href="mentions-legales.html#cookies">Cookies</a></li>
+            <li><a href="mentions-legales.html#conditions">Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pied-bas">
+        <span>© <span data-annee>2026</span> Yacht Club du Lavandou</span>
+        <span>Association loi 1901</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/regates.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

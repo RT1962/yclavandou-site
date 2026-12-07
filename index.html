@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yacht Club du Lavandou — La mer, passionnément</title>
+  <meta name="description" content="Le Yacht Club du Lavandou réunit les passionnés de mer et de voile autour de régates, voyages, défis et sorties familiales. Adhésion 2026, Challenge de la Baie, apéro du vendredi.">
+  <meta property="og:title" content="Yacht Club du Lavandou">
+  <meta property="og:description" content="La mer, passionnément. Régates, voyages, défis et sorties familiales au Lavandou.">
+  <meta property="og:image" content="assets/img/hero.jpg">
+  <meta property="og:locale" content="fr_FR">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="preload" href="assets/fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <header class="entete">
+    <div class="conteneur">
+      <a class="marque" href="index.html">
+        <img src="assets/img/logo.png" alt="" width="58" height="58">
+        <span>Yacht Club du Lavandou</span>
+      </a>
+      <button class="nav-bouton" aria-expanded="false" aria-controls="navigation">
+        <span class="sr-only">Menu</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <nav class="nav" id="navigation" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html" aria-current="page">Accueil</a></li>
+          <li><a href="regates.html">Régates</a></li>
+          <li><a href="adherer.html">Adhérer</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="heros">
+      <img src="assets/img/hero.jpg" alt="" width="2000" height="1040" fetchpriority="high">
+      <div class="conteneur">
+        <a class="pastille" href="adherer.html">Adhésion 2026</a>
+        <h1>La mer,<br>passionnément</h1>
+        <p class="accroche">Pour les amoureux de la voile</p>
+      </div>
+    </section>
+
+    <section class="section" id="club">
+      <div class="conteneur deux-colonnes">
+        <div>
+          <span class="surtitre">Depuis 2015</span>
+          <h2>Notre Yacht Club</h2>
+          <p class="texte-large">La vocation du Y.C.L est de réunir les passionnés de la mer et de la voile en toute convivialité autour de projets de régates, de voyages, de défis ou encore de sorties familiales.</p>
+          <p>Le Yacht Club du Lavandou est né en 2015, fort d'une double volonté&nbsp;: municipale et associative, pour créer une structure pouvant animer toute l'année les quais, le plan d'eau ainsi que le large par de nombreuses manifestations nautiques de tous niveaux, comblant ainsi le chaînon manquant au sein des associations déjà en place.</p>
+        </div>
+        <img class="photo" src="assets/img/voiliers.jpg" alt="Deux voiliers au près dans la baie du Lavandou" width="768" height="1024" loading="lazy">
+      </div>
+    </section>
+
+    <section class="section ecume" id="adherer">
+      <div class="conteneur deux-colonnes inverse">
+        <img class="photo" style="aspect-ratio:16/10" src="assets/img/flotte.jpg" alt="Flotte de voiliers sous spi" width="2000" height="1129" loading="lazy">
+        <div>
+          <span class="surtitre">Rejoignez-nous</span>
+          <h2>Adhérer</h2>
+          <p>Le Yacht Club du Lavandou est un club de voile convivial et dynamique situé au Lavandou. Nous sommes passionnés par la mer et la voile, et nous réunissons nos membres autour de projets de voyages, de régates, de défis ou encore de sorties familiales. Nous avons pour objectif de créer une communauté forte et engagée, qui partage des valeurs de respect, de solidarité et d'enthousiasme.</p>
+          <p>Le Y.C.L aura plaisir à vous accueillir parmi ses membres pour vivre l'aventure à terre et en mer&nbsp;!</p>
+          <a class="bouton rouge" href="adherer.html">Tarifs et adhésion 2026</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="evenements">
+      <div class="conteneur">
+        <span class="surtitre">Agenda</span>
+        <h2>Prochains événements</h2>
+        <div class="grille-cartes">
+          <article class="carte">
+            <img class="carte-media entier" src="assets/img/apero.jpg" alt="Apéro du vendredi au club" width="640" height="640" loading="lazy">
+            <div class="carte-corps">
+              <span class="surtitre">Tous les vendredis</span>
+              <h3>Apéro du Vendredi</h3>
+              <p class="meta"><strong>18h30</strong> — Le Lavandou</p>
+            </div>
+          </article>
+          <!-- La carte ci-dessous est remplie automatiquement à partir de assets/js/regates.js -->
+          <article class="carte" id="prochaine-manche"></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section sable" id="partenaires">
+      <div class="conteneur deux-colonnes">
+        <div>
+          <span class="surtitre">Partenariats</span>
+          <h2>Devenir partenaire</h2>
+          <p>Le Yacht Club du Lavandou est à la recherche de partenaires pour soutenir ses projets de voyages, de régates, de défis et de sorties familiales. Si vous souhaitez devenir partenaire du club, écrivez-nous&nbsp;!</p>
+        </div>
+        <div>
+          <a class="bouton" href="mailto:yclavandou@gmail.com?subject=Partenariat%20Yacht%20Club%20du%20Lavandou">yclavandou@gmail.com</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="conteneur deux-colonnes inverse" style="align-items:start">
+        <div>
+          <span class="surtitre">Une question&nbsp;?</span>
+          <h2>Contactez-nous</h2>
+          <address class="coordonnees">
+            <strong>Yacht Club du Lavandou</strong><br>
+            Avenue de la Grande Plage<br>
+            83980 Le Lavandou, France<br>
+            Tél.&nbsp;: <a href="tel:+33494710962">04 94 71 09 62</a><br>
+            E-mail&nbsp;: <a href="mailto:info@yclavandou.com">info@yclavandou.com</a>
+          </address>
+        </div>
+        <!--
+          Formulaire : par défaut, il ouvre la messagerie du visiteur.
+          Pour recevoir les messages directement, créer un formulaire gratuit
+          sur https://formspree.io et coller son adresse dans data-endpoint.
+        -->
+        <form class="formulaire" id="formulaire-contact" data-endpoint="" data-destinataire="info@yclavandou.com" novalidate>
+          <div>
+            <label for="prenom">Prénom</label>
+            <input id="prenom" name="prenom" autocomplete="given-name" required>
+          </div>
+          <div>
+            <label for="nom">Nom</label>
+            <input id="nom" name="nom" autocomplete="family-name" required>
+          </div>
+          <div class="plein">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="plein">
+            <label for="message">Votre message</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <input class="piege" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="plein">
+            <button class="bouton" type="submit">Envoyer</button>
+          </div>
+          <p class="formulaire-statut plein" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <div class="pied-grille">
+        <div>
+          <div class="marque-pied">
+            <img src="assets/img/logo.png" alt="" width="64" height="64" loading="lazy">
+            <span>Yacht Club<br>du Lavandou</span>
+          </div>
+          <p>Avenue de la Grande Plage, 83980 Le Lavandou<br>
+            <a href="tel:+33494710962">04 94 71 09 62</a> · <a href="mailto:info@yclavandou.com">info@yclavandou.com</a></p>
+          <div class="reseaux">
+            <a href="https://www.facebook.com/YachtclubLavandou/" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3V14h2.8v8h3.4Z"/></svg>
+            </a>
+            <a href="https://www.youtube.com/channel/UCy7ONifkKb8_cWLWgjub7Mg" target="_blank" rel="noopener" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.75 15V9l5.75 3-5.75 3Z"/></svg>
+            </a>
+            <!-- Instagram : ajouter ici le lien du compte du club quand il existe. -->
+          </div>
+        </div>
+        <div>
+          <h2>Le site</h2>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="regates.html">Régates</a></li>
+            <li><a href="adherer.html">Adhérer</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Informations</h2>
+          <ul>
+            <li><a href="mentions-legales.html">Mentions légales</a></li>
+            <li><a href="mentions-legales.html#confidentialite">Confidentialité</a></li>
+            <li><a href="mentions-legales.html#cookies">Cookies</a></li>
+            <li><a href="mentions-legales.html#conditions">Conditions</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pied-bas">
+        <span>© <span data-annee>2026</span> Yacht Club du Lavandou</span>
+        <span>Association loi 1901</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/regates.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>
