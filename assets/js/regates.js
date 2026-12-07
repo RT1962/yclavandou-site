@@ -77,7 +77,7 @@ var PAR_DEFAUT = {
   var prochaine = manches.filter(function (m) { return !m.passee; })[0] || null;
 
   function boutons() {
-    return '<a class="bouton petit rouge" href="' + echapper(CHALLENGE.inscription) + '" target="_blank" rel="noopener">S\u2019inscrire</a>';
+    return '<a class="bouton petit rouge" href="' + echapper(CHALLENGE.inscription) + '" target="_blank" rel="noopener" data-nvi>S\u2019inscrire</a>';
   }
 
   function carteManche(m) {

@@ -28,6 +28,33 @@
     });
   });
 
+  /* Boutons « S'inscrire » : le site NVI met quelques secondes à répondre.
+     Au clic, le bouton affiche « Ouverture du site NVI » avec une roue,
+     et un second clic pendant ce temps n'ouvre pas un deuxième onglet. */
+  var enCours = [];
+  function retablir(a) {
+    if (!a.hasAttribute("data-texte")) return;
+    a.textContent = a.getAttribute("data-texte");
+    a.removeAttribute("data-texte");
+    a.classList.remove("chargement");
+    a.removeAttribute("aria-busy");
+  }
+  function retablirTout() { enCours.forEach(retablir); enCours = []; }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[data-nvi]");
+    if (!a) return;
+    if (a.classList.contains("chargement")) { e.preventDefault(); return; }
+    a.setAttribute("data-texte", a.textContent);
+    a.classList.add("chargement");
+    a.setAttribute("aria-busy", "true");
+    a.innerHTML = '<span class="roue" aria-hidden="true"></span>Ouverture du site NVI';
+    enCours.push(a);
+    setTimeout(function () { retablir(a); }, 8000);
+  });
+  /* Retour sur notre onglet (ou page restaurée par « Précédent ») : on remet le bouton. */
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) setTimeout(retablirTout, 600); });
+  window.addEventListener("pageshow", retablirTout);
+
   /* Formulaire de contact
      Le message est transmis par FormSubmit (adresse dans data-endpoint).
      En cas de succès : le formulaire est remis à zéro et une fenêtre

@@ -149,6 +149,15 @@ p { margin: 0 0 1em; }
 .bouton.contour { background: transparent; color: var(--bleu); border-color: var(--bleu); }
 .bouton.contour:hover { background: var(--bleu); color: #fff; }
 .bouton.petit { padding: .5rem 1rem; font-size: .9rem; }
+.bouton.chargement { cursor: progress; transform: none; }
+.bouton.rouge.chargement { background: #c9262a; }
+.roue {
+  width: 1em; height: 1em; flex: none; border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .35); border-top-color: #fff;
+  animation: tourner .8s linear infinite;
+}
+@keyframes tourner { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .roue { animation-duration: 2.4s; } }
 .bouton[aria-disabled="true"] {
   background: var(--sable); color: var(--texte-doux); border-color: var(--bord);
   cursor: default; transform: none;
