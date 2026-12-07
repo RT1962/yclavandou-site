@@ -6,6 +6,7 @@
    - limite      : date limite d'inscription, au format AAAA-MM-JJ
 
    Chaque manche affiche un seul bouton : « S'inscrire ».
+   Il disparaît automatiquement le lendemain de la manche.
 
    Les manches passées s'affichent automatiquement en grisé,
    et la prochaine manche est mise en avant (aussi sur l'accueil).
@@ -105,7 +106,7 @@ var PAR_DEFAUT = {
             "<dt>Premier départ</dt><dd>" + echapper(m.depart) + "</dd>" +
             "<dt>Inscription</dt><dd>" + limite + "</dd>" +
           "</dl>" +
-          '<div class="actions">' + boutons() + "</div>" +
+          (m.passee ? "" : '<div class="actions">' + boutons() + "</div>") +
         "</div>" +
       "</li>"
     );
