@@ -11,7 +11,7 @@
   <meta property="og:locale" content="fr_FR">
   <link rel="icon" href="favicon.png" type="image/png">
   <link rel="preload" href="assets/fonts/oswald-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
 </head>
 <body>
   <a class="lien-evitement" href="#contenu">Aller au contenu</a>
@@ -98,7 +98,7 @@
           <p>Le Yacht Club du Lavandou est à la recherche de partenaires pour soutenir ses projets de voyages, de régates, de défis et de sorties familiales. Si vous souhaitez devenir partenaire du club, écrivez-nous&nbsp;!</p>
         </div>
         <div>
-          <a class="bouton" href="mailto:yclavandou@gmail.com?subject=Partenariat%20Yacht%20Club%20du%20Lavandou">yclavandou@gmail.com</a>
+          <a class="bouton" href="#contact">Nous contacter</a>
         </div>
       </div>
     </section>
@@ -113,15 +113,18 @@
             Avenue de la Grande Plage<br>
             83980 Le Lavandou, France<br>
             Tél.&nbsp;: <a href="tel:+33494710962">04 94 71 09 62</a><br>
-            E-mail&nbsp;: <a href="mailto:info@yclavandou.com">info@yclavandou.com</a>
+            E-mail&nbsp;: <a href="mailto:info@yclavandou.com">info@yclavandou.com</a> <button class="copier" type="button" data-copier="info@yclavandou.com">Copier</button>
           </address>
         </div>
         <!--
-          Formulaire : par défaut, il ouvre la messagerie du visiteur.
-          Pour recevoir les messages directement, créer un formulaire gratuit
-          sur https://formspree.io et coller son adresse dans data-endpoint.
+          Formulaire : les messages sont transmis par le service gratuit FormSubmit
+          (https://formsubmit.co) à l'adresse indiquée dans data-endpoint.
+          Au tout premier envoi, FormSubmit envoie un e-mail d'activation à cette
+          adresse : il faut cliquer sur « Activate Form » une seule fois.
         -->
-        <form class="formulaire" id="formulaire-contact" data-endpoint="" data-destinataire="info@yclavandou.com" novalidate>
+        <form class="formulaire" id="formulaire-contact" data-endpoint="https://formsubmit.co/ajax/info@yclavandou.com" data-destinataire="info@yclavandou.com">
+          <input type="hidden" name="_subject" value="Nouveau message depuis le site yclavandou.com">
+          <input type="hidden" name="_template" value="table">
           <div>
             <label for="prenom">Prénom</label>
             <input id="prenom" name="prenom" autocomplete="given-name" required>
@@ -138,7 +141,7 @@
             <label for="message">Votre message</label>
             <textarea id="message" name="message" required></textarea>
           </div>
-          <input class="piege" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input class="piege" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="plein">
             <button class="bouton" type="submit">Envoyer</button>
           </div>
@@ -146,6 +149,13 @@
         </form>
       </div>
     </section>
+
+    <dialog class="merci" id="merci" aria-labelledby="merci-titre">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12.5 2.8 2.8L16.5 9"/></svg>
+      <h2 id="merci-titre">Merci&nbsp;!</h2>
+      <p>Votre message a bien été envoyé au Yacht Club du Lavandou. Nous vous répondrons dans les meilleurs délais.</p>
+      <form method="dialog"><button class="bouton" autofocus>Fermer</button></form>
+    </dialog>
   </main>
 
   <footer class="pied">
@@ -194,7 +204,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/regates.js"></script>
-  <script src="assets/js/site.js"></script>
+  <script src="assets/js/regates.js?v=3"></script>
+  <script src="assets/js/site.js?v=3"></script>
 </body>
 </html>

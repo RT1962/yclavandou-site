@@ -29,39 +29,55 @@
   });
 
   /* Formulaire de contact
-     - Si data-endpoint est rempli (ex. https://formspree.io/f/xxxxxx),
-       le message est envoyé directement par ce service.
-     - Sinon, la messagerie du visiteur s'ouvre avec le message pré-rempli. */
+     Le message est transmis par FormSubmit (adresse dans data-endpoint).
+     En cas de succès : le formulaire est remis à zéro et une fenêtre
+     de remerciement s'affiche. */
   var form = document.getElementById("formulaire-contact");
   if (form) {
     var statut = form.querySelector(".formulaire-statut");
+    var bouton = form.querySelector('button[type="submit"]');
+    var merci = document.getElementById("merci");
+    var destinataire = form.getAttribute("data-destinataire");
+
+    function afficherMerci() {
+      if (merci && typeof merci.showModal === "function") {
+        merci.showModal();
+      } else {
+        statut.className = "formulaire-statut ok";
+        statut.textContent = "Merci ! Votre message a bien été envoyé.";
+      }
+    }
+    function afficherErreur() {
+      statut.className = "formulaire-statut erreur";
+      statut.textContent = "L'envoi a échoué. Réessayez dans un instant, ou écrivez-nous directement à " + destinataire + ".";
+    }
+
+    if (merci) {
+      merci.addEventListener("click", function (e) { if (e.target === merci) merci.close(); });
+    }
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      if (form.querySelector('[name="_gotcha"]').value) return; // anti-spam
+      if (form.querySelector('[name="_honey"]').value) return; // robot : on ignore
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+
       var d = new FormData(form);
-      var endpoint = form.getAttribute("data-endpoint");
-
-      if (!endpoint) {
-        var sujet = "Message du site — " + d.get("prenom") + " " + d.get("nom");
-        var corps = d.get("message") + "\n\n— " + d.get("prenom") + " " + d.get("nom") + " (" + d.get("email") + ")";
-        window.location.href = "mailto:" + form.getAttribute("data-destinataire") +
-          "?subject=" + encodeURIComponent(sujet) + "&body=" + encodeURIComponent(corps);
-        return;
-      }
-
+      d.set("_replyto", d.get("email"));
       statut.className = "formulaire-statut";
       statut.textContent = "Envoi en cours…";
-      fetch(endpoint, { method: "POST", body: d, headers: { Accept: "application/json" } })
-        .then(function (r) {
-          if (!r.ok) throw new Error();
+      bouton.disabled = true;
+
+      fetch(form.getAttribute("data-endpoint"), { method: "POST", body: d, headers: { Accept: "application/json" } })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (res) {
+          var succes = res.ok && (res.j.success === true || res.j.success === "true");
+          if (!succes) throw new Error(res.j && res.j.message);
           form.reset();
-          statut.className = "formulaire-statut ok";
-          statut.textContent = "Merci ! Votre message a bien été envoyé.";
+          statut.textContent = "";
+          afficherMerci();
         })
-        .catch(function () {
-          statut.className = "formulaire-statut erreur";
-          statut.textContent = "L'envoi a échoué. Écrivez-nous directement à " + form.getAttribute("data-destinataire") + ".";
-        });
+        .catch(afficherErreur)
+        .then(function () { bouton.disabled = false; });
     });
   }
 })();

@@ -4,10 +4,8 @@
    Pour chaque manche :
    - date        : date de la manche, au format AAAA-MM-JJ
    - limite      : date limite d'inscription, au format AAAA-MM-JJ
-   - resultats   : laisser "" tant qu'il n'y a pas de résultats.
-                   Pour publier les résultats : déposer le PDF dans
-                   assets/docs/ puis écrire son chemin, par exemple
-                   "assets/docs/resultats-manche-1.pdf".
+
+   Chaque manche affiche un seul bouton : « S'inscrire ».
 
    Les manches passées s'affichent automatiquement en grisé,
    et la prochaine manche est mise en avant (aussi sur l'accueil).
@@ -41,8 +39,6 @@ var PAR_DEFAUT = {
   briefing: "10h00",
   depart: "11h00",
   limiteHeure: "12h00",
-  instructions: "assets/docs/instructions-de-course.pdf",
-  resultats: "",
 };
 
 /* ------------------------------------------------------------
@@ -79,17 +75,8 @@ var PAR_DEFAUT = {
   });
   var prochaine = manches.filter(function (m) { return !m.passee; })[0] || null;
 
-  function boutons(m) {
-    var h = '<a class="bouton petit contour" href="' + echapper(m.instructions) + '" target="_blank" rel="noopener">Instructions de course</a>';
-    if (!m.passee && !m.inscriptionsCloses) {
-      h += '<a class="bouton petit rouge" href="' + echapper(CHALLENGE.inscription) + '" target="_blank" rel="noopener">S’inscrire</a>';
-    }
-    if (m.resultats) {
-      h += '<a class="bouton petit" href="' + echapper(m.resultats) + '" target="_blank" rel="noopener">Résultats</a>';
-    } else {
-      h += '<span class="bouton petit" aria-disabled="true">Résultats à venir</span>';
-    }
-    return h;
+  function boutons() {
+    return '<a class="bouton petit rouge" href="' + echapper(CHALLENGE.inscription) + '" target="_blank" rel="noopener">S\u2019inscrire</a>';
   }
 
   function carteManche(m) {
@@ -118,7 +105,7 @@ var PAR_DEFAUT = {
             "<dt>Premier départ</dt><dd>" + echapper(m.depart) + "</dd>" +
             "<dt>Inscription</dt><dd>" + limite + "</dd>" +
           "</dl>" +
-          '<div class="actions">' + boutons(m) + "</div>" +
+          '<div class="actions">' + boutons() + "</div>" +
         "</div>" +
       "</li>"
     );
@@ -140,7 +127,7 @@ var PAR_DEFAUT = {
         '<p class="meta"><strong>' + dateLongue(prochaine.date) + "</strong>, premier départ à " + echapper(prochaine.depart) + "</p>" +
         '<p class="meta">' + echapper(prochaine.lieu.nom) + "</p>" +
         '<div class="actions">' +
-          (prochaine.inscriptionsCloses ? "" : '<a class="bouton petit rouge" href="' + echapper(CHALLENGE.inscription) + '" target="_blank" rel="noopener">S’inscrire</a>') +
+          boutons() +
           '<a class="bouton petit contour" href="regates.html">Toutes les manches</a>' +
         "</div>" +
       "</div>";

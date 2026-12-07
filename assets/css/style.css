@@ -403,3 +403,16 @@ mark.a-completer { background: #fff2b3; padding: 0 .25rem; border-radius: 4px; }
 .reseaux svg { width: 20px; height: 20px; }
 .pied-bas { border-top: 1px solid rgba(255,255,255,.15); margin-top: 2.5rem; padding-top: 1.3rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
 @media (max-width: 760px) { .pied-grille { grid-template-columns: 1fr; } }
+
+/* ---------- Fenêtre de remerciement ---------- */
+
+.merci {
+  border: 0; border-radius: var(--rayon); padding: 2.2rem 2rem 1.8rem;
+  width: min(92vw, 420px); text-align: center; box-shadow: 0 20px 60px rgba(14, 29, 79, .35);
+}
+.merci::backdrop { background: rgba(14, 29, 79, .55); }
+.merci svg { width: 56px; height: 56px; color: #13804a; margin: 0 auto .8rem; display: block; }
+.merci h2 { font-size: 2rem; margin-bottom: .4rem; }
+.merci p { color: var(--texte-doux); }
+.merci form { margin-top: 1.2rem; }
+.formulaire button[disabled] { opacity: .6; cursor: wait; }

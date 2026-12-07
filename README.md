@@ -13,16 +13,11 @@ Site statique (HTML/CSS, sans outil de construction) qui remplace l'ancien site 
 | `mentions-legales.html` | Mentions légales, confidentialité, cookies, conditions |
 | `404.html` | Page affichée pour une adresse inconnue |
 | `assets/js/regates.js` | **Calendrier des régates : c'est le fichier à modifier chaque saison** |
-| `assets/docs/` | PDF (avis de course, instructions, parcours, règlement, tutoriel) |
+| `assets/docs/` | PDF (avis de course, parcours, règlement, tutoriel) |
 | `assets/img/` | Photos et logo |
 | `assets/css/style.css` | Mise en forme (couleurs en haut du fichier) |
 
 ## Mises à jour courantes
-
-**Ajouter les résultats d'une manche**
-1. Déposer le PDF dans `assets/docs/` (par exemple `resultats-manche-3.pdf`).
-2. Dans `assets/js/regates.js`, sur la ligne de la manche, ajouter
-   `resultats: "assets/docs/resultats-manche-3.pdf"`.
 
 **Nouvelle saison**
 Remplacer les PDF dans `assets/docs/` (en gardant les mêmes noms, ou en mettant à jour les liens
@@ -35,11 +30,13 @@ puis « Commit changes ») : le site se met à jour tout seul en une à deux min
 
 ## Formulaire de contact
 
-Par défaut, le bouton « Envoyer » ouvre la messagerie du visiteur avec le message pré-rempli
-vers `info@yclavandou.com`. Pour recevoir les messages directement :
-1. créer un formulaire gratuit sur <https://formspree.io> ;
-2. copier son adresse (`https://formspree.io/f/xxxxxxx`) dans l'attribut `data-endpoint`
-   du formulaire, dans `index.html`.
+Les messages du formulaire sont transmis à `info@yclavandou.com` par le service gratuit
+[FormSubmit](https://formsubmit.co) (adresse dans l'attribut `data-endpoint` du formulaire, dans `index.html`).
+Après l'envoi, le formulaire se vide et une fenêtre de remerciement s'affiche.
+
+**Activation (une seule fois)** : au premier message envoyé, FormSubmit envoie un e-mail
+« Activate Form » à `info@yclavandou.com`. Il faut cliquer sur le bouton de cet e-mail ;
+tant que ce n'est pas fait, les messages ne sont pas transmis.
 
 ## Mise en ligne sur GitHub Pages
 
