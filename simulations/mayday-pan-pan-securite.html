@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mayday, Pan-Pan, Sécurité — Yacht Club du Lavandou</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.png" type="image/png">
+<style>
+/* VOICE  occasion : un entraînement sérieux, sobre, comme une table à cartes au moment où ça tourne mal
+   IDEA   la table à cartes : la VHF fixe, son écran LCD vert-de-gris, le volet rouge du bouton DISTRESS
+   PICTURE la VHF elle-même, manipulable, et le haut-parleur qui transcrit l’échange avec le CROSS
+   COLOUR  bleu nuit de cabine partout (un seul monde, thème fixe) ; rouge MAYDAY, ambre PAN PAN, bleu SÉCURITÉ
+   TYPE    Barlow Condensed pour les titres, l’écran LCD et les chiffres ; Barlow pour le texte
+   LAYOUT  à gauche la situation puis l’étape en cours ; à droite la VHF puis le haut-parleur ; dessous les scénarios et l’aide-mémoire ; téléphone : situation, VHF, étape, haut-parleur */
+@font-face{font-family:Oswald;src:url("../assets/fonts/oswald-latin.woff2") format("woff2");font-weight:400 700;font-display:swap}
+.retour{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:600;font-size:15px;text-decoration:none}.retour:hover{text-decoration:underline}
+:root{color-scheme:dark;--bg:#08141c;--ink:#e8eef2;--muted:#9ab0bd;--box:#0f202b;--line:#20394a;--btn:#152c3a;--may:#f05252;--pan:#f5a524;--sec:#4cc3f5;--ok:#3fd39a;--ko:#ff7a7a;--lcd:#aebd92;--lcdi:#16210f}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--sec);outline-offset:2px}
+button:disabled{cursor:default}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 28px;margin-bottom:16px}
+h1{font:700 clamp(34px,5vw,52px)/1.05 Oswald,"Arial Narrow",sans-serif;margin:0 0 6px;letter-spacing:-.01em}
+h1 .m{color:var(--may)}h1 .p{color:var(--pan)}h1 .s{color:var(--sec)}
+.lead{margin:0;max-width:66ch;color:var(--muted)}
+.stats{display:flex;gap:22px;align-items:flex-end;flex-wrap:wrap}
+.stats b{display:block;font:600 34px/1 Oswald,"Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}
+.stats small{font-size:13px;color:var(--muted)}
+.tg{min-height:44px;border:1px solid var(--line);background:var(--btn);border-radius:10px;padding:0 14px;font-weight:600}
+.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+.col{display:grid;gap:16px;align-content:start}
+.box{background:var(--box);border:1px solid var(--line);border-radius:14px;padding:18px}
+.box h3{font:700 22px/1.15 Oswald,"Arial Narrow",sans-serif;margin:0 0 10px;letter-spacing:.01em}
+.kick{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#sit h2{font:700 30px/1.1 Oswald,"Arial Narrow",sans-serif;margin:4px 0 8px}
+.story{margin:0 0 8px;font-size:17px}
+.note{margin:0 0 12px;color:var(--muted);font-size:15px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 18px;margin:0}
+.facts div{padding:7px 0;border-top:1px solid var(--line)}
+.facts dt{font-size:13px;color:var(--muted)}
+.facts dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.facts .w{grid-column:1/-1}
+.strip{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}
+.strip span{font-size:13px;padding:3px 10px;border-radius:20px;border:1px solid var(--line);color:var(--muted)}
+.strip span.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.strip span.dn{color:var(--ink)}
+.lvls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lvb{border:2px solid var(--line);border-radius:12px;padding:12px 14px;text-align:left;background:transparent;min-height:118px;display:flex;flex-direction:column;gap:4px}
+.lvb b{font:700 27px/1 Oswald,"Arial Narrow",sans-serif}
+.lvb i{font-style:normal;font-weight:600}
+.lvb small{font-size:14px;color:var(--muted);line-height:1.35}
+.lvb.M{border-color:color-mix(in srgb,var(--may) 55%,transparent)}.lvb.M b{color:var(--may)}
+.lvb.P{border-color:color-mix(in srgb,var(--pan) 55%,transparent)}.lvb.P b{color:var(--pan)}
+.lvb.S{border-color:color-mix(in srgb,var(--sec) 55%,transparent)}.lvb.S b{color:var(--sec)}
+.lvb:hover:not(:disabled){background:#132a38}
+.lvb.chosen{box-shadow:0 0 0 3px var(--ink) inset}
+.lvb.right{box-shadow:0 0 0 3px var(--ok) inset}
+.lvb:disabled:not(.chosen):not(.right){opacity:.45}
+.fb{border-radius:10px;padding:10px 14px;margin-top:12px;border:1px solid}
+.fb.ok{border-color:color-mix(in srgb,var(--ok) 50%,transparent);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.fb.ko{border-color:color-mix(in srgb,var(--ko) 50%,transparent);background:color-mix(in srgb,var(--ko) 9%,transparent)}
+.fb>b{display:block;margin-bottom:2px}
+.fb.ok>b{color:var(--ok)}.fb.ko>b{color:var(--ko)}
+.fb p{margin:4px 0 0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+.pri{min-height:48px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:700;font-size:17px;padding:0 20px}
+.pri:hover:not(:disabled){background:#fff}
+.pri:disabled{opacity:.35}
+.sec{min-height:48px;border:1px solid var(--line);border-radius:10px;background:transparent;font-weight:600;padding:0 16px}
+.sec:hover{background:var(--btn)}
+.mirror{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.mirror span{font-size:14px;padding:4px 10px;border-radius:8px;background:#132a38;font-variant-numeric:tabular-nums}
+.mirror span.g{color:var(--ok)}
+details.hint{margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:0 14px}
+details.hint summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+details.hint ol{margin:0 0 12px;padding-left:20px;color:var(--muted)}
+.warn{border:1px solid color-mix(in srgb,var(--may) 60%,transparent);background:color-mix(in srgb,var(--may) 12%,transparent);border-radius:10px;padding:10px 14px;margin:0 0 14px}
+.warn p{margin:0 0 8px}
+#built{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px;counter-reset:n;min-height:48px;border:1px dashed var(--line);border-radius:10px;padding:8px}
+#built:empty::before{content:"Votre message apparaîtra ici.";color:var(--muted);font-size:15px;padding:6px 8px}
+#built li{counter-increment:n}
+#built button{width:100%;display:flex;gap:10px;align-items:flex-start;text-align:left;border:0;background:#17323f;border-radius:8px;padding:8px 10px;min-height:44px}
+#built button::before{content:counter(n);font:700 18px/1.2 Oswald,"Arial Narrow",sans-serif;color:var(--muted);min-width:1.2em}
+#built button span{flex:1}
+#built button em{font-style:normal;color:var(--muted);font-size:20px;line-height:1}
+.tiles{display:flex;flex-wrap:wrap;gap:8px}
+.tile{border:1px solid var(--line);background:var(--btn);border-radius:10px;padding:8px 12px;text-align:left;min-height:44px;font-size:15px;line-height:1.35;max-width:100%}
+.tile:hover{background:#1b3747}
+.sub{font-size:14px;color:var(--muted);margin:0 0 8px}
+.bub{border-radius:12px;padding:10px 14px;margin:0 0 10px;background:#132834;border-left:4px solid var(--sec)}
+.bub.other{border-left-color:var(--pan)}
+.bub small{display:block;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.q{font-weight:600;margin:4px 0 10px}
+.opts{display:grid;gap:8px}
+.opb{display:flex;gap:10px;text-align:left;border:1px solid var(--line);background:var(--btn);border-radius:10px;padding:10px 14px;min-height:48px;line-height:1.4}
+.opb kbd{font:600 15px/1.4 Oswald,"Arial Narrow",sans-serif;color:var(--muted)}
+.opb:hover:not(:disabled){background:#1b3747}
+.opb.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.opb.ko{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 10%,transparent)}
+.opb:disabled:not(.ok):not(.ko){opacity:.45}
+.big{font:700 64px/1 Oswald,"Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}
+.big small{font-size:26px;color:var(--muted)}
+.rows{margin:12px 0;display:grid}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.rows dt{color:var(--muted)}
+.rows dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.notes{margin:8px 0 0;padding-left:20px}
+.notes li{margin-bottom:6px}
+.notes b{color:var(--muted);font-weight:600}
+.model{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.model li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:10px;padding:6px 10px;border-radius:8px;background:#132834;font-size:15px}
+.model li span{color:var(--muted)}
+h4{font:600 15px/1.3 system-ui,sans-serif;margin:18px 0 6px;color:var(--muted)}
+/* VHF */
+.vhf{background:linear-gradient(#272e35,#1a1f25);border:1px solid #39434d;border-radius:18px;padding:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 10px 26px rgba(0,0,0,.35)}
+.vtop{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8d9aa5;margin:0 4px 10px}
+.led{width:10px;height:10px;border-radius:50%;background:#2c3a2c;box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}
+.led.rx{background:#4ee07a;box-shadow:0 0 8px #4ee07a}.led.tx{background:#ff4b3e;box-shadow:0 0 8px #ff4b3e}
+.lcd{background:var(--lcd);color:var(--lcdi);border-radius:9px;padding:10px 12px;box-shadow:inset 0 2px 8px rgba(0,0,0,.4);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-family:Oswald,"Arial Narrow",sans-serif;min-height:150px;align-content:start}
+.lch small{display:block;font-size:12px;letter-spacing:.1em;opacity:.75}
+.lch b{display:block;font-size:68px;line-height:.9;font-weight:700;font-variant-numeric:tabular-nums;min-width:1.5ch}
+.lind{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.lind span{font-size:14px;font-weight:700;padding:0 5px;border:1.5px solid var(--lcdi);border-radius:4px;opacity:.18}
+.lind span.on{opacity:1}
+.lst{font-size:18px;font-weight:700;line-height:1.15;text-transform:uppercase;min-height:2.3em}
+.lgps{font-size:15px;font-weight:600;opacity:.8;font-variant-numeric:tabular-nums}
+.lmenu{grid-column:1/-1;display:grid;gap:4px}
+.lmenu:empty{display:none}
+.lmenu button{border:1.5px solid var(--lcdi);background:transparent;color:var(--lcdi);border-radius:6px;min-height:40px;font:700 17px/1 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;text-align:left;padding:0 10px}
+.lmenu button:hover{background:rgba(22,33,15,.12)}
+.lmenu .nat{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;align-items:center}
+.lmenu .nat span{font:700 17px/1.1 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;text-align:center}
+.lmenu .nat button{text-align:center;padding:0}
+.vkeys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}
+.vk{min-height:52px;border:0;border-radius:10px;background:linear-gradient(#46505a,#353d45);color:#eef2f4;font:700 17px/1 Oswald,"Arial Narrow",sans-serif;box-shadow:0 2px 0 #14181c,inset 0 1px 0 rgba(255,255,255,.12);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.vk:active{transform:translateY(1px);box-shadow:0 1px 0 #14181c}
+.vbot{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:stretch}
+.dis{position:relative;height:92px;border-radius:12px;background:#111519;box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
+.dbtn{position:absolute;inset:8px;border:0;border-radius:9px;background:radial-gradient(circle at 50% 35%,#ff6a5c,#c81e1e);color:#fff;font:700 19px/1 Oswald,"Arial Narrow",sans-serif;letter-spacing:.04em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:hidden}
+.dbtn small{font:500 12px/1 system-ui,sans-serif;letter-spacing:0;opacity:.9}
+.dbtn::after{content:"";position:absolute;left:0;bottom:0;height:6px;width:calc(var(--h,0)*100%);background:#fff}
+.dbtn:disabled{filter:saturate(.6) brightness(.7)}
+.flap{position:absolute;inset:0;border:2px solid rgba(255,120,110,.6);border-radius:12px;background:repeating-linear-gradient(135deg,#b51f1f 0 10px,#8a1414 10px 20px);color:#fff;font:700 17px/1.1 Oswald,"Arial Narrow",sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .25s,opacity .25s;transform-origin:top center;z-index:2;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.flap small{font:500 12px/1.2 system-ui,sans-serif}
+.dis.open .flap{inset:auto 0 auto 0;top:-26px;height:24px;border-radius:8px 8px 4px 4px;font-size:13px;flex-direction:row;gap:6px;min-height:24px}
+.dis.open .flap small{display:none}
+.ptt{border:0;border-radius:46px;background:linear-gradient(#3b444d,#262d33);color:#eef2f4;font:700 20px/1.1 Oswald,"Arial Narrow",sans-serif;box-shadow:0 2px 0 #121518,inset 0 1px 0 rgba(255,255,255,.1);min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.ptt small{font:500 13px/1 system-ui,sans-serif;color:#aab6bf}
+.ptt.live{background:linear-gradient(#5b2a2a,#3a1a1a)}
+.vcap{font-size:13px;color:#8d9aa5;margin:10px 4px 0}
+/* haut-parleur */
+#log{max-height:440px;overflow:auto;display:grid;gap:8px;padding-right:4px}
+.ln .who{display:block;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.ln .t{display:inline-block;border-radius:12px;padding:8px 12px;white-space:pre-line;max-width:100%}
+.ln.cross .t{background:#132834;border-left:3px solid var(--sec);border-radius:4px 12px 12px 4px}
+.ln.other .t{background:#2a2312;border-left:3px solid var(--pan);border-radius:4px 12px 12px 4px}
+.ln.me{text-align:right}
+.ln.me .t{background:#1d3b4c;text-align:left;border-radius:12px 4px 4px 12px;border-right:3px solid var(--ink)}
+.ln.sys{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;border-top:1px dashed var(--line);padding-top:6px}
+/* scénarios */
+.lst2{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.lst2 button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:1px solid var(--line);background:transparent;border-radius:10px;padding:8px 12px;min-height:44px}
+.lst2 button:hover{background:var(--btn)}
+.lst2 button.on{border-color:var(--ink);background:#132a38}
+.lst2 b{font-weight:600}
+.lst2 small{color:var(--muted);font-size:14px}
+.lst2 i{font-style:normal;font-size:13px;color:var(--ok)}
+.aide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.aide ul,.aide ol{margin:0;padding-left:20px}
+.aide li{margin-bottom:6px;font-size:15px}
+.tagm{color:var(--may);font-weight:700}.tagp{color:var(--pan);font-weight:700}.tags{color:var(--sec);font-weight:700}
+.abcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:4px 10px;font-variant-numeric:tabular-nums}
+.abcg span{font-size:15px}
+.abcg b{display:inline-block;width:1.4em;font-family:Oswald,"Arial Narrow",sans-serif;font-size:18px}
+.disc{font-size:14px;color:var(--muted);margin:16px 0 0}
+/* alphabet */
+.word{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.word span{font:700 34px/1 Oswald,"Arial Narrow",sans-serif;min-width:1.1em;text-align:center;padding:6px 4px;border-radius:8px;background:#132834;color:var(--muted)}
+.word span.cur{background:var(--ink);color:var(--bg)}
+.word span.dn{color:var(--ok)}
+.word span.er{color:var(--ko)}
+.abco{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.abco button{min-height:56px;border:1px solid var(--line);background:var(--btn);border-radius:10px;font:600 22px/1 Oswald,"Arial Narrow",sans-serif;display:flex;gap:10px;align-items:center;justify-content:center}
+.abco kbd{font:500 14px/1 system-ui,sans-serif;color:var(--muted)}
+.timer{display:flex;gap:22px;margin-bottom:8px}
+.timer b{display:block;font:600 36px/1 Oswald,"Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}
+.timer small{font-size:13px;color:var(--muted)}
+body.abc #logBox{display:none}
+@media(max-width:980px){.aide{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.aide .box:last-child{grid-column:1/-1}}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.col{display:contents}#sit{order:1}#vhfBox{order:2}#step{order:3}#logBox{order:4}#log{max-height:340px}body.abc #vhfBox{display:none}}
+@media(max-width:640px){.lvls{grid-template-columns:minmax(0,1fr)}.lvb{min-height:0}.facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.aide{grid-template-columns:minmax(0,1fr)}.model li{grid-template-columns:minmax(0,1fr);gap:0}.vbot{grid-template-columns:130px minmax(0,1fr)}.vk{font-size:15px}.lch b{font-size:58px}.abco button{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="band">
+ <div class="wrap">
+  <a class="retour" href="../simulations.html">← Toutes les simulations</a>
+  <div class="head">
+   <div><h1><span class="m">Mayday</span>, <span class="p">Pan-Pan</span>, <span class="s">Sécurité</span></h1>
+   <p class="lead">Choisissez le bon niveau d’urgence, servez-vous de la VHF ASN et passez au CROSS un message clair. L’opérateur vous répond et vous pose des questions, comme en vrai.</p></div>
+   <div class="stats"><div><b id="stOk">0/8</b><small>scénarios validés</small></div><div><b id="stAbc">–</b><small>record alphabet</small></div><button class="tg" id="bSnd" data-a="snd"></button></div>
+  </div>
+  <div class="grid">
+   <div class="col">
+    <section class="box" id="sit" aria-live="polite"></section>
+    <section class="box" id="step"></section>
+   </div>
+   <div class="col">
+    <section id="vhfBox" aria-label="VHF fixe avec ASN">
+     <div class="vhf">
+      <div class="vtop"><span>VHF ASN · poste fixe</span><span class="led" id="led"></span></div>
+      <div class="lcd" id="lcd" aria-live="polite">
+       <div class="lch"><small>CANAL</small><b id="lcdCh">72</b></div>
+       <div><div class="lind"><span id="iPw">H</span><span id="iDsc">ASN</span><span id="iTx">TX</span><span id="iW">VEILLE 16</span></div><div class="lst" id="lcdSt"></div><div class="lgps" id="lcdGps"></div></div>
+       <div class="lmenu" id="lcdMenu"></div>
+      </div>
+      <div class="vkeys">
+       <button class="vk" data-ch="1" aria-label="Canal suivant (maintenir pour défiler)">▲ CH</button>
+       <button class="vk" data-ch="-1" aria-label="Canal précédent (maintenir pour défiler)">▼ CH</button>
+       <button class="vk" data-a="k16" aria-label="Canal 16">16</button>
+       <button class="vk" data-a="hl" aria-label="Puissance haute ou basse">H/L</button>
+       <button class="vk" data-a="asn" aria-label="Menu des appels ASN">ASN</button>
+      </div>
+      <div class="vbot">
+       <div class="dis" id="dis"><button class="dbtn" id="dbtn" disabled aria-label="Bouton DISTRESS : maintenir trois secondes pour envoyer l’alerte de détresse">DISTRESS<small>maintenir 3 s</small></button><button class="flap" id="flap" data-a="cover" aria-label="Soulever le volet de protection du bouton DISTRESS">Volet<small>soulever</small></button></div>
+       <button class="ptt" data-a="ptt" id="ptt">PTT<small>micro : appuyer pour parler</small></button>
+      </div>
+      <p class="vcap">Maintenez ▲ ou ▼ pour faire défiler les canaux.</p>
+     </div>
+    </section>
+    <section class="box" id="logBox"><h3>Haut-parleur</h3><div id="log" aria-live="polite"></div></section>
+   </div>
+  </div>
+  <section class="box" style="margin-top:16px"><h3>Scénarios</h3><div class="lst2" id="list"></div></section>
+  <div class="aide">
+   <section class="box"><h3>Trois niveaux, trois mots</h3><ul>
+    <li><span class="tagm">MAYDAY</span> : détresse. Danger grave et imminent pour le navire ou les personnes. Bouton DISTRESS, puis message de vive voix sur le 16.</li>
+    <li><span class="tagp">PAN PAN</span> : urgence. Problème sérieux sans danger immédiat pour la vie : avarie, blessé, panne. Appel ASN tous navires « Urgence », puis message sur le 16.</li>
+    <li><span class="tags">SÉCURITÉ</span> : avertissement pour les autres. Objet à la dérive, feu éteint, météo. Appel ASN « Sécurité », puis message.</li></ul>
+    <h4>Mots de procédure</h4><ul>
+    <li><b>À vous</b> : je vous laisse la parole. <b>Terminé</b> : fin de l’échange.</li>
+    <li><b>Silence Mayday</b> : plus d’émission sur le 16, sauf pour la détresse en cours. <b>Silence fini</b> : le trafic normal reprend.</li>
+    <li><b>MAYDAY RELAY</b> : relais de la détresse d’un autre navire.</li></ul></section>
+   <section class="box"><h3>Le message de détresse</h3><ol>
+    <li>MAYDAY, MAYDAY, MAYDAY</li><li>Ici + nom du bateau trois fois, indicatif, MMSI</li><li>MAYDAY + nom du bateau</li><li>Position (latitude et longitude, ou distance et direction d’un point connu)</li><li>Nature de la détresse</li><li>Assistance demandée</li><li>Nombre de personnes à bord</li><li>Autres informations utiles</li><li>À vous</li></ol>
+    <h4>Canaux</h4><ul>
+    <li><b>16</b> : détresse, urgence, sécurité et appel. Veille permanente en mer.</li>
+    <li><b>70</b> : réservé à l’ASN, jamais à la voix.</li>
+    <li><b>9</b> : le plus souvent, les capitaineries. <b>6, 8, 72, 77</b> : de navire à navire.</li>
+    <li>Depuis un téléphone, le <b>196</b> joint le CROSS.</li></ul></section>
+   <section class="box"><h3>L’alphabet radio</h3><div class="abcg" id="abcg"></div><p class="disc">Orthographe officielle : Alfa et Juliett.</p></section>
+  </div>
+  <p class="disc">Entraînement simplifié : il ne remplace ni le certificat restreint de radiotéléphoniste ni les consignes du CROSS. En cas de danger réel : VHF canal 16, ou le 196 depuis un téléphone.</p>
+ </div>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const ITU={A:'Alfa',B:'Bravo',C:'Charlie',D:'Delta',E:'Echo',F:'Foxtrot',G:'Golf',H:'Hotel',I:'India',J:'Juliett',K:'Kilo',L:'Lima',M:'Mike',N:'November',O:'Oscar',P:'Papa',Q:'Quebec',R:'Romeo',S:'Sierra',T:'Tango',U:'Uniform',V:'Victor',W:'Whiskey',X:'X-ray',Y:'Yankee',Z:'Zulu'};
+const OLD={A:'Anatole',B:'Berthe',C:'Célestin',D:'Désiré',E:'Eugène',F:'François',G:'Gaston',H:'Henri',I:'Irma',J:'Joseph',K:'Kléber',L:'Louis',M:'Marcel',N:'Nicolas',O:'Oscar',P:'Pierre',Q:'Quintal',R:'Raoul',S:'Suzanne',T:'Thérèse',U:'Ursule',V:'Victor',W:'William',X:'Xavier',Y:'Yvonne',Z:'Zoé'};
+const LET=Object.keys(ITU);
+const spell=w=>[...w.toUpperCase()].filter(c=>ITU[c]).map(c=>ITU[c]).join(' ');
+const DIRS=['nord','nord-est','est','sud-est','sud','sud-ouest','ouest','nord-ouest'];
+const dirN=a=>DIRS[Math.round((((a%360)+360)%360)/45)%8];
+const dans=a=>{const d=dirN(a);return /^[eo]/.test(d)?`dans l’${d}`:`dans le ${d}`};
+function fmtL(v,lat){let a=Math.abs(v),d=Math.floor(a),m=(a-d)*60;if(m>=59.95){d++;m=0}return `${String(d).padStart(lat?2:3,'0')}°${m.toFixed(1).padStart(4,'0').replace('.',',')}' ${lat?(v>=0?'N':'S'):(v>=0?'E':'W')}`}
+const REG=[
+ {c:'Gris-Nez',lm:'du cap Gris-Nez',lat:50.870,lon:1.583,s:[260,340],port:'Boulogne-sur-Mer'},
+ {c:'Jobourg',lm:'du cap de la Hague',lat:49.723,lon:-1.955,s:[270,350],port:'Cherbourg'},
+ {c:'Corsen',lm:'de la pointe Saint-Mathieu',lat:48.330,lon:-4.772,s:[200,280],port:'Brest'},
+ {c:'Étel',lm:'de la pointe des Poulains, à Belle-Île',lat:47.388,lon:-3.252,s:[280,355],port:'Le Palais'},
+ {c:'La Garde',lm:'du cap d’Armes, à Porquerolles',lat:42.983,lon:6.207,s:[150,230],port:'Porquerolles'}];
+const NAMES=['Albatros','Mistral','Sirocco','Nautile','Tangara','Kalimba','Zephyr','Wakame','Galatea','Morgane','Pingouin','Tramontane','Corail','Bigorneau'];
+const NAT=['Non précisée','Incendie, explosion','Voie d’eau','Abordage','Échouement','Gîte, chavirement','Naufrage','Désemparé, à la dérive','Abandon du navire','Piraterie','Homme à la mer'];
+const CHS=[...Array.from({length:28},(_,i)=>i+1),...Array.from({length:29},(_,i)=>i+60)];
+const X=(t,who)=>({w:'cross',t,who}),OT=(t,who)=>({w:'other',t,who});
+const O=(t,ok,why,r=true)=>({t,ok:!!ok,why:why||'',r});
+const OKM=()=>O('OK, merci beaucoup, à plus tard !',0,'Collationnez : répétez les consignes importantes pour montrer qu’elles sont comprises, puis donnez votre nom.');
+const DEG=(lat,lon)=>`${fmtL(lat,1)}, ${fmtL(lon,0)}`;
+
+function mkBoat(){
+ const r=pick(REG),name=pick(NAMES.filter(n=>n!=='Corail')),L=()=>LET[ri(0,25)],d=ri(2,6),brg=ri(r.s[0],r.s[1]),k=Math.PI/180;
+ const lat=r.lat+d*Math.cos(brg*k)/60,lon=r.lon+d*Math.sin(brg*k)/(60*Math.cos(r.lat*k));
+ const odir=ri(0,7)*45,olat=lat+2*Math.cos(odir*k)/60,olon=lon+2*Math.sin(odir*k)/(60*Math.cos(lat*k));
+ const h=ri(9,18),m=ri(0,59);
+ return{name,cs:`F${L()}${L()} ${ri(1000,9999)}`,mmsi:`227 ${ri(100,999)} ${ri(100,999)}`,pob:ri(2,6),cross:r.c,lm:r.lm,port:r.port,d,
+  lat,lon,pos:DEG(lat,lon),rel:`à ${d} milles ${dans(brg)} ${r.lm}`,desc:`voilier de ${ri(9,13)} mètres, coque ${pick(['blanche','bleu marine','grise','blanche à liston rouge'])}`,
+  T:`${h} h ${String(m).padStart(2,'0')}`,dir2:pick(DIRS),other:'Corail',opos:DEG(olat,olon),me2o:dans(odir+180)}
+}
+
+function spellStep(B){
+ const up=B.name.toUpperCase(),ok=spell(up),old=[...up].map(c=>OLD[c]).join(' ');
+ const i=ri(1,up.length-1),c=up[i];let d;do d=pick(LET);while(d===c);
+ const w=[...up].map((ch,j)=>j===i?ITU[d]:ITU[ch]).join(' ');
+ return{lines:[X(`${B.name}, épelez le nom de votre navire. À vous.`)],opts:[
+  O(`J’épelle : ${ok}. À vous.`,1,'C’est l’alphabet radio international, le seul que tous les opérateurs connaissent.'),
+  O(`J’épelle : ${old}. À vous.`,0,'Ce vieil alphabet français (Anatole, Berthe, Célestin…) n’a plus cours à la radio : on épelle avec l’alphabet international (Alfa, Bravo, Charlie…).'),
+  O(`J’épelle : ${w}. À vous.`,0,`« ${ITU[d]} » donne la lettre ${d}, pas ${c} : le CROSS va noter un nom faux.`)]}
+}
+function posStep(B){return{lines:[X(`${B.name}, ici CROSS ${B.cross}. Je n’ai pas votre position. Donnez votre position. À vous.`)],opts:[
+ O(`Position : ${B.pos}, ${B.rel}. À vous.`,1),
+ O(`On est pas très loin ${B.lm}, je crois. À vous.`,0,'Une position vague fait perdre de précieuses minutes : lisez latitude et longitude sur le GPS ou sur l’écran de la VHF ASN.'),
+ O('Je regarde sur la carte et je vous rappelle. Terminé.',0,'Ne coupez pas l’échange : votre position s’affiche sur le GPS et sur l’écran de la VHF. Lisez-la.')]}}
+const DEGAGE=(B,alt)=>[O(`Reçu, je dégage canal 6-7. ${B.name}.`,1),
+ O('Reçu, je reste sur le 16, ce sera plus pratique. À vous.',0,'Quand le CROSS demande de dégager, on change de canal : le 16 doit rester libre pour les appels de détresse.'),
+ O(alt,0,'Le CROSS vous attend sur le canal qu’il vous a donné : ailleurs, il vous perd.')];
+
+const SC=[
+{id:'eau',n:'Voie d’eau',sub:'L’eau monte dans les fonds',lvl:'M',natOk:['Voie d’eau','Naufrage'],
+ sit:B=>`Il est ${B.T}. ${B.name} a talonné une roche immergée il y a dix minutes. L’eau monte dans les fonds plus vite que la pompe ne l’évacue : elle arrive déjà aux planchers, et le bateau s’enfonce lentement.`,
+ nat:()=>'Voie d’eau importante après un talonnage, l’eau gagne malgré la pompe',ass:()=>'Demandons une assistance immédiate',
+ oth:B=>`${cap(B.desc)}, gilets capelés, radeau de survie paré`,
+ why:'L’eau gagne et le bateau peut couler : danger grave et imminent pour le navire et l’équipage. C’est une détresse : MAYDAY.',
+ dlg:B=>[
+  {lines:[X(`${B.name}, quelle est la hauteur d’eau à bord, et avez-vous un radeau de survie ? À vous.`)],opts:[
+   O('Eau au-dessus des planchers, elle monte malgré la pompe. Radeau à bord, paré à être percuté. À vous.',1),
+   O('On met le radeau à l’eau et on monte dedans tout de suite. À vous.',0,'On ne monte dans le radeau que lorsque le bateau coule vraiment : même plein d’eau, un voilier reste plus sûr et bien plus visible qu’un radeau.'),
+   O('Finalement ça va, on va essayer de rentrer au port tout seuls. Terminé.',0,'Après un MAYDAY, c’est le CROSS qui dirige : ne coupez pas l’échange et ne minimisez pas la situation.')]},
+  {lines:[X('Reçu. La vedette SNSM la plus proche est engagée, arrivée estimée dans 20 minutes. Faites capeler les gilets, restez à bord tant que le bateau flotte, gardez l’écoute sur le canal 16 et rendez compte de toute évolution. À vous.')],opts:[
+   O(`Bien reçu : vedette dans 20 minutes, gilets capelés, on reste à bord, écoute sur le 16. ${B.name}, à vous.`,1),OKM(),
+   O('Reçu, on éteint la VHF pour économiser la batterie. À vous.',0,'La VHF reste allumée sur le 16 : c’est votre seul lien avec les secours.')]}]},
+{id:'demat',n:'Démâtage',sub:'Le mât est tombé',lvl:'P',
+ sit:B=>`Il est ${B.T}. Le mât de ${B.name} est tombé, sans blessé. L’équipage a coupé le gréement pour qu’il ne frappe pas la coque. Des bouts traînent près de l’hélice : impossible d’utiliser le moteur. Vous êtes à ${B.d} milles de la côte, la mer est maniable et la dérive vous éloigne lentement de terre.`,
+ nat:()=>'Démâtés, moteur inutilisable, bateau à la dérive, pas de blessé',ass:()=>'Demandons un remorquage',
+ oth:B=>`${cap(B.desc)}, pas de danger immédiat, dérive lente vers le large`,
+ why:'Le bateau est désemparé, mais personne n’est en danger immédiat : coque intacte, mer maniable, dérive vers le large. C’est une urgence : PAN PAN. Le MAYDAY est réservé au danger grave et imminent.',
+ dlg:B=>[
+  {lines:[X(`${B.name}, confirmez : pas de blessé et pas de voie d’eau ? À vous.`)],opts:[
+   O('Confirmé : pas de blessé, pas de voie d’eau, la coque est intacte. À vous.',1),
+   O('Euh… je crois que tout le monde va bien, attendez, je vais voir… À vous.',0,'Vérifiez avant d’appeler : le CROSS a besoin de réponses nettes pour choisir les bons moyens.'),
+   O('Pas de blessé. Je vous rappelle sur mon portable, ce sera plus simple. Terminé.',0,'Restez sur la VHF : le CROSS et les bateaux proches entendent l’échange, et le portable passe mal en mer.')]},
+  {lines:[X('Reçu. Un navire de sauvetage va vous prendre en remorque. Dégagez sur le canal 6-7 pour la suite. À vous.')],opts:DEGAGE(B,'Reçu, je passe sur le 72 pour prévenir des amis. À vous.')},
+  {lines:[],radio:67,q:'Réglez la VHF sur le canal 67 pour retrouver le CROSS.'},
+  {lines:[X(`${B.name}, ici CROSS ${B.cross} sur le 6-7. La vedette appareille, arrivée dans 40 minutes. Préparez une remorque à l’avant, dégagez les bouts qui traînent et ne démarrez pas le moteur. À vous.`)],opts:[
+   O(`Reçu : vedette dans 40 minutes, remorque prête à l’avant, bouts dégagés, moteur arrêté. ${B.name}, à vous.`,1),
+   O('On va quand même essayer le moteur, on verra bien. À vous.',0,'Un bout dans l’hélice peut arracher l’arbre et ouvrir une voie d’eau : on ne démarre pas tant que l’hélice n’est pas dégagée.'),OKM()]}]},
+{id:'cont',n:'Conteneur à la dérive',sub:'Un danger flotte entre deux eaux',lvl:'S',
+ sit:B=>`Il est ${B.T}. En route vers ${B.port}, vous passez à 50 mètres d’un conteneur rouge à demi immergé, à peine visible entre les vagues. ${B.name} ne risque rien, mais un bateau qui le heurterait, surtout de nuit, pourrait couler.`,
+ nat:()=>'Conteneur rouge à demi immergé, à la dérive, dangereux pour la navigation',oth:B=>`Observé à ${B.T}`,
+ why:'Personne n’est en danger à bord, mais l’objet menace les autres navigateurs : c’est un message de sécurité, SÉCURITÉ.',
+ dlg:B=>[
+  {lines:[X(`${B.name}, ${B.name}, ${B.name}, ici CROSS ${B.cross}. Reçu votre message de sécurité, merci. Précisez la taille de l’objet et sa dérive. À vous.`)],opts:[
+   O(`Conteneur d’environ 12 mètres, rouge, à demi immergé. Il dérive lentement vers le ${B.dir2}. À vous.`,1),
+   O('C’était gros et foncé, je n’ai pas bien regardé. À vous.',0,'Notez tout de suite ce que vous voyez (taille, couleur, heure, dérive) : les autres navigateurs en dépendent.'),
+   O('Je fais demi-tour pour essayer de le remorquer. À vous.',0,'Un conteneur pèse des tonnes : on le signale, on s’en écarte, on ne tente pas de le remorquer.')]},
+  {lines:[X(`Reçu. Un avertissement aux navigateurs va être diffusé. Merci, ${B.name}. CROSS ${B.cross}, terminé.`)],opts:[
+   O(`${B.name}, terminé.`,1,'Le CROSS a dit « Terminé » : l’échange est clos, on libère le 16.'),
+   O('Merci ! Au fait, vous avez la météo pour demain ? À vous.',0,'Le 16 n’est pas fait pour bavarder : les bulletins météo sont annoncés sur le 16 et diffusés sur d’autres canaux.'),
+   O('Je repasse mon message toutes les cinq minutes sur le 16 ? À vous.',0,'Le CROSS prend le relais pour la diffusion : inutile d’encombrer le 16.')]}]},
+{id:'mob',n:'Homme à la mer',sub:'Un équipier passe par-dessus bord',lvl:'M',natOk:['Homme à la mer'],
+ sit:B=>`Il est ${B.T}. Au largue, dans 18 nœuds de vent, un équipier non attaché est passé par-dessus bord il y a une minute. Son gilet automatique s’est gonflé. La bouée fer à cheval est lancée, le bouton MOB du GPS enfoncé, et un équipier le montre du bras sans le quitter des yeux.`,
+ nat:()=>'Homme à la mer depuis une minute, gilet gonflé, toujours en vue',ass:()=>'Demandons assistance pour la récupération',
+ oth:B=>`${cap(B.desc)}, nous manœuvrons pour revenir sur lui`,
+ why:'Une personne à l’eau est en danger de mort : froid, noyade, perte de vue. C’est toujours une détresse, MAYDAY, même si vous pensez la récupérer seuls.',
+ dlg:B=>[
+  {lines:[X(`${B.name}, la personne est-elle toujours en vue ? Porte-t-elle un gilet ? À vous.`)],opts:[
+   O('Toujours en vue, un équipier la désigne du bras. Gilet automatique gonflé. À vous.',1),
+   O('Elle nage bien, elle va revenir vers le bateau. À vous.',0,'Un voilier dérive plus vite qu’on ne nage : c’est au bateau de revenir, et le froid épuise en quelques minutes.'),
+   O('Je ne sais pas, tout le monde est autour de la VHF. À vous.',0,'Un équipier ne fait qu’une chose : garder la personne en vue et la montrer du bras, sans la quitter des yeux.')]},
+  {lines:[X('Quelles sont vos intentions ? À vous.')],opts:[
+   O('Nous affalons et revenons sur elle au moteur, après avoir vérifié qu’aucun bout ne traîne dans l’eau. À vous.',1),
+   O('Nous gardons notre route en attendant l’hélicoptère. À vous.',0,'Chaque minute éloigne le bateau : on manœuvre aussitôt pour revenir, les secours viennent en renfort.'),
+   O('Tout le monde se penche pour la chercher, on lâche la barre un moment. À vous.',0,'Il faut un barreur à la barre et un veilleur dédié : un bateau sans barreur s’éloigne et peut empanner.')]},
+  {lines:[X('Reçu. Un hélicoptère et la vedette SNSM la plus proche sont engagés. Ne perdez pas la personne de vue et signalez immédiatement sa récupération. À vous.')],opts:[
+   O(`Reçu : hélicoptère et vedette engagés, on garde la personne en vue, on vous rappelle dès qu’elle est à bord. ${B.name}, à vous.`,1),OKM(),
+   O('Inutile, on va y arriver seuls, annulez les secours. Terminé.',0,'On n’annule jamais les secours tant que la personne n’est pas à bord et en bon état : le CROSS décidera.')]}]},
+{id:'bles',n:'Blessé à bord',sub:'Un équipier se fait mal',lvl:'P',
+ sit:B=>`Il est ${B.T}. En prenant un ris, un équipier de 45 ans a reçu la bôme sur l’avant-bras. Il est conscient et respire normalement, mais son bras est déformé et très douloureux. ${B.port} est à environ deux heures de route.`,
+ nat:()=>'Équipier blessé à l’avant-bras, fracture probable, conscient',ass:()=>'Demandons une consultation médicale',
+ oth:B=>`${cap(B.desc)}, faisons route vers ${B.port}`,
+ why:'Le blessé a besoin d’un avis médical, mais sa vie n’est pas menacée dans l’immédiat : c’est une urgence médicale, PAN PAN. Un blessé inconscient ou qui saigne abondamment justifierait un MAYDAY.',
+ dlg:B=>[
+  {lines:[X(`${B.name}, donnez l’âge du blessé, son état de conscience et ce que vous observez. À vous.`)],opts:[
+   O('Homme de 45 ans, conscient, respire normalement, avant-bras déformé et douloureux, ne saigne pas. À vous.',1),
+   O('Il va très mal, venez vite, je ne sais pas ce qu’il a ! À vous.',0,'Restez factuel : âge, conscience, respiration, ce que vous voyez. Le médecin en a besoin pour juger de la gravité.'),
+   O('Il a mal au bras, ce n’est sûrement rien. On verra au port. Terminé.',0,'Après un PAN PAN, on ne coupe pas l’échange : laissez le CROSS et le médecin décider.')]},
+  {lines:[X('Reçu. Je vous mets en relation avec le médecin du centre de consultation médicale maritime. Dégagez sur le canal 6-7. À vous.')],opts:DEGAGE(B,'Reçu, je l’appelle sur le canal 9. À vous.')},
+  {lines:[],radio:67,q:'Réglez la VHF sur le canal 67 pour parler au médecin.'},
+  {lines:[X(`${B.name}, ici le médecin, sur le 6-7. Immobilisez le bras dans la position où il se trouve, avec une attelle et une écharpe, sans chercher à le redresser. Donnez du paracétamol de la pharmacie de bord. Faites route vers ${B.port} : les pompiers vous attendront au ponton. À vous.`,'Médecin, consultation maritime')],opts:[
+   O(`Reçu : bras immobilisé sans le redresser, paracétamol, route vers ${B.port}, pompiers au ponton. ${B.name}, à vous.`,1),
+   O('On va remettre l’os en place, un équipier a fait du secourisme. À vous.',0,'On ne tente jamais de réduire une fracture : on immobilise dans la position trouvée.'),OKM()]}]},
+{id:'feu',n:'Feu à bord',sub:'Fumée dans le compartiment moteur',lvl:'M',natOk:['Incendie, explosion'],
+ sit:B=>`Il est ${B.T}. Une fumée épaisse sort du compartiment moteur de ${B.name}. Vous avez coupé le moteur et vidé un extincteur par la trappe prévue, mais les flammes reprennent et la fumée envahit le carré.`,
+ nat:()=>'Incendie dans le compartiment moteur, non maîtrisé',ass:()=>'Demandons une assistance immédiate',
+ oth:B=>`${cap(B.desc)}, équipage regroupé dans le cockpit avec gilets, radeau paré`,
+ why:'Un feu qu’on ne maîtrise pas peut détruire un bateau en quelques minutes : c’est une détresse, MAYDAY.',
+ dlg:B=>[
+  {lines:[X(`${B.name}, le feu est-il maîtrisé ? Y a-t-il des blessés ? À vous.`)],opts:[
+   O('Feu non maîtrisé, fumée dans le carré, pas de blessé. Tout l’équipage est sur le pont avec gilet. À vous.',1),
+   O('On ouvre grand le capot moteur pour voir d’où ça vient. À vous.',0,'Ouvrir le compartiment apporte de l’air au feu, qui repart de plus belle. On garde fermé et on n’injecte l’extincteur que par la trappe.'),
+   O('Ça va s’éteindre tout seul, on vous tient au courant. Terminé.',0,'Un feu à bord ne s’éteint pas tout seul : restez en contact avec le CROSS.')]},
+  {lines:[X('Reçu. Fermez l’arrivée de gaz et de gazole, ne rouvrez pas le compartiment, prenez la VHF portable et préparez le radeau. La vedette SNSM est engagée, arrivée estimée dans 15 minutes. À vous.')],opts:[
+   O(`Reçu : gaz et gazole fermés, compartiment fermé, VHF portable, radeau paré, vedette dans 15 minutes. ${B.name}, à vous.`,1),
+   O('Reçu. Je descends chercher les papiers du bateau dans le carré. À vous.',0,'On ne retourne pas dans une cabine enfumée : les fumées toxiques tuent avant les flammes.'),OKM()]}]},
+{id:'derive',n:'Dérive sur les roches',sub:'Moteur en panne près de la côte',lvl:'M',natOk:['Désemparé, à la dérive'],
+ sit:B=>`Il est ${B.T}. Le moteur de ${B.name} a calé et refuse de redémarrer. Un vent de 25 nœuds vous pousse vers une côte de rochers, à 500 mètres. Vous avez mouillé, mais l’ancre dérape sur un fond de roche. Il reste peut-être dix minutes avant de toucher.`,
+ nat:()=>'Panne moteur, l’ancre dérape, nous dérivons sur les rochers à 500 mètres',ass:()=>'Demandons un remorquage d’urgence',
+ oth:B=>`${cap(B.desc)}, impossible de remonter au vent à la voile`,
+ why:'Une simple panne moteur au large serait une urgence (PAN PAN). Ici, les rochers sont à quelques minutes : danger grave et imminent, c’est une détresse, MAYDAY.',
+ dlg:B=>[
+  {lines:[X(`${B.name}, à quelle distance êtes-vous des roches, et à quelle vitesse dérivez-vous ? À vous.`)],opts:[
+   O('Roches à 500 mètres sous le vent. Nous dérivons d’environ un nœud malgré l’ancre. À vous.',1),
+   O('Assez près, je ne saurais pas dire. À vous.',0,'Avec le GPS ou la carte, donnez une distance et une vitesse de dérive : ce sont elles qui fixent l’urgence des moyens.'),
+   O('On va essayer de passer entre les rochers pour rejoindre la plage. À vous.',0,'Ne cherchez pas à passer dans les cailloux : freinez la dérive (toute la chaîne, une deuxième ancre) et attendez les secours.')]},
+  {lines:[X('Reçu. La vedette SNSM appareille, arrivée dans 15 minutes. Filez toute votre chaîne, mouillez une deuxième ancre si vous pouvez, faites capeler les gilets et préparez une remorque. À vous.')],opts:[
+   O(`Reçu : toute la chaîne filée, deuxième ancre, gilets capelés, remorque prête, vedette dans 15 minutes. ${B.name}, à vous.`,1),
+   O('Reçu, on remonte l’ancre pour essayer de repartir à la voile. À vous.',0,'Remonter l’ancre, c’est supprimer le seul frein qui reste : gardez-la au fond et filez toute la chaîne.'),OKM()]}]},
+{id:'veille',n:'Veille sur le 16',sub:'Un autre bateau appelle',lvl:'W',
+ sit:B=>`Il est ${B.T}. ${B.name} navigue tranquillement près ${B.lm}, la VHF en veille sur le canal 16, comme il se doit. Soudain, le haut-parleur grésille…`,
+ dlg:B=>{const O2=B.other;return[
+  {lines:[OT(`MAYDAY, MAYDAY, MAYDAY. Ici ${O2}, ${O2}, ${O2}… voie d’eau… nous coulons… position ${B.opos}… quatre personnes à bord… À vous.`,O2)],q:'Que faites-vous ?',opts:[
+   O('Je garde le silence, je note l’heure et la position, et j’écoute si le CROSS accuse réception.',1,'Le CROSS doit pouvoir répondre sans être brouillé. S’il ne répondait pas au bout de quelques minutes, vous pourriez relayer.',false),
+   O(`${O2}, ici ${B.name}, on vous a entendus, courage ! À vous.`,0,'Laissez d’abord le CROSS accuser réception : en parlant, vous risquez de couvrir sa réponse.'),
+   O('Je passe sur le 72 pour en discuter avec un bateau ami.',0,'Restez sur le 16 : vous êtes peut-être le bateau le plus proche, et le CROSS va donner des consignes.',false)]},
+  {lines:[X(`MAYDAY ${O2}, ${O2}, ${O2}, ici CROSS ${B.cross}, ${B.cross}, ${B.cross}. Reçu MAYDAY.`),X(`MAYDAY. À tous, à tous, à tous, ici CROSS ${B.cross}. Silence Mayday.`)],q:'Le CROSS impose le « Silence Mayday ». Qu’est-ce que cela veut dire ?',opts:[
+   O('Plus personne n’émet sur le 16, sauf pour le trafic de cette détresse.',1,'',false),
+   O('Le sauvetage est terminé, on peut reparler normalement.',0,'C’est « Silence fini » qui annonce la fin du trafic de détresse.',false),
+   O('Tout le monde doit éteindre sa VHF.',0,'Surtout pas : on reste à l’écoute, on se tait seulement.',false)]},
+  {lines:[X(`MAYDAY RELAY, MAYDAY RELAY, MAYDAY RELAY. À tous, à tous, à tous, ici CROSS ${B.cross}. Le voilier ${O2} coule en position ${B.opos}, quatre personnes à bord. Tout navire à proximité est prié de se signaler au CROSS ${B.cross}. À vous.`)],q:`D’après le GPS, ${O2} est à 2 milles, à 20 minutes de route. Que faites-vous ?`,opts:[
+   O(`CROSS ${B.cross}, ici ${B.name}, ${B.name}, ${B.name}. Je suis à 2 milles ${B.me2o} de ${O2}, je peux être sur zone dans 20 minutes. À vous.`,1,'Tout bateau doit porter assistance s’il le peut sans se mettre en danger. On se signale au CROSS, qui coordonne.'),
+   O('Je me tais : les secours professionnels vont s’en occuper.',0,'Tout capitaine doit prêter assistance à des personnes en danger en mer, si cela ne met pas son propre bord en péril. Signalez-vous : le CROSS décidera.',false),
+   O(`${O2}, ${O2}, ici ${B.name}, tenez bon, on arrive ! À vous.`,0,'C’est le CROSS qui coordonne les secours : signalez-vous à lui, il vous donnera des consignes.')]},
+  {lines:[X(`${B.name}, ici CROSS ${B.cross}. Reçu, merci. Faites route sur ${O2}, préparez des bouts et une échelle de bain, et rendez compte à votre arrivée sur zone. À vous.`)],opts:[
+   O(`Reçu : route sur ${O2}, bouts et échelle parés, je rends compte à l’arrivée. ${B.name}, à vous.`,1),OKM(),
+   O('Reçu. On appelle d’abord le port sur le 16 pour réserver une place. À vous.',0,'Pendant un « Silence Mayday », pas d’appel de routine sur le 16 : la réservation attendra.')]},
+  {lines:[X(`MAYDAY. À tous, à tous, à tous, ici CROSS ${B.cross}. ${O2} : quatre personnes récupérées par la vedette SNSM. Silence fini.`)],q:'Que signifie « Silence fini » ?',opts:[
+   O('Le trafic de détresse est terminé : le canal 16 retrouve son usage normal.',1,'',false),
+   O('Il faut continuer à se taire jusqu’au lendemain.',0,'« Silence fini » lève l’interdiction : le 16 sert de nouveau aux appels normaux, brefs, avant de dégager sur un autre canal.',false),
+   O('Le CROSS ferme et ne veille plus le 16.',0,'Les CROSS veillent le 16 jour et nuit, toute l’année.',false)]}]}}];
+const LVL={M:['MAYDAY','Détresse','Danger grave et imminent pour le navire ou les personnes à bord.'],P:['PAN PAN','Urgence','Problème sérieux pour le navire ou une personne, sans danger immédiat pour la vie.'],S:['SÉCURITÉ','Sécurité','Avertissement important pour la sécurité de la navigation ou la météo.']};
+const LAB={o:'Niveau d’urgence',to:'Destinataire',id:'Identification',r:'Rappel du nom',pos:'Position',nat:'Nature',ass:'Assistance demandée',pob:'Personnes à bord',oth:'Autres informations',end:'Fin du message'};
+const IMP={o:'Le premier mot (MAYDAY, PAN PAN, SÉCURITÉ) donne la priorité du message.',id:'Sans identification, le CROSS ne sait pas qui appelle.',pos:'Sans position, les secours ne savent pas où aller.',nat:'La nature du problème fixe les moyens à envoyer.',ass:'Dites ce dont vous avez besoin.',pob:'Le nombre de personnes à bord dit combien il faut en chercher.',end:'« À vous » ou « Terminé » indique à l’autre s’il peut parler.'};
+
+let S,best={},snd=true,holdT=null,holdS=0,chT=null,abcT=null;
+try{best=JSON.parse(localStorage.getItem('mps-best')||'{}')||{}}catch(e){}
+try{snd=localStorage.getItem('mps-snd')!=='0'}catch(e){}
+const save=()=>{try{localStorage.setItem('mps-best',JSON.stringify(best))}catch(e){}};
+
+/* son et voix */
+let AC=null;
+function ac(){if(!snd)return null;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){AC=null}return AC}
+function tone(f,t0,d,v=.05,type='square'){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+t0;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.setValueAtTime(v,t+d-.02);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.03)}
+function sq(){const a=ac();if(!a)return;const n=Math.floor(a.sampleRate*.16),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();f.type='bandpass';f.frequency.value=1700;f.Q.value=.8;g.gain.value=.14;s.buffer=b;s.connect(f).connect(g).connect(a.destination);s.start()}
+function alarm(dur=1.2){for(let t=0;t<dur;t+=.3){tone(2100,t,.15);tone(1300,t+.15,.15)}}
+const sayable=t=>t.replace(/(\d+)°(\d+),(\d)' ([NSEW])/g,(m,d,mi,de,h)=>`${+d} degrés ${+mi} virgule ${de} ${({N:'nord',S:'sud',E:'est',W:'ouest'})[h]}`).replace(/6-7/g,'six-sept').replace(/SNSM/g,'S N S M').replace(/CROSS/g,'Cross').replace(/MAYDAY/g,'Mayday').replace(/RELAY/g,'Relay').replace(/PAN PAN/g,'Pan pan').replace(/SÉCURITÉ/g,'Sécurité');
+function speak(t){if(!snd||!('speechSynthesis' in window))return;try{const u=new SpeechSynthesisUtterance(sayable(t));u.lang='fr-FR';const v=speechSynthesis.getVoices().find(v=>/^fr/i.test(v.lang));if(v)u.voice=v;u.rate=1.04;speechSynthesis.speak(u)}catch(e){}}
+function hush(){try{'speechSynthesis' in window&&speechSynthesis.cancel()}catch(e){}}
+
+/* partie */
+function note(k,t){S.notes.push({k,t})}
+function log(w,t,who){S.log.push({w,t,who:who||''});if(w==='cross'||w==='other'){sq();speak(t)}}
+function newRun(i){
+ hush();clearInterval(abcT);abcT=null;
+ if(i===SC.length)return newAbc();
+ const sc=SC[i],B=mkBoat(),W=sc.lvl==='W';
+ S={v:1,mode:'sc',i,rid:Math.random(),B,ph:W?'dlg':'lvl',pick:null,
+  R:{ch:W?16:72,pw:W?'H':'L',cover:false,nat:0,menu:false,calls:[],dis:false,ack:false,natSent:0,fa:false,faDone:false,lcd:W?'VEILLE CANAL 16':'',hold:0,tx:false},
+  built:[],tiles:null,model:null,alts:null,chErr:false,pwTx:null,needPos:false,warn:'',
+  steps:null,si:0,ans:null,ord:null,dsc:[],log:[],notes:[],sc:{lvl:0,radio:0,msg:0,dlg:0},total:0};
+ log('sys',W?`VHF allumée, veille sur le canal 16 · ${B.name} · MMSI ${B.mmsi}`:`VHF allumée sur le canal 72, puissance basse · ${B.name} · MMSI ${B.mmsi}`);
+ if(W)buildDlg();
+ renderAll();
+}
+function chooseLevel(l){const sc=SC[S.i];if(S.pick)return;S.pick=l;S.sc.lvl=l===sc.lvl?20:0;if(l!==sc.lvl)note('Niveau',`Vous avez choisi ${LVL[l][0]}. ${sc.why}`);renderAll();$('#bNext')?.focus()}
+function buildTiles(){
+ const sc=SC[S.i],B=S.B,L=sc.lvl,N=B.name;
+ const id={k:'id',t:`Ici ${N}, ${N}, ${N}, indicatif ${B.cs}, MMSI ${B.mmsi}`},pos={k:'pos',t:`Position : ${B.pos}, ${B.rel}`};
+ const nat={k:'nat',t:sc.nat(B)},oth={k:'oth',t:sc.oth(B)},pob={k:'pob',t:`${B.pob} personnes à bord`},to={k:'to',t:'À tous, à tous, à tous'};
+ let m;
+ if(L==='M')m=[{k:'o',t:'MAYDAY, MAYDAY, MAYDAY'},id,{k:'r',t:`MAYDAY ${N}`},pos,nat,{k:'ass',t:sc.ass(B)},pob,oth,{k:'end',t:'À vous'}];
+ else if(L==='P')m=[{k:'o',t:'PAN PAN, PAN PAN, PAN PAN'},to,id,pos,nat,{k:'ass',t:sc.ass(B)},pob,oth,{k:'end',t:'À vous'}];
+ else m=[{k:'o',t:'SÉCURITÉ, SÉCURITÉ, SÉCURITÉ'},to,id,nat,pos,oth,{k:'end',t:'Terminé'}];
+ const x=[
+  {k:'xo',t:L==='M'?'PAN PAN, PAN PAN, PAN PAN':L==='P'?'MAYDAY, MAYDAY, MAYDAY':'PAN PAN, PAN PAN, PAN PAN',why:'On annonce un seul niveau d’urgence, le même du début à la fin.'},
+  {k:'xe',t:L==='S'?'À vous':'Terminé',why:L==='S'?'Un message de sécurité adressé à tous n’attend pas de réponse : il se termine par « Terminé ».':'« Terminé » clôt l’échange. Après une détresse ou une urgence, vous attendez une réponse : « À vous ».'},
+  {k:'xv',t:`Position : pas très loin ${B.lm}, je crois`,why:'Une position vague fait perdre de précieuses minutes : lisez latitude et longitude sur le GPS, ou donnez une distance et une direction depuis un point connu.'},
+  pick([{k:'xb',t:'Bonjour, désolé de vous déranger, on a un petit souci…',why:'Pas de formule de politesse : le message suit un ordre fixe pour être compris du premier coup.'},{k:'xa',t:'Allô ? Vous m’entendez ?',why:'Pas de « allô » : on annonce directement le niveau d’urgence, puis son identité.'}])];
+ S.model=m;const ks=m.map(t=>t.k);S.alts=L==='S'?[ks,['o','to','id','pos','nat','oth','end']]:[ks];
+ S.tiles=shuf([...m,...x]);S.built=[];
+}
+function lcs(a,b){const d=Array.from({length:a.length+1},()=>new Array(b.length+1).fill(0));for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=a[i-1]===b[j-1]?d[i-1][j-1]+1:Math.max(d[i-1][j],d[i][j-1]);return d[a.length][b.length]}
+function scoreMsg(){
+ const keys=S.built.map(j=>S.tiles[j].k),good=keys.filter(k=>k[0]!=='x'),bad=S.built.map(j=>S.tiles[j]).filter(t=>t.k[0]==='x');
+ let l=0;for(const a of S.alts)l=Math.max(l,lcs(a,good));
+ for(const t of bad)note('Message',`« ${t.t} » : ${t.why}`);
+ for(const t of S.model)if(IMP[t.k]&&!keys.includes(t.k)&&!(t.k==='pos'&&keys.includes('xv')))note('Message',`Il manque : ${LAB[t.k].toLowerCase()}. ${IMP[t.k]}`);
+ if(l<good.length)note('Message','Certaines phrases ne sont pas à leur place : le message type est rappelé plus bas.');
+ S.needPos=!keys.includes('pos')||keys.includes('xv');
+ S.sc.msg=Math.max(0,Math.round(30*l/S.model.length)-4*bad.length);
+}
+function transmit(){
+ if(S.ph!=='cmp'||S.built.length<4)return;
+ const R=S.R;txFlash();
+ if(R.ch!==16){S.chErr=true;log('sys',`Émission sur le canal ${R.ch}… Aucune réponse.`);S.warn=`Personne ne répond : vous avez parlé sur le canal ${R.ch}. Le CROSS et les navires veillent le canal 16. Passez sur le 16, puis émettez de nouveau.`;renderAll();return}
+ S.warn='';S.pwTx=R.pw;
+ log('me',S.built.map(j=>S.tiles[j].t).join('\n'));
+ scoreMsg();S.ph='dlg';buildDlg();
+}
+function buildDlg(){
+ const sc=SC[S.i],B=S.B,L=sc.lvl;let st=sc.dlg(B);
+ if(L==='M')st=[spellStep(B),...st];
+ if((L==='M'||L==='P')&&S.needPos)st=[posStep(B),...st];
+ if(L==='M')st[0].lines.unshift(X(`MAYDAY ${B.name}, ${B.name}, ${B.name}, ici CROSS ${B.cross}, ${B.cross}, ${B.cross}. Reçu MAYDAY.`));
+ if(L==='P')st[0].lines.unshift(X(`PAN PAN ${B.name}, ${B.name}, ${B.name}, ici CROSS ${B.cross}, ${B.cross}, ${B.cross}. Reçu PAN PAN.`));
+ S.steps=st;S.si=0;startStep();
+}
+function curSt(){return S.steps&&S.steps[S.si]}
+function startStep(){
+ const st=curSt(),B=S.B;S.ans=null;S.ord=st.opts?shuf(st.opts.map((_,i)=>i)):null;
+ for(const l of st.lines)log(l.w,l.t,l.who||(l.w==='cross'?`CROSS ${B.cross}`:l.who));
+ if(st.radio&&S.R.ch===st.radio)S.ans='radio';
+ renderAll();
+}
+function answer(k){
+ const st=curSt();if(!st||!st.opts||S.ans!==null)return;
+ const o=st.opts[S.ord[k]];S.ans=k;S.dsc.push(o.ok);
+ if(o.r)log('me',o.t);else log('sys',`Vous : ${o.t}`);
+ if(!o.ok)note('Échanges',`« ${o.t} » : ${o.why}`);
+ renderAll();requestAnimationFrame(()=>$('#bNext')?.focus());
+}
+function next(){
+ if(S.ph==='lvl'){S.ph='radio';return renderAll()}
+ if(S.ph==='radio'){S.ph='cmp';if(!S.tiles)buildTiles();return renderAll()}
+ if(S.ph==='dlg'){if(S.ans===null)return;S.si++;if(S.si>=S.steps.length)return finish();return startStep()}
+}
+function radioScore(){
+ const sc=SC[S.i],R=S.R,L=sc.lvl;let s=0;
+ if(L==='M'){
+  if(R.dis){const n=NAT[R.natSent];if(sc.natOk.includes(n))s+=10;else if(R.natSent===0){s+=8;note('Radio','Nature « non précisée » : l’alerte part quand même, mais une nature précise aide le CROSS à engager les bons moyens.')}else{s+=6;note('Radio',`Nature « ${n} » : ici, « ${sc.natOk[0]} » était plus juste.`)}}
+  else if(R.calls.includes('U')){s+=3;note('Radio','Pour une détresse, c’est le bouton DISTRESS qu’il faut presser : l’alerte part en priorité absolue, avec votre MMSI et votre position GPS.')}
+  else note('Radio','Pas d’alerte ASN : le bouton DISTRESS envoie en quelques secondes votre MMSI et votre position GPS au CROSS et aux navires proches, même si personne ne vous entend à la voix.');
+ }else{
+  const w=L==='P'?'U':'S',o=L==='P'?'S':'U';
+  if(R.calls.includes(w))s+=10;else if(R.calls.includes(o)){s+=5;note('Radio',`L’appel ASN est parti dans la mauvaise catégorie (${o==='U'?'Urgence':'Sécurité'}).`)}
+  else note('Radio',`Pas d’appel ASN : l’appel « tous navires » de catégorie ${L==='P'?'Urgence':'Sécurité'} prévient tous les postes équipés et le CROSS avant votre message.`);
+ }
+ if(!S.chErr)s+=5;else note('Radio','Vous avez d’abord parlé sur un autre canal que le 16 : en mer, la VHF reste en veille sur le 16.');
+ if(S.pwTx==='H')s+=5;else note('Radio','Puissance basse (1 W) : elle ne porte qu’à quelques milles. Pour joindre le CROSS, passez en puissance haute (25 W).');
+ if(R.fa){s-=10;if(!R.faDone){s-=5;note('Radio','La fausse alerte n’a pas été annulée : le CROSS la traite comme une vraie détresse.')}}
+ return Math.max(0,Math.min(20,s));
+}
+function finish(){
+ const sc=SC[S.i],W=sc.lvl==='W',c=S.dsc.filter(Boolean).length,n=S.dsc.length||1;
+ S.sc.dlg=Math.round((W?100:30)*c/n);
+ if(W){if(S.R.fa)S.sc.dlg=Math.max(0,S.sc.dlg-15);S.total=S.sc.dlg}else{S.sc.radio=radioScore();S.total=S.sc.lvl+S.sc.radio+S.sc.msg+S.sc.dlg}
+ if(!(best[sc.id]>=S.total)){best[sc.id]=S.total;save()}
+ S.ph='end';renderAll();requestAnimationFrame(()=>$('#step').scrollIntoView({block:'start',behavior:'smooth'}));
+}
+
+/* VHF */
+function txFlash(){const R=S.R;R.tx=true;sq();renderVhf();setTimeout(()=>{if(S&&S.R===R){R.tx=false;renderVhf()}},900)}
+function chStep(d){const R=S.R;let i=CHS.indexOf(R.ch);if(i<0)i=CHS.indexOf(16);R.ch=CHS[(i+d+CHS.length)%CHS.length];R.lcd='';chChanged()}
+function chChanged(){const st=S.mode==='sc'&&S.ph==='dlg'&&curSt();if(st&&st.radio&&S.R.ch===st.radio&&S.ans===null){S.ans='radio';log('sys',`VHF sur le canal ${st.radio}.`);renderAll();requestAnimationFrame(()=>$('#bNext')?.focus())}else{renderVhf();renderMirror()}}
+function key(a){
+ if(!S||S.mode!=='sc')return;const R=S.R;ac();
+ if(a==='k16'){R.ch=16;R.lcd='';chChanged()}
+ else if(a==='hl'){R.pw=R.pw==='H'?'L':'H';R.lcd=R.pw==='H'?'PUISSANCE HAUTE · 25 W':'PUISSANCE BASSE · 1 W';renderVhf();renderMirror()}
+ else if(a==='asn'){R.menu=!R.menu;renderVhf()}
+ else if(a==='cover'){R.cover=!R.cover;R.menu=false;R.lcd=R.cover?'VOLET OUVERT · CHOISIR LA NATURE PUIS MAINTENIR DISTRESS':'';renderVhf()}
+ else if(a==='ptt'){if(S.ph==='cmp'&&S.built.length>=4)transmit();else{txFlash();R.lcd=S.ph==='cmp'?'COMPOSEZ D’ABORD VOTRE MESSAGE':'TX · RIEN À DIRE POUR L’INSTANT';renderVhf()}}
+}
+function asnSend(c){
+ const R=S.R;R.menu=false;R.calls.push(c);R.ch=16;tone(1800,0,.12,.04);tone(1800,.18,.12,.04);
+ R.lcd=`APPEL TOUS NAVIRES · ${c==='U'?'URGENCE':'SÉCURITÉ'} · ENVOYÉ`;
+ log('sys',`ASN · Appel tous navires, catégorie ${c==='U'?'Urgence':'Sécurité'}, envoyé avec votre MMSI. Passage automatique sur le canal 16.`);
+ if(S.mode==='sc'&&SC[S.i].lvl==='W')note('Radio','Appel ASN sans raison pendant une détresse en cours : il encombre les écrans de tous les postes.');
+ chChanged();renderAll();
+}
+function disDown(){
+ const R=S.R;if(!R.cover||R.dis||holdT)return;ac();holdS=performance.now();
+ holdT=setInterval(()=>{const e=(performance.now()-holdS)/1000;R.hold=Math.min(1,e/3);R.lcd=`ALERTE DE DÉTRESSE · MAINTENEZ… ${Math.max(1,Math.ceil(3-e))}`;tone(1500,0,.05,.03);renderVhf();if(e>=3){clearInterval(holdT);holdT=null;R.hold=0;sendDis()}},250);
+ R.lcd='ALERTE DE DÉTRESSE · MAINTENEZ… 3';renderVhf();
+}
+function disUp(){if(!holdT)return;clearInterval(holdT);holdT=null;S.R.hold=0;S.R.lcd='RELÂCHÉ TROP TÔT · ALERTE NON ENVOYÉE';renderVhf()}
+function sendDis(){
+ const R=S.R,sc=SC[S.i],rid=S.rid;R.dis=true;R.natSent=R.nat;R.ch=16;R.lcd='ALERTE DE DÉTRESSE ENVOYÉE · ATTENTE DE L’ACCUSÉ';alarm();
+ log('sys',`ASN · Alerte de détresse envoyée : MMSI ${S.B.mmsi}, position GPS, nature « ${NAT[R.nat]} ». Répétée automatiquement jusqu’à l’accusé de réception.`);
+ if(sc.lvl!=='M'){R.fa=true;note('Radio','Fausse alerte : le bouton DISTRESS est réservé à la détresse, quand le danger est grave et imminent. Elle mobilise les secours : on l’annule aussitôt à la voix sur le 16.')}
+ setTimeout(()=>{if(S&&S.rid===rid&&S.R.dis&&!S.R.ack)ackDis()},3200);renderAll();
+}
+function ackDis(){const R=S.R;R.ack=true;R.ch=16;R.lcd=`ACCUSÉ DE RÉCEPTION · CROSS ${S.B.cross.toUpperCase()}`;alarm(.6);log('sys',`ASN · Accusé de réception reçu du CROSS ${S.B.cross}. La VHF reste sur le canal 16.`);renderAll()}
+function cancelFA(){
+ const R=S.R,B=S.B;if(R.ch!==16){S.warn2=`Vous êtes sur le canal ${R.ch} : l’annulation se fait sur le 16.`;return renderAll()}
+ S.warn2='';R.faDone=true;txFlash();
+ log('me',`À tous, à tous, à tous, ici ${B.name}, ${B.name}, ${B.name}, MMSI ${B.mmsi}. Annulez mon alerte ASN de détresse de ${B.T}. ${B.name}, terminé.`);renderAll();
+}
+
+/* rendu */
+function typo(el){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const t=n.nodeValue,u=t.replace(/ ([:;!?»])/g,'\u00a0$1').replace(/« /g,'«\u00a0');if(u!==t)n.nodeValue=u}}
+function renderAll(){document.body.classList.toggle('abc',S.mode==='abc');renderHead();renderSit();renderStep();renderVhf();renderLog();renderList();['#sit','#step','#log'].forEach(s=>typo($(s)))}
+function renderHead(){
+ $('#stOk').textContent=`${SC.filter(s=>best[s.id]>=70).length}/${SC.length}`;
+ $('#stAbc').textContent=best.abc!=null?best.abc:'–';
+ $('#bSnd').textContent=snd?'Son et voix : oui':'Son et voix : non';$('#bSnd').setAttribute('aria-pressed',snd);
+}
+function renderSit(){
+ if(S.mode==='abc'){$('#sit').innerHTML=`<span class="kick">Entraînement</span><h2>Alphabet radio</h2><p class="story">À la radio, on épelle noms de bateaux, indicatifs et mots difficiles avec l’alphabet international. Une minute pour épeler le plus de lettres possible.</p><p class="note">Touchez le bon mot pour chaque lettre, ou tapez 1, 2, 3 ou 4 au clavier.</p>`;return}
+ const sc=SC[S.i],B=S.B,W=sc.lvl==='W';
+ $('#sit').innerHTML=`<span class="kick">Scénario ${S.i+1} sur ${SC.length}</span><h2>${esc(sc.n)}</h2><p class="story">${esc(sc.sit(B))}</p>${W?'':'<p class="note">La VHF est restée sur le canal 72, en puissance basse, depuis la dernière conversation avec un bateau ami.</p>'}
+ <dl class="facts"><div class="w"><dt>Bateau</dt><dd>${esc(B.name)}, ${esc(B.desc)}</dd></div><div><dt>Indicatif</dt><dd>${B.cs}</dd></div><div><dt>MMSI</dt><dd>${B.mmsi}</dd></div>
+ <div><dt>Personnes à bord</dt><dd>${B.pob}</dd></div><div><dt>CROSS compétent</dt><dd>CROSS ${esc(B.cross)}</dd></div>
+ <div class="w"><dt>Position GPS</dt><dd>${B.pos}</dd></div><div class="w"><dt>Repère</dt><dd>${esc(cap(B.rel))}</dd></div></dl>`;
+}
+function strip(){const ph=['lvl','radio','cmp','dlg','end'],i=ph.indexOf(S.ph);return `<div class="strip">${['1. Niveau','2. VHF','3. Message','4. CROSS'].map((t,j)=>`<span class="${j===i?'on':j<i?'dn':''}">${t}</span>`).join('')}</div>`}
+function faBanner(){const R=S.R;if(!R.fa||R.faDone)return'';return `<div class="warn" role="alert"><p><b>Fausse alerte de détresse !</b> Le bouton DISTRESS est réservé au danger grave et imminent. Annulez-la tout de suite, à la voix, sur le canal 16.</p>${S.warn2?`<p>${esc(S.warn2)}</p>`:''}<button class="sec" data-a="cancelFA">Annuler l’alerte à la voix</button></div>`}
+function renderMirror(){const m=$('#mirror');if(!m)return;const R=S.R,a=R.dis?(R.ack?'alerte de détresse accusée':'alerte de détresse envoyée'):R.calls.length?`appel ASN ${R.calls.map(c=>c==='U'?'Urgence':'Sécurité').join(', ')}`:'aucun appel ASN';
+ m.innerHTML=`<span class="${R.ch===16?'g':''}">Canal ${R.ch}</span><span class="${R.pw==='H'?'g':''}">Puissance ${R.pw==='H'?'haute':'basse'}</span><span class="${R.dis||R.calls.length?'g':''}">${a}</span>`}
+function renderStep(){
+ const el=$('#step');
+ if(S.mode==='abc')return renderAbc(el);
+ const sc=SC[S.i],B=S.B,R=S.R,W=sc.lvl==='W';let h='';
+ if(S.ph==='lvl'){
+  h=`${strip()}<h3>Quel niveau d’urgence ?</h3><p class="sub">D’après la situation, quel message allez-vous passer ?</p><div class="lvls">${['M','P','S'].map(l=>`<button class="lvb ${l}${S.pick===l?' chosen':''}${S.pick&&l===sc.lvl?' right':''}" data-lv="${l}" ${S.pick?'disabled':''}><b>${LVL[l][0]}</b><i>${LVL[l][1]}</i><small>${LVL[l][2]}</small></button>`).join('')}</div>`;
+  if(S.pick){const ok=S.pick===sc.lvl;h+=`<div class="fb ${ok?'ok':'ko'}" role="status"><b>${ok?'Exact.':'Ce n’est pas le bon niveau.'}</b><p>${esc(sc.why)}</p>${ok?'':`<p>On continue avec le bon niveau : <b>${LVL[sc.lvl][0]}</b>.</p>`}</div><div class="acts"><button class="pri" id="bNext" data-a="next">Suite : la VHF</button></div>`}
+ }else if(S.ph==='radio'){
+  const L=sc.lvl,cat=L==='P'?'Urgence':'Sécurité';
+  h=`${strip()}${faBanner()}<h3>La VHF</h3><p class="sub">${L==='M'?'Votre VHF fixe a l’ASN (appel sélectif numérique) : un bouton suffit pour envoyer une alerte de détresse avec votre MMSI et votre position GPS. Envoyez-la, puis préparez-vous à parler.':`Avant de parler, prévenez tous les postes équipés par un appel ASN « tous navires », catégorie ${cat}. Puis préparez-vous à parler.`}</p>
+  <div class="mirror" id="mirror"></div>
+  <details class="hint"><summary>Indice : les gestes dans l’ordre</summary><ol>${L==='M'?'<li>Soulevez le volet rouge et choisissez la nature de la détresse, si vous avez le temps.</li><li>Maintenez le bouton DISTRESS jusqu’à la fin du décompte.</li><li>Attendez l’accusé de réception : la VHF passe seule sur le canal 16.</li><li>Passez en puissance haute (H/L).</li>':`<li>Touche ASN, puis « Tous navires · ${cat} ».</li><li>La VHF passe seule sur le canal 16.</li><li>Passez en puissance haute (H/L).</li>`}</ol></details>
+  <div class="acts"><button class="pri" id="bNext" data-a="next">Prendre le micro</button></div>`;
+ }else if(S.ph==='cmp'){
+  h=`${strip()}${faBanner()}<h3>Votre message</h3><p class="sub">Touchez les phrases dans l’ordre où vous les direz. Certaines sont des pièges. Touchez une ligne de votre message pour la retirer.</p>
+  ${S.warn?`<div class="warn" role="alert"><p>${esc(S.warn)}</p></div>`:''}
+  <ol id="built">${S.built.map((j,n)=>`<li><button data-rm="${n}" aria-label="Retirer : ${esc(S.tiles[j].t)}"><span>${esc(S.tiles[j].t)}</span><em aria-hidden="true">×</em></button></li>`).join('')}</ol>
+  <div class="tiles">${S.tiles.map((t,j)=>S.built.includes(j)?'':`<button class="tile" data-tl="${j}">${esc(t.t)}</button>`).join('')}</div>
+  <div class="acts"><button class="pri" data-a="ptt" ${S.built.length<4?'disabled':''}>Émettre (PTT)</button><button class="sec" data-a="clear" ${S.built.length?'':'disabled'}>Tout effacer</button></div>
+  <div class="mirror" id="mirror"></div>`;
+ }else if(S.ph==='dlg'){
+  const st=curSt();
+  h=`${W?'':strip()}${faBanner()}<h3>${W?'Veille sur le canal 16':'Échange avec le CROSS'}</h3>`;
+  for(const l of st.lines)h+=`<div class="bub ${l.w}"><small>${esc(l.who||(l.w==='cross'?'CROSS '+B.cross:''))}</small>${esc(l.t)}</div>`;
+  if(st.radio){
+   h+=`<p class="q">${esc(st.q)}</p><div class="mirror" id="mirror"></div>`;
+   h+=S.ans==='radio'?`<div class="fb ok" role="status"><b>Canal ${st.radio}.</b><p>On écoute avant de parler : le CROSS reprend la parole.</p></div>`:`<p class="sub">Maintenez ▲ CH pour faire défiler les canaux jusqu’au ${st.radio}.</p>`;
+   h+=`<div class="acts"><button class="pri" id="bNext" data-a="next" ${S.ans==='radio'?'':'disabled'}>Suite</button></div>`;
+  }else{
+   h+=`<p class="q">${esc(st.q||'Votre réponse :')}</p><div class="opts">${S.ord.map((oi,k)=>{const o=st.opts[oi];let c='';if(S.ans!==null){if(o.ok)c=' ok';else if(S.ans===k)c=' ko'}return `<button class="opb${c}" data-op="${k}" ${S.ans!==null?'disabled':''}><kbd>${k+1}</kbd><span>${esc(o.t)}</span></button>`}).join('')}</div>`;
+   if(S.ans!==null){const o=st.opts[S.ord[S.ans]];h+=`<div class="fb ${o.ok?'ok':'ko'}" role="status"><b>${o.ok?'Bonne réponse.':'Pas la meilleure réponse.'}</b>${o.why?`<p>${esc(o.why)}</p>`:''}</div><div class="acts"><button class="pri" id="bNext" data-a="next">${S.si+1>=S.steps.length?'Voir le bilan':'Suite'}</button></div>`}
+  }
+ }else if(S.ph==='end'){
+  const t=S.total,v=t>=85?'Message clair : le CROSS a tout compris du premier coup.':t>=70?'Bonne réaction, quelques détails à reprendre.':t>=50?'Les secours vous ont compris, mais avec du temps perdu.':'À revoir : relisez le message type ci-dessous et rejouez.';
+  h=`<h3>Bilan · ${esc(sc.n)}</h3><div class="big">${t}<small>/100</small></div><p>${v}</p>`;
+  if(!W)h+=`<dl class="rows"><div><dt>Niveau d’urgence</dt><dd>${S.sc.lvl} / 20</dd></div><div><dt>Utilisation de la VHF</dt><dd>${S.sc.radio} / 20</dd></div><div><dt>Message</dt><dd>${S.sc.msg} / 30</dd></div><div><dt>Échanges avec le CROSS</dt><dd>${S.sc.dlg} / 30</dd></div></dl>`;
+  const OR=['Niveau','Radio','Message','Échanges'],ns=S.notes.slice().sort((a,b)=>OR.indexOf(a.k)-OR.indexOf(b.k));
+  h+=ns.length?`<h4>À reprendre</h4><ul class="notes">${ns.map(n=>`<li><b>${esc(n.k)}.</b> ${esc(n.t)}</li>`).join('')}</ul>`:'<h4>Sans faute</h4><p>Aucune erreur relevée.</p>';
+  if(!W)h+=`<h4>Le message type</h4><ol class="model">${S.model.map(t=>`<li><span>${LAB[t.k]}</span>${esc(t.t)}</li>`).join('')}</ol>`;
+  else h+=`<h4>À retenir</h4><ul class="notes"><li>Quand on entend un MAYDAY : silence, on note l’heure et la position, on écoute.</li><li>« Silence Mayday » : plus d’émission sur le 16, sauf pour la détresse en cours.</li><li>« MAYDAY RELAY » : quelqu’un relaie la détresse d’un autre, souvent le CROSS.</li><li>Tout bateau doit porter assistance s’il le peut : on se signale au CROSS, qui coordonne.</li><li>« Silence fini » : le trafic normal reprend sur le 16.</li></ul>`;
+  h+=`<div class="acts"><button class="pri" data-a="again">Rejouer avec un autre bateau</button><button class="sec" data-a="nextSc">${S.i+1<SC.length?'Scénario suivant':'Alphabet radio'}</button></div>`;
+ }
+ el.innerHTML=h;renderMirror();
+}
+function renderVhf(){
+ const R=S&&S.mode==='sc'?S.R:{ch:16,pw:'H',cover:false,menu:false,lcd:'ENTRAÎNEMENT ALPHABET',hold:0,tx:false,dis:false};
+ $('#lcdCh').textContent=R.ch;$('#iPw').textContent=R.pw==='H'?'H 25 W':'L 1 W';$('#iPw').classList.add('on');
+ $('#iDsc').classList.toggle('on',!!(R.dis||R.calls&&R.calls.length));$('#iTx').classList.toggle('on',!!R.tx);$('#iW').classList.toggle('on',R.ch===16);
+ $('#lcdSt').textContent=R.lcd||(R.ch===16?'VEILLE CANAL 16':`CANAL ${R.ch}`);
+ $('#lcdGps').textContent=S&&S.B?`GPS ${S.B.pos}`:'GPS —';
+ const led=$('#led');led.className='led'+(R.tx?' tx':S&&S.log&&S.log.length&&S.log[S.log.length-1].w!=='sys'&&S.log[S.log.length-1].w!=='me'?' rx':'');
+ let m='';
+ if(R.menu)m=`<button data-asn="U">Tous navires · Urgence</button><button data-asn="S">Tous navires · Sécurité</button><button data-asn="x">Retour</button>`;
+ else if(R.cover&&!R.dis)m=`<div class="nat"><button data-nat="-1" aria-label="Nature précédente">◀</button><span aria-live="polite">${esc(NAT[R.nat])}</span><button data-nat="1" aria-label="Nature suivante">▶</button></div>`;
+ $('#lcdMenu').innerHTML=m;
+ const dis=$('#dis');dis.classList.toggle('open',!!R.cover);const db=$('#dbtn');db.disabled=!R.cover||!!R.dis;db.style.setProperty('--h',R.hold||0);
+ const fl=$('#flap');fl.innerHTML=R.cover?'Refermer le volet':'Volet<small>soulever</small>';fl.setAttribute('aria-label',R.cover?'Refermer le volet du bouton DISTRESS':'Soulever le volet de protection du bouton DISTRESS');
+ $('#ptt').classList.toggle('live',!!(S&&S.mode==='sc'&&S.ph==='cmp'&&S.built.length>=4));
+}
+function renderLog(){
+ const el=$('#log');if(S.mode==='abc'){el.innerHTML='<div class="ln sys">Pendant l’entraînement à l’alphabet, la VHF reste muette.</div>';return}
+ el.innerHTML=S.log.map(l=>l.w==='sys'?`<div class="ln sys">${esc(l.t)}</div>`:`<div class="ln ${l.w}"><span class="who">${esc(l.w==='me'?'Vous · '+S.B.name:l.who)}</span><span class="t">${esc(l.t)}</span></div>`).join('');
+ el.scrollTop=el.scrollHeight;
+}
+function renderList(){
+ $('#list').innerHTML=SC.map((s,i)=>`<button data-sc="${i}" class="${S.mode==='sc'&&S.i===i?'on':''}"><b>${i+1}. ${esc(s.n)}</b><small>${esc(s.sub)}</small>${best[s.id]!=null?`<i>Meilleur : ${best[s.id]}/100</i>`:''}</button>`).join('')+
+  `<button data-sc="${SC.length}" class="${S.mode==='abc'?'on':''}"><b>Alphabet radio</b><small>Une minute pour épeler</small>${best.abc!=null?`<i>Record : ${best.abc} lettres</i>`:''}</button>`;
+}
+typo(document.querySelector('.aide'));typo(document.querySelector('.head'));
+$('#abcg').innerHTML=LET.map(c=>`<span><b>${c}</b>${ITU[c]}</span>`).join('');
+
+/* alphabet */
+function abcWord(){return Math.random()<.5?pick(NAMES).toUpperCase():`F${LET[ri(0,25)]}${LET[ri(0,25)]}${LET[ri(0,25)]}`}
+function abcOpts(c){const o=[ITU[c]];o.push(OLD[c]!==ITU[c]?OLD[c]:ITU[pick(LET.filter(l=>l!==c))]);while(o.length<4){const w=ITU[pick(LET.filter(l=>l!==c))];if(!o.includes(w))o.push(w)}return shuf(o)}
+function newAbc(){const w=abcWord();S={v:1,mode:'abc',rid:Math.random(),A:{st:'ready',w,p:0,marks:[],opts:abcOpts(w[0]),ok:0,ko:0,errs:[],left:60}};renderAll()}
+function abcStart(){const A=S.A;A.st='run';A.end=Date.now()+A.left*1000;clearInterval(abcT);abcT=setInterval(abcTick,200);renderAll()}
+function abcTick(){const A=S.A;if(!A||A.st!=='run'){clearInterval(abcT);return}A.left=Math.max(0,(A.end-Date.now())/1000);const t=$('#abcLeft');if(t)t.textContent=Math.ceil(A.left);if(A.left<=0)abcEnd()}
+function abcEnd(){const A=S.A;A.st='end';clearInterval(abcT);abcT=null;if(!(best.abc>=A.ok)){best.abc=A.ok;save()}renderAll()}
+function abcPick(k){const A=S.A;if(A.st==='ready')abcStart();if(A.st!=='run')return;const c=A.w[A.p],o=A.opts[k];
+ if(o===ITU[c]){A.ok++;A.marks[A.p]='dn';tone(1400,0,.06,.03,'sine')}else{A.ko++;A.marks[A.p]='er';A.errs.push(`${c} : ${ITU[c]} (et non ${o})`);tone(300,0,.12,.04,'sawtooth')}
+ A.p++;if(A.p>=A.w.length){A.w=abcWord();A.p=0;A.marks=[]}A.opts=abcOpts(A.w[A.p]);renderStep();renderHead()}
+function renderAbc(el){const A=S.A;let h='';
+ if(A.st==='end'){h=`<h3>Temps écoulé</h3><div class="big">${A.ok}<small> lettres</small></div><p>${A.ko?`${A.ko} erreur${A.ko>1?'s':''}.`:'Aucune erreur.'}${best.abc===A.ok&&A.ok>0?' Nouveau record !':''}</p>${A.errs.length?`<h4>À revoir</h4><ul class="notes">${[...new Set(A.errs)].map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`:''}<div class="acts"><button class="pri" data-a="abcAgain">Recommencer</button></div>`}
+ else{h=`<div class="timer"><div><b id="abcLeft">${Math.ceil(A.left)}</b><small>secondes</small></div><div><b>${A.ok}</b><small>lettres justes</small></div><div><b>${A.ko}</b><small>erreurs</small></div></div>
+ <h3>Épelez : ${A.w}</h3><div class="word" aria-hidden="true">${[...A.w].map((c,i)=>`<span class="${i===A.p?'cur':A.marks[i]||''}">${c}</span>`).join('')}</div>
+ <p class="q">Lettre ${A.w[A.p]} :</p><div class="abco">${A.opts.map((o,k)=>`<button data-ab="${k}"><kbd>${k+1}</kbd>${esc(o)}</button>`).join('')}</div>${A.st==='ready'?'<p class="sub" style="margin-top:10px">Le chronomètre démarre à la première réponse.</p>':''}`}
+ el.innerHTML=h;
+}
+
+/* événements */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||!S)return;const d=b.dataset;
+ if(d.lv)return chooseLevel(d.lv);
+ if(d.tl!=null){S.built.push(+d.tl);S.warn='';return renderAll()}
+ if(d.rm!=null){S.built.splice(+d.rm,1);return renderAll()}
+ if(d.op!=null)return answer(+d.op);
+ if(d.sc!=null){newRun(+d.sc);return $('#sit').scrollIntoView({block:'start',behavior:'smooth'})}
+ if(d.asn){if(d.asn==='x'){S.R.menu=false;return renderVhf()}return asnSend(d.asn)}
+ if(d.nat){S.R.nat=(S.R.nat+(+d.nat)+NAT.length)%NAT.length;return renderVhf()}
+ if(d.ab!=null)return abcPick(+d.ab);
+ const a=d.a;if(!a)return;
+ if(a==='next')return next();
+ if(a==='clear'){S.built=[];return renderAll()}
+ if(a==='cancelFA')return cancelFA();
+ if(a==='again')return newRun(S.i);
+ if(a==='nextSc')return newRun((S.i+1)%(SC.length+1));
+ if(a==='abcAgain')return newAbc();
+ if(a==='snd'){snd=!snd;if(!snd)hush();try{localStorage.setItem('mps-snd',snd?'1':'0')}catch(e){}return renderHead()}
+ key(a);
+});
+const dbtn=$('#dbtn');
+dbtn.addEventListener('pointerdown',e=>{if(dbtn.disabled)return;e.preventDefault();try{dbtn.setPointerCapture(e.pointerId)}catch(_){}disDown()});
+['pointerup','pointercancel','lostpointercapture'].forEach(t=>dbtn.addEventListener(t,()=>disUp()));
+dbtn.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();disDown()}});
+dbtn.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();disUp()}});
+dbtn.addEventListener('contextmenu',e=>e.preventDefault());
+document.querySelectorAll('[data-ch]').forEach(b=>{const d=+b.dataset.ch;
+ const stop=()=>{clearTimeout(chT);clearInterval(chT);chT=null};
+ b.addEventListener('pointerdown',e=>{if(!S||S.mode!=='sc')return;e.preventDefault();stop();chStep(d);chT=setTimeout(()=>{chT=setInterval(()=>chStep(d),110)},420)});
+ ['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,stop));
+ b.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&S&&S.mode==='sc'){e.preventDefault();chStep(d)}});
+ b.addEventListener('contextmenu',e=>e.preventDefault())});
+document.addEventListener('keydown',e=>{
+ if(!S||e.ctrlKey||e.metaKey||e.altKey)return;const n=+e.key;
+ if(S.mode==='abc'&&n>=1&&n<=4&&S.A.st!=='end'){e.preventDefault();return abcPick(n-1)}
+ if(S.mode==='sc'&&S.ph==='dlg'&&S.ans===null&&curSt().opts&&n>=1&&n<=curSt().opts.length){e.preventDefault();answer(n-1)}
+});
+function start(d){
+ if(d&&d.v===1&&(d.mode==='abc'||d.B)){S=d;if(S.mode==='sc'){S.R.hold=0;S.R.tx=false;if(S.R.dis&&!S.R.ack)setTimeout(()=>{if(S.R.dis&&!S.R.ack)ackDis()},1500)}else if(S.A.st==='run'){S.A.end=Date.now()+S.A.left*1000;abcT=setInterval(abcTick,200)}renderAll()}
+ else newRun(0);
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

@@ -11,8 +11,11 @@
    ============================================================ */
 
 var SIMULATIONS = [
-  { titre: "Remonter au vent jusqu'à une bouée", description: "Prends la barre et tire des bords pour rejoindre une bouée face au vent.", lien: "simulations/remonter-au-vent.html", image: "assets/img/simu-remonter-au-vent.jpg" },
   { titre: "Marque au vent", description: "Trois voiliers, une bouée : qui doit s'écarter ? Décide, puis passe devant le jury.", lien: "simulations/marque-au-vent.html", image: "assets/img/simu-marque-au-vent.jpg" },
+  { titre: "Mayday, Pan-Pan, Sécurité", description: "Choisis le bon niveau d'urgence, sers-toi de la VHF et réponds au CROSS.", lien: "simulations/mayday-pan-pan-securite.html", image: "assets/img/simu-mayday.jpg" },
+  { titre: "Check-list Mystère", description: "Huit anomalies se cachent à bord. Trouve-les avant de larguer les amarres.", lien: "simulations/check-list-mystere.html", image: "assets/img/simu-check-list.jpg" },
+  { titre: "Quart de nuit", description: "De minuit à 4 heures, la veille, c'est toi : repère et identifie les feux des navires.", lien: "simulations/quart-de-nuit.html", image: "assets/img/simu-quart-de-nuit.jpg" },
+  { titre: "Dépressions et anticyclones", description: "Déplace les centres d'action et regarde le vent tourner et forcir.", lien: "simulations/depressions-anticyclones.html", image: "assets/img/simu-depressions.jpg" },
 ];
 
 /* Rien à modifier en dessous de cette ligne. */

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quart de nuit — Yacht Club du Lavandou</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.png" type="image/png">
+<style>
+/* VOICE  occasion : un jeu sérieux, calme et tendu, comme une vraie nuit de quart
+   IDEA   le cockpit de nuit : horizon noir, instruments éclairés en rouge pour garder la vision nocturne
+   PICTURE un panorama de l'horizon nocturne, pleine largeur, où les feux des navires obéissent au RIPAM
+   COLOUR  nuit bleu-noir partout (un seul monde, thème fixe), rouge bâbord, vert tribord, blanc des feux de mât
+   TYPE    Barlow Condensed pour les chiffres d'instrument et les titres, Barlow pour le texte
+   LAYOUT  titre et horloge, panorama pleine largeur ; dessous barre et veille, cible suivie, AIS ; journal ; téléphone : tout empilé */
+@font-face{font-family:Oswald;src:url("../assets/fonts/oswald-latin.woff2") format("woff2");font-weight:400 700;font-display:swap}
+.retour{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:600;font-size:15px;text-decoration:none}.retour:hover{text-decoration:underline}
+:root{color-scheme:dark;--bg:#060b13;--ink:#e6edf2;--muted:#94a6b6;--box:#0c1520;--line:#1c2938;--red:#ff4b3e;--green:#34d27b;--white:#fff4dc;--pri:#b8291f}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 28px;margin-bottom:16px}
+h1{font:700 clamp(36px,5vw,52px)/1.05 Oswald,"Arial Narrow",sans-serif;margin:0 0 6px;letter-spacing:-.01em}
+.lead{margin:0;max-width:64ch;color:var(--muted)}
+.clk{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.clk b{font:600 44px/1 Oswald,"Arial Narrow",sans-serif;font-variant-numeric:tabular-nums;color:var(--white)}
+.clk small{display:block;font-size:14px;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{min-height:44px;min-width:52px;border:0;background:transparent;padding:0 12px;font-weight:600}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:#1b2838;color:#fff}
+.pano{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#03070c}
+#cv{display:block;width:100%;touch-action:pan-y;cursor:grab;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+.box{background:var(--box);border:1px solid var(--line);border-radius:14px;padding:18px}
+.box h3{font:700 22px/1.1 Oswald,"Arial Narrow",sans-serif;margin:0 0 10px;letter-spacing:.01em}
+.box h4{font:600 15px/1.3 system-ui,sans-serif;margin:16px 0 8px;color:var(--muted)}
+.inst{display:flex;gap:22px;align-items:baseline;margin-bottom:10px}
+.inst b{font:600 38px/1 Oswald,"Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}
+.inst span{font-size:14px;color:var(--muted);margin-left:4px}
+.r4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.btn{min-height:44px;border:1px solid var(--line);background:#111d2a;border-radius:9px;padding:4px 8px;font-weight:500;font-size:15px}
+.btn:hover:not(:disabled){background:#182738}
+.btn.p{color:#ff8a80}
+.btn.s{color:#7ff0ae}
+.btn.wide{width:100%;margin-top:6px}
+.pri{min-height:48px;border:0;border-radius:10px;background:var(--pri);color:#fff;font-weight:600;font-size:17px;padding:0 18px}
+.pri:hover{background:#cf3328}
+.meter{height:14px;border-radius:7px;background:#16212e;overflow:hidden;margin-bottom:8px}
+.meter i{display:block;height:100%;border-radius:7px;background:var(--green);transition:width .3s}
+.mrow{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:4px}
+.wake{width:100%;margin-top:12px;min-height:48px;border:1px solid #5b2a28;background:#2a1214;color:#ffb3ad;border-radius:10px;font-weight:600}
+.wake:hover:not(:disabled){background:#3a171a}
+.th{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.x{border:0;background:transparent;font-size:24px;line-height:1;min-width:44px;min-height:44px;color:var(--muted)}
+.rows{margin:0 0 6px;display:grid}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.rows dt{color:var(--muted)}
+.rows dd{margin:0;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.danger{color:var(--red)}
+.brl{list-style:none;margin:0;padding:0;font-variant-numeric:tabular-nums;font-size:15px}
+.brl li{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dashed var(--line)}
+.hint{font-size:14px;color:var(--muted);margin:8px 0 0}
+.trend{margin:8px 0 0;font-weight:600}
+.opt{display:flex;flex-wrap:wrap;gap:6px}
+.opt button{min-height:40px;border:1px solid var(--line);background:transparent;border-radius:20px;padding:0 12px;font-size:14px}
+.opt button.on{background:#e6edf2;color:#08111b;border-color:#e6edf2}
+.res{background:#101c28;border-radius:10px;padding:10px 12px;margin-top:8px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{min-height:40px;border:1px solid var(--line);background:#111d2a;border-radius:20px;padding:0 12px;font-size:14px;font-variant-numeric:tabular-nums}
+.chips button.on{border-color:var(--white)}
+.brief ul{padding-left:20px;margin:8px 0 14px;color:var(--muted)}
+.brief li{margin-bottom:6px}
+.bh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.bh h3{margin:0}
+.aisw{display:flex;justify-content:center}
+#ais{display:block;border-radius:50%;cursor:pointer}
+.small{font-size:14px;color:var(--muted);margin:10px 0 0}
+#logBox{margin-top:16px}
+#log{list-style:none;margin:0;padding:0;max-height:260px;overflow-y:auto}
+#log li{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+#log time{font:600 17px/1.3 Oswald,"Arial Narrow",sans-serif;color:var(--muted);font-variant-numeric:tabular-nums}
+#log .w{color:#ff9a92}
+#log .o{color:#86efb2}
+#log .v{color:var(--white);font-style:italic}
+.memo{margin-top:16px}
+.memo summary{cursor:pointer;font:700 22px/1.1 Oswald,"Arial Narrow",sans-serif;list-style-position:inside;min-height:44px;display:flex;align-items:center}
+.memo ul{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px 24px}
+.memo li{display:flex;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.lt{display:inline-flex;flex-direction:column;gap:3px;flex:none;width:30px;align-items:center}
+.lt i{width:10px;height:10px;border-radius:50%;display:block}
+.lt.h{flex-direction:row}
+.W{background:var(--white);box-shadow:0 0 6px var(--white)}
+.R{background:var(--red);box-shadow:0 0 6px var(--red)}
+.G{background:var(--green);box-shadow:0 0 6px var(--green)}
+#debrief{margin:0 0 16px}
+.sc{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 28px;margin-bottom:14px}
+.sc b{font:700 clamp(64px,9vw,96px)/.9 Oswald,"Arial Narrow",sans-serif;color:var(--white)}
+.sc b small{font-size:28px;color:var(--muted)}
+.sc h2{font:700 clamp(30px,4vw,42px)/1.05 Oswald,"Arial Narrow",sans-serif;margin:0}
+.sc p{margin:4px 0 0;color:var(--muted);max-width:60ch}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:14px}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stats{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;color:var(--muted)}
+.stats b{color:var(--ink)}
+@media(max-width:1000px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#aisBox{grid-column:1/-1}}
+@media(max-width:680px){.grid{grid-template-columns:minmax(0,1fr)}#tgt{order:-1}.clk b{font-size:36px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--muted);text-align:left}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <a class="retour" href="../simulations.html">← Toutes les simulations</a>
+  <div class="head">
+   <div>
+    <h1>Quart de nuit</h1>
+    <p class="lead">Traversée de nuit en voilier de 11 mètres, cap au 250, vent de nord-nord-est 16 nœuds. Le skipper dort : de minuit à 4 heures, la veille, c’est vous.</p>
+   </div>
+   <div class="clk">
+    <div><b id="clk">00:00</b><small>heure du bord</small></div>
+    <div class="seg" role="group" aria-label="Vitesse du temps">
+     <button data-act="pause" id="bPause" aria-label="Pause">❚❚</button><button data-act="sp" data-v="0" id="sp0">×1</button><button data-act="sp" data-v="1" id="sp1">×4</button>
+    </div>
+   </div>
+  </div>
+  <div class="pano"><canvas id="cv" aria-label="Horizon de nuit vu du cockpit. Glissez pour tourner la tête, touchez un feu pour le suivre."></canvas></div>
+ </div>
+</header>
+<main class="band" style="padding-top:0">
+ <div class="wrap">
+  <section id="debrief" hidden></section>
+  <div class="grid">
+   <section class="box" id="ctrl">
+    <h3>Barre</h3>
+    <div class="inst"><div><b id="cap">250°</b><span>cap</span></div><div><b id="spd">6,6</b><span>nœuds</span></div></div>
+    <div class="r4"><button class="btn p" data-act="turn" data-v="-30">Bâbord 30</button><button class="btn p" data-act="turn" data-v="-10">Bâbord 10</button><button class="btn s" data-act="turn" data-v="10">Tribord 10</button><button class="btn s" data-act="turn" data-v="30">Tribord 30</button></div>
+    <button class="btn wide" data-act="route">Reprendre la route au 250</button>
+    <h4>Regard</h4>
+    <div class="r4"><button class="btn" data-act="look" data-v="-90">Bâbord</button><button class="btn" data-act="look" data-v="0">Devant</button><button class="btn" data-act="look" data-v="90">Tribord</button><button class="btn" data-act="look" data-v="180">Derrière</button></div>
+    <button class="btn wide" data-act="peek" id="bPeek">Regarder sous le génois</button>
+    <h4>Vigilance</h4>
+    <div class="mrow"><span id="vigT">Bien éveillé</span><span id="vigN">85 %</span></div>
+    <div class="meter"><i id="vig" style="width:85%"></i></div>
+    <div class="r3"><button class="btn" data-act="coffee" id="bCof">Café (3)</button><button class="btn" data-act="snack" id="bSnk">Grignoter (2)</button><button class="btn" data-act="stretch" id="bStr">S’étirer</button></div>
+    <button class="wake" data-act="wake" id="bWake">Réveiller le skipper</button>
+   </section>
+   <section class="box" id="tgt" aria-live="polite"></section>
+   <section class="box" id="aisBox">
+    <div class="bh"><h3>AIS</h3><button class="btn" data-act="rng" id="bRng">Échelle 6 milles</button></div>
+    <div class="aisw"><canvas id="ais" aria-label="Écran AIS, nord en haut. Touchez une cible pour la suivre."></canvas></div>
+    <p class="small">Nord en haut. Seuls les navires équipés d’AIS apparaissent : ni le chalutier ni le petit voilier n’en ont forcément. Une cible rouge a un CPA de moins d’un demi-mille.</p>
+   </section>
+  </div>
+  <section class="box" id="logBox"><h3>Journal de quart</h3><ol id="log"></ol></section>
+  <details class="memo box">
+   <summary>Aide-mémoire des feux</summary>
+   <ul>
+    <li><span class="lt"><i class="W"></i><i class="W"></i></span>Deux feux blancs de mât, l’arrière plus haut : navire à moteur de plus de 50 m.</li>
+    <li><span class="lt h"><i class="G"></i><i class="R"></i></span>Vert et rouge ensemble : il vient droit sur vous.</li>
+    <li><span class="lt"><i class="R"></i></span>Feu rouge seul visible : vous voyez son côté bâbord.</li>
+    <li><span class="lt"><i class="G"></i></span>Feu vert seul visible : vous voyez son côté tribord.</li>
+    <li><span class="lt"><i class="W"></i></span>Feu blanc seul, bas : feu de poupe, vous voyez son arrière.</li>
+    <li><span class="lt"><i class="G"></i><i class="W"></i></span>Vert sur blanc : chalutier en pêche. Ne passez pas sur son arrière, le filet traîne.</li>
+    <li><span class="lt"><i class="R"></i><i class="R"></i></span>Rouge sur rouge : navire non maître de sa manœuvre. Tout le monde s’en écarte.</li>
+    <li><span class="lt h"><i class="G"></i><i class="R"></i></span>Feux de côté sans feu de mât : voilier sous voiles.</li>
+    <li><span class="lt"><i class="W"></i></span>Règle d’or : relèvement constant et distance qui diminue, risque d’abordage.</li>
+   </ul>
+  </details>
+ </div>
+</main>
+<script>
+{
+const D2R=Math.PI/180,R2D=180/Math.PI,C0=250,V0=6.6,WIND=20,END=14400;
+const n180=a=>((a%360)+540)%360-180, n360=a=>((a%360)+360)%360;
+const $=s=>document.querySelector(s);
+const fr=(x,d=1)=>x.toFixed(d).replace('.',',');
+const hm=t=>{const m=Math.floor(t/60);return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+const b3=d=>String(n360(Math.round(d))).padStart(3,'0')+'°';
+const TYL={cargo:'Cargo',ferry:'Ferry',chalutier:'Chalutier en pêche',voilier:'Voilier',tanker:'Pétrolier'};
+const AIST={cargo:'Cargo',ferry:'Passagers',tanker:'Pétrolier'};
+const CLS={moteur:'Navire à moteur',peche:'Navire en pêche',voilier:'Voilier',nuc:'Non maître de sa manœuvre'};
+const ASP={avant:'Vu de face',tribord:'Vu par son tribord',babord:'Vu par son bâbord',arriere:'Vu de l’arrière'};
+const SIG={moteur:'feux blancs de mât, feux de côté et feu de poupe',peche:'vert sur blanc, chalutier en pêche',voilier:'feux de côté et de poupe, sans feu de mât',nuc:'deux feux rouges superposés'};
+const LESSON={
+ e1:'Règle 18 : un navire à moteur doit s’écarter d’un voilier. Mais celui-ci ne vous voyait pas. Règle 17 : s’il ne manœuvre pas, c’est à vous d’agir, tôt et franchement. Un appel VHF lève souvent le doute.',
+ e2:'Règle 18 : un voilier s’écarte d’un navire en train de pêcher (vert sur blanc). Évitez son arrière, où traîne le chalut.',
+ e3:'Croisement bien dégagé : surveiller suffisait.',
+ e4:'Règle 13 : le navire qui rattrape doit s’écarter. Encore faut-il le voir arriver : regardez derrière vous à chaque tour d’horizon.',
+ e5:'Rouge sur rouge : non maître de sa manœuvre. Règle 18 : tout le monde s’en écarte, voilier compris.',
+ b0:'Passage au large : surveiller suffisait.',b1:'Passage au large : surveiller suffisait.',b2:'Passage au large : surveiller suffisait.'};
+const PT=[[0,.6],[35,.9],[42,4.4],[60,5.6],[90,6.3],[120,6.6],[130,6.6],[150,6.2],[180,5.3]];
+function polar(a){for(let i=1;i<PT.length;i++)if(a<=PT[i][0]){const[p,q]=[PT[i-1],PT[i]];return p[1]+(q[1]-p[1])*(a-p[0])/(q[0]-p[0])}return 5.3}
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function scenario(){return[
+ {id:'b0',nm:'ESKER',ty:'cargo',cls:'moteur',ais:true,len:150,crel:180,spd:12,spawn:0,meet:0,along:4.6,cross:rnd(2.5,3)},
+ {id:'e1',nm:'NORTHERN GANNET',ty:'cargo',cls:'moteur',ais:true,len:190,crel:-90,spd:rnd(13,15),spawn:0,meet:40,along:0,cross:rnd(-.05,.05),key:1},
+ {id:'e2',nm:'Chalutier',ty:'chalutier',cls:'peche',ais:false,len:24,crel:180,spd:3,spawn:55,meet:85,along:0,cross:rnd(-.15,.08),key:1},
+ {id:'b1',nm:'BALTIC TERN',ty:'cargo',cls:'moteur',ais:true,len:200,crel:-90,spd:13,spawn:60,meet:105,along:rnd(3.5,4.2),cross:0},
+ {id:'e3',nm:'Voilier',ty:'voilier',cls:'voilier',ais:false,len:12,crel:180,spd:5.5,spawn:95,meet:120,along:0,cross:-rnd(.9,1.3)},
+ {id:'e4',nm:'KORRIGAN',ty:'ferry',cls:'moteur',ais:true,len:170,crel:5,spd:21,spawn:118,meet:150,along:0,cross:(Math.random()<.5?1:-1)*rnd(.3,.45),key:2},
+ {id:'b2',nm:'LYRA SPIRIT',ty:'cargo',cls:'moteur',ais:true,len:180,crel:180,spd:15,spawn:130,meet:178,along:0,cross:rnd(4,5)},
+ {id:'e5',nm:'AZUR CARRIER',ty:'tanker',cls:'nuc',ais:true,len:230,crel:90,spd:4,spawn:140,meet:rnd(198,208),along:0,cross:rnd(-.05,.05),key:1}]}
+function fresh(){return{t:0,started:false,run:true,sp:0,over:null,o:{x:0,y:0,h:C0,ht:C0,v:V0},L:0,vig:85,cof:3,snk:2,strAt:-1e9,doze:0,naps:0,low:false,luf:false,
+ skip:{at:null,arr:false,until:0,just:0,unjust:0,wakes:0},enc:scenario(),T:[],sel:null,log:[],calls:0,pend:[],rng:1,cups:0}}
+let S;
+function log(txt,k=''){S.log.unshift({t:S.t,txt,k});if(S.log.length>60)S.log.pop();renderLog()}
+const byId=id=>S.T.find(T=>T.id===id);
+function rel(T){const dx=T.x-S.o.x,dy=T.y-S.o.y,d=Math.hypot(dx,dy),B=n360(Math.atan2(dx,dy)*R2D);return{d,B,r:n180(B-S.o.h),a:n180(B+180-T.c)}}
+function cpa(T){const px=T.x-S.o.x,py=T.y-S.o.y,vx=T.s*Math.sin(T.c*D2R)-S.o.v*Math.sin(S.o.h*D2R),vy=T.s*Math.cos(T.c*D2R)-S.o.v*Math.cos(S.o.h*D2R),w=vx*vx+vy*vy;
+ if(w<1e-6)return{cpa:Math.hypot(px,py),tcpa:Infinity};const th=-(px*vx+py*vy)/w;return{cpa:Math.hypot(px+vx*th,py+vy*th),tcpa:th*3600}}
+function spawn(e){
+ const fw=[Math.sin(C0*D2R),Math.cos(C0*D2R)],sb=[Math.sin((C0+90)*D2R),Math.cos((C0+90)*D2R)],dt=(e.meet-e.spawn)/60;
+ const mx=S.o.x+fw[0]*V0*dt+fw[0]*e.along+sb[0]*e.cross,my=S.o.y+fw[1]*V0*dt+fw[1]*e.along+sb[1]*e.cross,c=n360(C0+e.crel);
+ S.T.push({id:e.id,nm:e.nm,ty:e.ty,cls:e.cls,ais:e.ais,len:e.len,key:e.key||0,c,s:e.spd,ts:null,x:mx-Math.sin(c*D2R)*e.spd*dt,y:my-Math.cos(c*D2R)*e.spd*dt,
+  minD:99,knownD:null,seenD:null,passed:false,idr:null,br:[],called:false,horn:false,gone:false,aisLog:false,lbl:''});
+}
+function lights(T){const L=T.len;
+ if(T.cls==='moteur'){const a=[{s:.32*L,y:0,h:24,c:'w',R:6,k:'mast'},{s:-.22*L,y:0,h:34,c:'w',R:6,k:'mast'},{s:-.2*L,y:14,h:18,c:'g',R:3,k:'g'},{s:-.2*L,y:-14,h:18,c:'r',R:3,k:'r'},{s:-.5*L,y:0,h:12,c:'w',R:3,k:'st'}];
+  if(T.ty==='ferry')for(let i=0;i<6;i++)a.push({s:(-.38+i*.13)*L,y:0,h:13+(i%2)*4,c:'y',R:4,k:'all',dim:.5});return a}
+ if(T.cls==='peche')return[{s:0,y:0,h:10,c:'g',R:3,k:'all'},{s:0,y:0,h:7,c:'w',R:3,k:'all'},{s:.3*L,y:3,h:4,c:'g',R:2,k:'g'},{s:.3*L,y:-3,h:4,c:'r',R:2,k:'r'},{s:-.5*L,y:0,h:3,c:'w',R:2,k:'st'}];
+ if(T.cls==='voilier')return[{s:.45*L,y:1.2,h:1.5,c:'g',R:2,k:'g'},{s:.45*L,y:-1.2,h:1.5,c:'r',R:2,k:'r'},{s:-.5*L,y:0,h:1.2,c:'w',R:2,k:'st'}];
+ return[{s:-.3*L,y:0,h:34,c:'r',R:3,k:'all'},{s:-.3*L,y:0,h:28,c:'r',R:3,k:'all'},{s:-.25*L,y:16,h:18,c:'g',R:3,k:'g'},{s:-.25*L,y:-16,h:18,c:'r',R:3,k:'r'},{s:-.5*L,y:0,h:12,c:'w',R:3,k:'st'}];
+}
+function lvis(l,a,d){if(d>l.R)return 0;const A=Math.abs(a);
+ const ok=l.k==='all'||(l.k==='mast'&&A<=112.5)||(l.k==='g'&&a>=-3&&a<=112.5)||(l.k==='r'&&a<=3&&a>=-112.5)||(l.k==='st'&&A>=112.5);
+ return ok?((1-(d/l.R)**2)*.82+.18)*(l.dim||1):0}
+function aspOk(ans,a){const A=Math.abs(a);return ans==='avant'?A<=15:ans==='arriere'?A>=105:ans==='tribord'?a>3&&a<117:a<-3&&a>-117}
+function danger(){return S.T.some(T=>{if(T.gone)return false;const g=rel(T),c=cpa(T);return g.d<3&&c.cpa<.6&&c.tcpa>0&&c.tcpa<1500})}
+const SPEEDS=[20,80];
+
+function step(h){
+ S.t+=h;
+ const dh=n180(S.o.ht-S.o.h),mx=1.5*h;S.o.h=n360(S.o.h+Math.max(-mx,Math.min(mx,dh)));
+ const twa=Math.abs(n180(WIND-S.o.h));S.o.v=polar(twa);
+ if(twa<38&&!S.luf){S.luf=true;log('Vous êtes trop près du vent : les voiles faseyent et le bateau s’arrête.','w')}else if(twa>45)S.luf=false;
+ S.o.x+=S.o.v*Math.sin(S.o.h*D2R)*h/3600;S.o.y+=S.o.v*Math.cos(S.o.h*D2R)*h/3600;
+ for(const e of S.enc)if(!e.sp&&S.t>=e.spawn*60){e.sp=1;spawn(e)}
+ for(const T of S.T){if(T.gone)continue;
+  if(T.ts!=null&&T.s>T.ts)T.s=Math.max(T.ts,T.s-.015*h);
+  T.x+=T.s*Math.sin(T.c*D2R)*h/3600;T.y+=T.s*Math.cos(T.c*D2R)*h/3600;
+  const g=rel(T);
+  if(g.d<T.minD)T.minD=g.d;else if(!T.passed&&T.minD<3&&g.d>T.minD+.05){T.passed=true;
+   const nm=T.ais?T.nm:(T.ty==='chalutier'?'Le chalutier':'Le voilier');
+   log(`${nm} est passé à ${fr(T.minD,2)} mille${T.minD>=2?'s':''}${T.knownD==null?', sans que vous l’ayez repéré':''}.`,T.minD<.5?'w':'')}
+  if(T.ais&&!T.aisLog&&g.d<=12){T.aisLog=true;log(`AIS : nouvelle cible ${T.nm} (${AIST[T.ty].toLowerCase()}) à ${fr(g.d)} milles, relèvement ${b3(g.B)}.`)}
+  if(g.d<(T.len>=100?.09:.04)){S.over='abordage';T.minD=g.d;log(`Abordage avec ${T.ais?T.nm:TYL[T.ty].toLowerCase()} !`,'w');return}
+  if(T.id==='e1'&&!T.called&&!T.horn&&g.d<.7){T.horn=true;log('Cinq coups brefs de corne : le cargo vient seulement de vous apercevoir !','w')}
+  if(g.d>13&&(T.passed||cpa(T).tcpa<0))T.gone=true;
+ }
+ for(let i=S.pend.length-1;i>=0;i--){const p=S.pend[i];if(S.t>=p.t){S.pend.splice(i,1);vhfAnswer(p.id,p.late)}}
+ const K=S.skip;
+ if(K.at!=null&&!K.arr&&S.t>=K.at+90){K.arr=true;K.until=S.t+1200;S.vig=Math.min(100,S.vig+15);
+  if(K.ok){K.just++;log('Le skipper monte : « Tu as bien fait de m’appeler. » Il reste avec vous le temps que la situation s’éclaircisse.','o')}
+  else{K.unjust++;log(K.unjust>1?'Le skipper monte, scrute l’horizon et soupire : « Encore rien de dangereux… Essaie de juger avant d’appeler. »':'Le skipper monte et scrute l’horizon : « Rien de dangereux. Mais dans le doute, tu as eu raison. »')}}
+ if(K.arr&&S.t>=K.until){K.at=null;K.arr=false;log('Le skipper retourne se coucher.')}
+ if(S.doze){if(S.t>=S.doze){S.doze=0;S.vig=42;log('Vous vous réveillez en sursaut : huit minutes ont passé !','w')}}
+ else{const dr=(S.t<7200?.45:.75)/60*(K.arr?.5:1);S.vig=Math.max(0,S.vig-dr*h);
+  if(S.vig<30&&!S.low){S.low=true;log('Vos paupières sont lourdes…','w')}if(S.vig>45)S.low=false;
+  if(S.vig<=6){S.doze=S.t+480;S.naps++;log('Vos yeux se ferment…','w')}}
+ if(S.sp===1&&S.T.some(T=>!T.gone&&(T.ais||T.knownD!=null)&&rel(T).d<3)){S.sp=0;log('Retour au temps normal : un navire est à moins de 3 milles.')}
+ if(S.t>=END){S.t=END;S.over='fin';log('Relève : votre quart est terminé.','o')}
+}
+function vhfAnswer(id,late){const T=byId(id);if(!T)return;const nm=T.nm.charAt(0)+T.nm.slice(1).toLowerCase().replace(/ (\w)/g,(m,c)=>' '+c.toUpperCase());
+ let m;
+ if(id==='e1')m=late?`« Ici ${nm}… Nous ne pouvons plus manœuvrer à temps, écartez-vous ! »`:`« Voilier, ici ${nm}. Bien reçu, nous vous avons au radar. Nous réduisons notre vitesse pour vous laisser passer devant. »`;
+ else if(id==='e5')m=`« Ici ${nm}. Nous sommes non maîtres de notre manœuvre, avarie de barre. Veuillez vous écarter de notre route. »`;
+ else if(id==='e4')m=`« Ici ${nm}. Nous vous avons vu, nous allons vous dépasser. Bon quart. »`;
+ else m=`« Ici ${nm}. Bien reçu, nous vous avons au radar, nous passerons largement. Bon quart. »`;
+ if(id==='e1'&&!late)T.ts=5;
+ log(m,'v');
+}
+function simulate(dt){while(dt>0&&!S.over){const h=Math.min(dt,4);step(h);dt-=h}if(S.over)finish()}
+
+/* panorama */
+const cv=$('#cv'),cx=cv.getContext('2d');let W=0,H=0,DPR=1;
+let seed=7;const sr=()=>(seed=seed*16807%2147483647)/2147483647;
+const STARS=Array.from({length:170},()=>({az:sr()*360,el:sr()**1.4*28+.6,m:sr()}));
+const GLINT=Array.from({length:70},()=>({az:sr()*360,dp:sr(),p:sr()*6}));
+let pick=[],peekUntil=0,visible={};
+const COL={w:'255,244,220',r:'255,59,48',g:'57,240,138',y:'255,207,122'};
+function sizeP(){const w=cv.parentElement.clientWidth;const h=Math.round(Math.min(420,Math.max(230,w*.36)));DPR=devicePixelRatio||1;if(w!==W||h!==H){W=w;H=h;cv.width=W*DPR;cv.height=H*DPR;cv.style.height=H+'px'}}
+const roP=new ResizeObserver(sizeP);roP.observe(cv.parentElement);
+const FOV=()=>W<600?90:120;
+function sails(){const wr=n180(WIND-S.o.h);return wr>=0?[-62,-12]:[12,62]}
+function glow(x,y,c,b,near){const r0=1.3+2.4*b+near,g=cx.createRadialGradient(x,y,0,x,y,r0*5);g.addColorStop(0,`rgba(${COL[c]},${.55*b})`);g.addColorStop(1,`rgba(${COL[c]},0)`);
+ cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r0*5,0,7);cx.fill();cx.fillStyle=`rgba(${COL[c]},${Math.min(1,b+.2)})`;cx.beginPath();cx.arc(x,y,r0,0,7);cx.fill();
+ cx.fillStyle=`rgba(255,255,255,${.6*b})`;cx.beginPath();cx.arc(x,y,r0*.45,0,7);cx.fill()}
+function inTri(px,py,a,b,c){const s=(p,q,r)=>(p[0]-r[0])*(q[1]-r[1])-(q[0]-r[0])*(p[1]-r[1]);const P=[px,py],d1=s(P,a,b),d2=s(P,b,c),d3=s(P,c,a);return!((d1<0||d2<0||d3<0)&&(d1>0||d2>0||d3>0))}
+function drawP(now){
+ if(!W)return;cx.setTransform(DPR,0,0,DPR,0,0);
+ const fov=FOV(),ppd=W/fov,cX=W/2,hy=H*.56,deckY=H*.88,look=S.o.h+S.L;
+ const sx=r=>cX+n180(r-S.L)*ppd;
+ let g=cx.createLinearGradient(0,0,0,hy);g.addColorStop(0,'#02050a');g.addColorStop(1,'#0d1c2d');cx.fillStyle=g;cx.fillRect(0,0,W,hy);
+ g=cx.createLinearGradient(0,hy,0,H);g.addColorStop(0,'#081422');g.addColorStop(1,'#020509');cx.fillStyle=g;cx.fillRect(0,hy,W,H-hy);
+ for(const s of STARS){const x=cX+n180(s.az-look)*ppd,y=hy-s.el*ppd*.9;if(x<0||x>W||y<30)continue;cx.fillStyle=`rgba(220,230,255,${.25+.5*s.m*(.8+.2*Math.sin(now/700+s.az))})`;cx.fillRect(x,y,s.m>.85?1.6:1,s.m>.85?1.6:1)}
+ cx.fillStyle='rgba(120,150,180,.18)';cx.fillRect(0,hy-1,W,2);
+ for(const q of GLINT){const x=cX+n180(q.az-S.L)*ppd;if(x<0||x>W)continue;const y=hy+6+q.dp**2*(deckY-hy-10);const a=.08+.08*Math.sin(now/500+q.p);cx.fillStyle=`rgba(150,180,210,${a})`;cx.fillRect(x-6-q.dp*14,y,12+q.dp*28,1)}
+ const [lo,hi]=sails(),peek=now<peekUntil,xl=sx(lo<0?hi:lo),xc=sx(lo<0?lo:hi);
+ const tri=[[xl,0],[xl,deckY],[xc,deckY-8]];const triOn=Math.abs(n180((lo+hi)/2-S.L))<fov/2+40;
+ pick=[];visible={};
+ const list=S.T.filter(T=>!T.gone).map(T=>({T,g:rel(T)})).sort((p,q)=>q.g.d-p.g.d);
+ for(const {T,g:G} of list){
+  const off=n180(G.r-S.L);const inView=Math.abs(off)<=fov/2+4;
+  const L=lights(T);let any=false;for(const l of L)if(lvis(l,G.a,G.d)>0){any=true;break}
+  if(any&&S.started)visible[T.id]=G.B;
+  if(!inView)continue;
+  const x=cX+off*ppd,y0=hy+Math.min(26,2.2/G.d),pxm=Math.min(2.4,ppd*57.3/(G.d*1852)*3.2),sa=Math.sin(G.a*D2R),ca=Math.cos(G.a*D2R);
+  if(G.d<1.6){const bw=(T.len>100?30:T.len>20?8:4);const xs=[T.len/2*sa-bw/2*ca,-T.len/2*sa-bw/2*ca,T.len/2*sa+bw/2*ca,-T.len/2*sa+bw/2*ca].map(v=>x+v*pxm);
+   const x0=Math.min(...xs),x1=Math.max(...xs),hh=Math.min(70,(T.len>100?14:3)*pxm*3);cx.fillStyle='rgba(1,3,7,.92)';cx.fillRect(x0,y0-hh,x1-x0,hh);
+   if(T.len>100){const bx=x+(-.38*T.len*sa)*pxm;cx.fillRect(bx-14*pxm,y0-hh*2.1,28*pxm+4,hh*1.2)}}
+  let hid=true,px=x,py=y0-6;
+  if(!S.doze)for(const l of L){const b=lvis(l,G.a,G.d);if(!b)continue;const lx=x+(l.s*sa-l.y*ca)*pxm,ly=y0-Math.min(l.h*pxm*3,H*.42);
+   if(triOn&&!peek&&inTri(lx,ly,...tri))continue;hid=false;if(ly<py){py=ly;px=lx}glow(lx,ly,l.c,b,Math.min(3,.3/G.d))}
+  if(!hid&&any){pick.push({id:T.id,x:px,y:py});if(S.started&&T.seenD==null){T.seenD=G.d;if(T.knownD==null)T.knownD=G.d;if(!T.lbl)T.lbl=b3(G.B);log(`Nouveaux feux en vue au ${b3(G.B)}, ${lookName(G.r).replace('droit devant','devant')}.`)}}
+  if(S.sel===T.id&&(!hid||G.d<1.6)){const bx=px,by=py;cx.strokeStyle='rgba(230,237,242,.85)';cx.lineWidth=1.5;const k=14;
+   [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([u,v])=>{cx.beginPath();cx.moveTo(bx+u*k,by+v*k-v*6);cx.lineTo(bx+u*k,by+v*k);cx.lineTo(bx+u*k-u*6,by+v*k);cx.stroke()});
+   cx.font='600 14px system-ui,sans-serif';cx.fillStyle='#e6edf2';cx.textAlign='center';cx.fillText(T.ais?T.nm:'Feux suivis',bx,by-22)}
+ }
+ if(triOn){cx.beginPath();cx.moveTo(...tri[0]);cx.lineTo(...tri[1]);cx.lineTo(...tri[2]);cx.quadraticCurveTo((tri[0][0]+tri[2][0])/2+(xc-xl)*.12,deckY*.45,...tri[0]);cx.closePath();
+  cx.fillStyle=peek?'rgba(40,50,62,.25)':'rgba(14,19,26,.94)';cx.fill();cx.strokeStyle='rgba(120,140,160,.35)';cx.lineWidth=1;cx.stroke();
+  const rg=cx.createRadialGradient(xl,deckY,0,xl,deckY,80);const sc=lo<0?'255,59,48':'57,240,138';rg.addColorStop(0,`rgba(${sc},.22)`);rg.addColorStop(1,`rgba(${sc},0)`);cx.fillStyle=rg;cx.fillRect(xl-80,deckY-80,160,80)}
+ cx.fillStyle='#03060a';cx.fillRect(0,deckY,W,H-deckY);cx.strokeStyle='#1d2835';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(0,deckY-16);cx.lineTo(W,deckY-16);cx.stroke();
+ const xb=sx(0);if(xb>-90&&xb<W+90){cx.fillStyle='#05090e';cx.beginPath();cx.moveTo(xb-90,H);cx.lineTo(xb,deckY-20);cx.lineTo(xb+90,H);cx.fill();cx.strokeStyle='#2a3644';cx.beginPath();cx.moveTo(xb-34,deckY+4);cx.lineTo(xb-30,deckY-26);cx.lineTo(xb+30,deckY-26);cx.lineTo(xb+34,deckY+4);cx.stroke();glow(xb-12,deckY-8,'r',.7,0);glow(xb+12,deckY-8,'g',.7,0)}
+ const xs2=sx(180);if(xs2>-90&&xs2<W+90){cx.fillStyle='rgba(170,200,230,.07)';cx.beginPath();cx.moveTo(xs2-6,deckY);cx.lineTo(xs2-60,hy+4);cx.lineTo(xs2+60,hy+4);cx.lineTo(xs2+6,deckY);cx.fill();cx.strokeStyle='#2a3644';cx.strokeRect(xs2-40,deckY-26,80,30);glow(xs2,deckY-28,'w',.6,0)}
+ cx.fillStyle='rgba(0,0,0,.45)';cx.fillRect(0,0,W,28);cx.font='600 13px system-ui,sans-serif';cx.textAlign='center';
+ for(let d=Math.ceil((look-fov/2)/5)*5;d<=look+fov/2;d+=5){const x=cX+(d-look)*ppd,big=n360(d)%30===0;cx.fillStyle='rgba(200,215,228,.7)';cx.fillRect(x,0,1,big?9:5);
+  if(big){const v=n360(d);cx.fillText({0:'N',90:'E',180:'S',270:'O'}[v]||String(v).padStart(3,'0'),x,23)}}
+ cx.fillStyle='#ff6b60';if(xb>0&&xb<W){cx.beginPath();cx.moveTo(xb-6,28);cx.lineTo(xb+6,28);cx.lineTo(xb,36);cx.fill()}
+ cx.textAlign='left';cx.font='500 14px system-ui,sans-serif';cx.fillStyle='rgba(230,237,242,.85)';cx.fillText(`Vous regardez ${lookName(S.L)}, au ${b3(look)}`,12,H-12);
+ if(triOn&&!peek){cx.textAlign='center';cx.fillStyle='rgba(148,166,182,.75)';cx.fillText('génois',(xl+xc)/2,deckY-30)}
+ if(S.vig<70||S.doze){const v=cx.createRadialGradient(cX,H/2,H*.2,cX,H/2,W*.7);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,`rgba(0,0,0,${(1-S.vig/100)*.75})`);cx.fillStyle=v;cx.fillRect(0,0,W,H)}
+ if(S.vig<25&&!S.doze&&S.started&&S.run){const ph=(now%3800)/3800;if(ph>.88){const k=Math.sin((ph-.88)/.12*Math.PI)*H/2;cx.fillStyle='#000';cx.fillRect(0,0,W,k);cx.fillRect(0,H-k,W,k)}}
+ if(S.doze){cx.fillStyle='rgba(0,0,0,.96)';cx.fillRect(0,0,W,H);cx.fillStyle='#94a6b6';cx.textAlign='center';cx.font='600 20px system-ui,sans-serif';cx.fillText('Vous vous êtes assoupi…',cX,H/2)}
+ if(!S.started||!S.run||S.over){cx.textAlign='right';cx.font='600 14px system-ui,sans-serif';cx.fillStyle='rgba(230,237,242,.75)';cx.fillText(S.over?'Quart terminé':!S.started?'En attente':'Pause',W-12,48)}
+}
+function lookName(l){const a=Math.abs(l),s=l>0?'tribord':'bâbord';if(a<=20)return 'droit devant';if(a<=70)return s+' avant';if(a<=110)return 'par le travers '+s;if(a<=160)return s+' arrière';return 'derrière'}
+
+/* AIS */
+const av=$('#ais'),ax=av.getContext('2d');let A=0,aisPick=[];const RNG=[3,6,12];
+function sizeA(){const w=Math.min(av.parentElement.clientWidth,340);if(w!==A){A=w;av.width=A*DPR;av.height=A*DPR;av.style.width=A+'px';av.style.height=A+'px'}}
+const roA=new ResizeObserver(sizeA);roA.observe(av.parentElement);
+function drawA(){
+ if(!A)return;ax.setTransform(DPR,0,0,DPR,0,0);const c=A/2,rg=RNG[S.rng],k=(c-16)/rg,fov=FOV();
+ ax.clearRect(0,0,A,A);ax.fillStyle='#050b13';ax.beginPath();ax.arc(c,c,c-2,0,7);ax.fill();
+ const a0=(S.o.h+S.L-fov/2-90)*D2R,a1=(S.o.h+S.L+fov/2-90)*D2R;ax.fillStyle='rgba(230,237,242,.07)';ax.beginPath();ax.moveTo(c,c);ax.arc(c,c,c-4,a0,a1);ax.closePath();ax.fill();
+ ax.strokeStyle='#1f2d3d';ax.lineWidth=1;for(const f of[.5,1]){ax.beginPath();ax.arc(c,c,(c-16)*f,0,7);ax.stroke()}
+ ax.fillStyle='#94a6b6';ax.font='600 13px system-ui,sans-serif';ax.textAlign='center';ax.fillText('N',c,13);ax.textAlign='left';ax.fillText(fr(rg/2,rg<4?1:0)+' M',c+(c-16)*.5*.72+4,c-(c-16)*.5*.72);
+ ax.strokeStyle='rgba(230,237,242,.35)';ax.beginPath();ax.moveTo(c,c);ax.lineTo(c+Math.sin(S.o.h*D2R)*(c-6),c-Math.cos(S.o.h*D2R)*(c-6));ax.stroke();
+ const tri=(x,y,h,s,fill)=>{ax.save();ax.translate(x,y);ax.rotate(h*D2R);ax.beginPath();ax.moveTo(0,-s);ax.lineTo(s*.6,s*.7);ax.lineTo(-s*.6,s*.7);ax.closePath();ax.fillStyle=fill;ax.fill();ax.restore()};
+ tri(c,c,S.o.h,8,'#e6edf2');aisPick=[];
+ for(const T of S.T){if(T.gone||!T.ais)continue;const dx=T.x-S.o.x,dy=T.y-S.o.y;if(Math.hypot(dx,dy)>rg*1.04)continue;
+  const x=c+dx*k,y=c-dy*k,C=cpa(T),dg=C.cpa<.5&&C.tcpa>0&&C.tcpa<1800,col=dg?'#ff4b3e':'#bfe6ff';
+  ax.strokeStyle=col;ax.beginPath();ax.moveTo(x,y);ax.lineTo(x+Math.sin(T.c*D2R)*T.s*.1*k,y-Math.cos(T.c*D2R)*T.s*.1*k);ax.stroke();tri(x,y,T.c,7,col);aisPick.push({id:T.id,x,y});
+  if(S.sel===T.id){ax.strokeStyle='#fff';ax.beginPath();ax.arc(x,y,13,0,7);ax.stroke()}
+  if(S.sel===T.id||dg){ax.fillStyle=col;ax.font='600 13px system-ui,sans-serif';ax.textAlign=x>c?'right':'left';ax.fillText(T.nm,x+(x>c?-12:12),y-10)}}
+}
+
+/* UI */
+const tgt=$('#tgt');let idSel={t:null,a:null},seenKey='';
+function select(id){S.sel=id;idSel={t:null,a:null};const T=byId(id);if(T){const g=rel(T);if(T.knownD==null)T.knownD=g.d;if(!T.lbl)T.lbl=b3(g.B)}renderTgt()}
+function obs(T){return T.ais||visible[T.id]!=null}
+function renderTgt(){
+ if(!S.started){tgt.innerHTML=`<div class="brief"><h3>Prise de quart</h3><p>Minuit. Le skipper vient de se coucher : « Réveille-moi au moindre doute. » Vous êtes seul de quart jusqu’à 4 heures.</p>
+  <ul><li>Faites des tours d’horizon : glissez la vue ou utilisez les boutons de regard. Le génois masque une partie de l’horizon.</li>
+  <li>Touchez un feu ou une cible AIS pour la suivre, prenez des relèvements, identifiez-la.</li>
+  <li>Un relèvement qui ne change pas alors que la distance diminue annonce un risque d’abordage.</li>
+  <li>Surveillez votre vigilance : vers 3 heures, le sommeil frappe.</li></ul>
+  <button class="pri" data-act="start">Prendre le quart</button></div>`;return}
+ const T=S.sel&&byId(S.sel);
+ if(!T||T.gone){S.sel=null;tgt.innerHTML=`<h3>Cible suivie</h3><p class="hint" style="margin-top:0">Aucune. Touchez un feu sur l’horizon, une cible AIS ou un feu de la liste ci-dessous.</p><h4>Feux en vue</h4><div class="chips" id="seen"></div>`;seenKey='';renderSeen();return}
+ const title=T.ais?T.nm:`Feux au ${T.lbl}`;
+ let h=`<div class="th"><h3>${title}</h3><button class="x" data-act="unsel" aria-label="Ne plus suivre">×</button></div><dl class="rows"><div><dt>Relèvement</dt><dd data-v="brg"></dd></div>`;
+ if(T.ais)h+=`<div><dt>Type AIS</dt><dd>${AIST[T.ty]}</dd></div><div><dt>Statut</dt><dd>${T.cls==='nuc'?'Non maître de sa manœuvre':'En route, au moteur'}</dd></div><div><dt>Distance</dt><dd data-v="dst"></dd></div><div><dt>Route et vitesse</dt><dd data-v="cog"></dd></div><div><dt>CPA dans</dt><dd data-v="cpa"></dd></div>`;
+ h+=`</dl><div class="r3" style="grid-template-columns:repeat(2,minmax(0,1fr))"><button class="btn" data-act="bear">Prendre un relèvement</button><button class="btn" data-act="vhf" ${T.ais&&!T.called?'':'disabled'}>${T.called?'Appel VHF fait':'Appel VHF'}</button></div>`;
+ if(!T.ais)h+=`<p class="hint">Pas d’AIS : ni nom, ni distance. Seuls vos relèvements successifs disent s’il y a danger.</p>`;
+ h+=`<h4>Relèvements</h4>`+(T.br.length?`<ol class="brl">${T.br.slice(-5).map(b=>`<li><span>${hm(b.t)}</span><b>${b3(b.b)}</b></li>`).join('')}</ol>${trend(T)}`:`<p class="hint" style="margin:0">Aucun pour l’instant. Prenez-en un, puis un autre quelques minutes plus tard.</p>`);
+ h+=`<h4>Identification</h4>`;
+ if(T.idr){const r=T.idr;h+=`<div class="res">${r.t?'Type juste':'Type faux'}, ${r.a?'aspect juste':'aspect faux'}. C’était : ${CLS[T.cls].toLowerCase()} (${SIG[T.cls]}), ${ASP[r.real].toLowerCase()}.</div>`}
+ else h+=`<div class="opt" data-g="t">${Object.entries(CLS).map(([k,v])=>`<button data-act="idt" data-v="${k}" class="${idSel.t===k?'on':''}">${v}</button>`).join('')}</div>
+  <div class="opt" data-g="a" style="margin-top:8px">${Object.entries(ASP).map(([k,v])=>`<button data-act="ida" data-v="${k}" class="${idSel.a===k?'on':''}">${v}</button>`).join('')}</div>
+  <button class="btn wide" data-act="idok" ${idSel.t&&idSel.a?'':'disabled'}>Valider l’identification</button>`;
+ h+=`<h4>Feux en vue</h4><div class="chips" id="seen"></div>`;
+ tgt.innerHTML=h;seenKey='';renderSeen();updTgt();
+}
+function trend(T){if(T.br.length<2)return'<p class="hint">Un seul relèvement : attendez quelques minutes et reprenez-en un.</p>';
+ const a=T.br[0],b=T.br[T.br.length-1],dm=Math.round((b.t-a.t)/60),db=Math.round(n180(b.b-a.b));
+ const txt=dm<2?'Trop rapproché dans le temps pour conclure.':`${db>0?'+':''}${db}° en ${dm} min. `+(Math.abs(db)<=2?'Le relèvement ne bouge presque pas : si la distance diminue, risque d’abordage.':'Le relèvement change nettement : la route de ce navire croise loin de la vôtre.');
+ return `<p class="trend ${Math.abs(db)<=2&&dm>=2?'danger':''}">${txt}</p>`}
+function updTgt(){const T=S.sel&&byId(S.sel);if(!T||!S.started)return;const g=rel(T),v=k=>tgt.querySelector(`[data-v="${k}"]`);
+ const bb=v('brg');if(bb)bb.textContent=obs(T)?b3(g.B):'feux hors de vue';
+ if(T.ais){const C=cpa(T);v('dst').textContent=fr(g.d,2)+' M';v('cog').textContent=`${b3(T.c)}, ${fr(T.s)} nd`;
+  const e=v('cpa');e.textContent=C.tcpa>0?`${fr(C.cpa,2)} M dans ${Math.round(C.tcpa/60)} min`:'s’éloigne';e.className=C.tcpa>0&&C.cpa<.5?'danger':''}}
+function renderSeen(){const el=$('#seen');if(!el)return;const ids=Object.keys(visible);const key=ids.join(',')+'|'+S.sel;if(key===seenKey)return;seenKey=key;
+ el.innerHTML=ids.length?ids.map(id=>{const T=byId(id);return `<button data-act="pick" data-v="${id}" class="${S.sel===id?'on':''}">Feux au ${b3(visible[id])}</button>`}).join(''):'<span class="hint" style="margin:0">Aucun feu à portée de vue pour l’instant.</span>'}
+function renderLog(){$('#log').innerHTML=S.log.map(l=>`<li><time>${hm(l.t)}</time><span class="${l.k}">${l.txt}</span></li>`).join('')}
+function updUI(){
+ $('#clk').textContent=hm(S.t);$('#cap').textContent=b3(S.o.h);$('#spd').textContent=fr(S.o.v);
+ const v=Math.round(S.vig);$('#vig').style.width=v+'%';$('#vig').style.background=v>50?'var(--green)':v>25?'#e0b84a':'var(--red)';$('#vigN').textContent=v+' %';
+ $('#vigT').textContent=S.doze?'Endormi':v>60?'Bien éveillé':v>35?'Fatigué':'Au bord du sommeil';
+ $('#bCof').textContent=`Café (${S.cof})`;$('#bCof').disabled=!S.cof;$('#bSnk').textContent=`Grignoter (${S.snk})`;$('#bSnk').disabled=!S.snk;$('#bStr').disabled=S.t-S.strAt<900;
+ const w=$('#bWake');w.disabled=S.skip.at!=null||!S.started||!!S.over;w.textContent=S.skip.arr?'Le skipper est dans le cockpit':S.skip.at!=null?'Le skipper arrive…':'Réveiller le skipper';
+ $('#bPause').textContent=S.run?'❚❚':'▶';$('#bPause').setAttribute('aria-label',S.run?'Pause':'Reprendre');$('#sp0').classList.toggle('on',S.sp===0);$('#sp1').classList.toggle('on',S.sp===1);
+ $('#bRng').textContent=`Échelle ${RNG[S.rng]} milles`;updTgt();renderSeen();
+}
+function score(){
+ let key=0,aft=0,idp=0;const by=id=>S.T.find(T=>T.id===id);
+ for(const id of['e1','e2','e5']){const T=by(id);if(!T)continue;const d=T.minD;key+=d>=1?20:d>=.6?14:d>=.35?7:0}
+ const f=by('e4');if(f&&f.knownD!=null&&f.knownD>=2)aft=8;
+ for(const T of S.T)if(T.idr)idp+=(T.idr.t?1:0)+(T.idr.a?1:0);idp=Math.min(10,idp);
+ const sk=(S.skip.just?6:0)-Math.max(0,S.skip.unjust-1)*3,nap=S.naps*6;
+ let raw=key+aft+idp+sk-nap;if(S.over==='abordage')raw=Math.min(raw,10);
+ return{s:Math.max(0,Math.min(100,Math.round(raw/84*100))),key,aft,idp,sk,nap}}
+function finish(){
+ S.run=false;const R=score(),d=$('#debrief');
+ const [v,sub]=S.over==='abordage'?['Abordage','Le quart s’arrête net. Relisez ce qui s’est passé et reprenez un quart.']:R.s>=90?['Veilleur hors pair','Vous avez tout vu, tout compris, et réveillé le skipper à bon escient.']:R.s>=70?['Bon quart','Le bateau est passé sans casse. Quelques réflexes restent à affiner.']:R.s>=45?['Quart agité','Plusieurs situations se sont réglées de justesse.']:['Quart dangereux','Le bateau a frôlé la catastrophe, ou ne l’a pas évitée.'];
+ const rows=S.T.filter(T=>T.minD<8||T.knownD!=null).map(T=>{const nm=T.ais?`${T.nm} (${TYL[T.ty].toLowerCase()})`:TYL[T.ty];
+  const idt=T.idr?(T.idr.t&&T.idr.a?'Juste':T.idr.t?'Type juste, aspect faux':T.idr.a?'Aspect juste, type faux':'Fausse'):'—';
+  return `<tr><td data-l="Rencontre"><b>${nm}</b>${T.cls==='nuc'?'<br><span class="hint">non maître de sa manœuvre</span>':''}</td><td class="n${T.minD<.5?' danger':''}" data-l="Au plus près">${T.minD<90?fr(T.minD,2)+' M':'—'}</td><td class="n" data-l="Repéré à">${T.knownD!=null?fr(T.knownD,1)+' M':'jamais'}</td><td data-l="Identification">${idt}</td><td data-l="À retenir" style="text-align:left">${LESSON[T.id]}</td></tr>`}).join('');
+ d.hidden=false;
+ d.innerHTML=`<div class="box"><div class="sc"><b>${R.s}<small>/100</small></b><div><h2>${v}</h2><p>${sub}</p></div><button class="pri" data-act="new" style="margin-left:auto">Reprendre un quart</button></div>
+  <div class="stats"><span>Rencontres dangereuses : <b>${R.key}/60</b></span><span>Ferry vu venir par l’arrière : <b>${R.aft?'oui':'non'}</b></span><span>Identifications : <b>${R.idp}/10</b></span><span>Skipper réveillé : <b>${S.skip.just} à bon escient, ${S.skip.unjust} pour rien</b></span><span>Assoupissements : <b>${S.naps}</b></span><span>Cafés : <b>${3-S.cof}</b></span><span>Appels VHF : <b>${S.calls}</b></span></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Rencontre</th><th style="text-align:right">Au plus près</th><th style="text-align:right">Repéré à</th><th>Identification</th><th>À retenir</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <p class="hint">Barème : jusqu’à 20 points par rencontre dangereuse (cargo, chalutier, pétrolier) selon la distance de passage, 8 pour avoir vu venir le ferry, 2 par identification juste, 6 pour avoir réveillé le skipper quand il le fallait ; moins 6 par assoupissement.</p></div>`;
+ updUI();d.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function act(a,v,el){
+ if(a==='start'){S.started=true;S.run=true;log('Vous prenez le quart. Le skipper dort dans la cabine arrière. Cap au 250, 6,6 nœuds, vent de nord-nord-est 16 nœuds.');renderTgt();return}
+ if(a==='new'){S=fresh();init0();$('#debrief').hidden=true;renderLog();renderTgt();updUI();window.scrollTo({top:0,behavior:'smooth'});return}
+ if(a==='pause'){if(!S.started)return act('start');if(!S.over)S.run=!S.run;return}
+ if(a==='sp'){S.sp=+v;return}
+ if(a==='rng'){S.rng=(S.rng+1)%3;return}
+ if(a==='look'){S.L=n180(+v);return}
+ if(a==='unsel'){S.sel=null;renderTgt();return}
+ if(a==='pick'){select(v);return}
+ if(a==='idt'||a==='ida'){idSel[a==='idt'?'t':'a']=v;renderTgt();return}
+ if(!S.started||S.over)return;
+ if(S.doze&&a!=='peek'){return}
+ const T=S.sel&&byId(S.sel);
+ if(a==='turn'){S.o.ht=n360(S.o.ht+ +v);const l=S.log[0];if(l&&l.k==='b'&&S.t-l.t<60)S.log.shift();log(`Barre : nouveau cap au ${b3(S.o.ht)}.`,'b')}
+ else if(a==='route'){S.o.ht=C0;log('Barre : retour au cap 250.','b')}
+ else if(a==='peek'){peekUntil=performance.now()+6000}
+ else if(a==='coffee'&&S.cof){const g=[12,20,28][S.cof-1];S.cof--;S.vig=Math.min(100,S.vig+g);log(`Café chaud. Vigilance +${g}.`)}
+ else if(a==='snack'&&S.snk){S.snk--;S.vig=Math.min(100,S.vig+12);log('Quelques biscuits. Vigilance +12.')}
+ else if(a==='stretch'&&S.t-S.strAt>=900){S.strAt=S.t;S.vig=Math.min(100,S.vig+7);log('Vous vous levez et faites quelques pas dans le cockpit. Vigilance +7.')}
+ else if(a==='wake'&&S.skip.at==null){S.skip.at=S.t;S.skip.ok=danger();S.skip.wakes++;log('Vous descendez réveiller le skipper.')}
+ else if(a==='bear'&&T){if(!obs(T)){log('Impossible de relever ces feux : ils ne sont plus en vue.');return}const g=rel(T);const b=n360(g.B+(T.ais?0:rnd(-1,1)));T.br.push({t:S.t,b});renderTgt()}
+ else if(a==='vhf'&&T&&T.ais&&!T.called){T.called=true;S.calls++;const late=rel(T).d<1.2;log(`Appel VHF canal 16 : « ${T.nm}, ${T.nm}, ici voilier par votre ${rel(T).a>0?'tribord':'bâbord'}, quelles sont vos intentions ? »`);S.pend.push({t:S.t+rnd(50,90),id:T.id,late});renderTgt()}
+ else if(a==='idok'&&T&&!T.idr&&idSel.t&&idSel.a){const g=rel(T),A=Math.abs(g.a);const real=A<=8?'avant':A>=112.5?'arriere':g.a>0?'tribord':'babord';
+  T.idr={t:idSel.t===T.cls,a:aspOk(idSel.a,g.a),real};log(`Identification : ${T.idr.t&&T.idr.a?'juste':'à revoir'} pour les feux au ${b3(g.B)}.`,T.idr.t&&T.idr.a?'o':'w');renderTgt()}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled)act(b.dataset.act,b.dataset.v,b)});
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,L:S.L,m:0};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;drag.m=Math.max(drag.m,Math.abs(dx));if(drag.m>6)S.L=n180(drag.L-dx/(W/FOV()))});
+cv.addEventListener('pointerup',e=>{if(drag&&drag.m<=6){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=30;for(const p of pick){const d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;best=p}}if(best)select(best.id)}drag=null});
+cv.addEventListener('pointercancel',()=>{drag=null});
+av.addEventListener('click',e=>{const r=av.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,bd=24;for(const p of aisPick){const d=Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;best=p}}if(best)select(best.id)});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowLeft'){S.L=n180(S.L-10);e.preventDefault()}else if(e.key==='ArrowRight'){S.L=n180(S.L+10);e.preventDefault()}else if(e.key===' '&&e.target===document.body){e.preventDefault();act('pause')}});
+let last=performance.now(),acc=0;
+function frame(now){const rdt=Math.min(.1,(now-last)/1000);last=now;
+ if(S.started&&S.run&&!S.over)simulate(rdt*SPEEDS[S.sp]);
+ drawP(now);drawA();acc+=rdt;if(acc>.2){acc=0;updUI()}requestAnimationFrame(frame)}
+function init0(){for(const e of S.enc)if(!e.sp&&e.spawn===0){e.sp=1;spawn(e)}}
+function start(d){S=d&&d.o&&d.enc?d:fresh();init0();sizeP();sizeA();renderLog();renderTgt();updUI();if(S.over)finish();requestAnimationFrame(frame)}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

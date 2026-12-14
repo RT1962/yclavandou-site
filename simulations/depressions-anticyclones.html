@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Remonter au vent — Yacht Club du Lavandou</title>
+<title>Dépressions et anticyclones — Yacht Club du Lavandou</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="../favicon.png" type="image/png">
 <style>
@@ -68,8 +68,8 @@ footer{padding:8px max(5vw,16px) 36px;color:var(--mute);font-size:14px}
 <body>
 <header class="band"><div class="wrap">
 <a class="retour" href="../simulations.html">← Toutes les simulations</a>
-<h1>Remonter au vent jusqu'à une bouée</h1>
-<p style="padding-bottom:22px">Un bateau ne peut pas avancer face au vent : il faut zigzaguer. Prends la barre, puis vérifie avec le petit quiz.</p>
+<h1>Dépressions et anticyclones</h1>
+<p style="padding-bottom:22px">Pourquoi le vent forcit et tourne à l'approche d'une dépression ? Déplace les centres d'action et lis le vent là où se trouve le bateau.</p>
 </div></header>
 <svg class="wave" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V10C1100 26 1000 26 900 14S700 0 600 12 400 28 300 16 100 0 0 12Z" fill="var(--sea)"/></svg>
 
@@ -157,50 +157,41 @@ function boatSide(c,x,y,ang,sc,main,jib,flag,t,lean=0){c.save();c.translate(x,y)
  c.restore()}
 
 const MODS=[];
-/* ---------- 2. Remonter au vent ---------- */
-MODS.push({id:'louvoyer',name:'Remonter au vent',en:'Beating to windward',touch:true,
-icon:'<path d="M8 21l8-5-8-5 8-5"/><circle cx="12" cy="3" r="1.6"/>',
-lede:"Petit jeu : rejoins la bouée, qui est face au vent. Comme on ne peut pas aller droit dessus, il faut louvoyer, c'est-à-dire remonter en zigzag en virant de bord. Le vent tourne un peu : à toi d'en profiter.",
-hint:"Maintiens ◀ ▶ (ou touche la gauche ou la droite de la scène) pour tourner. Espace ou « Virer » pour virer de bord.",
-controls:`<div class="btns"><button type="button" class="b" id="g-l">◀ Lofer</button><button type="button" class="b" id="g-r">Abattre ▶</button><button type="button" class="b p" id="g-t">Virer de bord</button></div>
-<label class="chk"><input type="checkbox" id="g-lay" checked> Montrer les lay-lines (routes directes vers la bouée)</label>
-<label class="chk"><input type="checkbox" id="g-osc" checked> Le vent tourne (adonnantes et refusantes)</label>
-<div class="btns"><button type="button" class="b" id="g-n">Recommencer</button></div>`,
-learn:["Pour atteindre un point au vent, on tire des bords au près, en zigzag, en virant de bord.","Lofer, c'est se rapprocher du vent. Abattre, c'est s'en éloigner.","Le vent n'est jamais fixe. Une rotation qui permet de mieux remonter est une adonnante, l'inverse une refusante : on vire de bord dans les refusantes.","Les lay-lines sont les routes au près qui mènent pile à la bouée : les dépasser, c'est faire du chemin pour rien."],
-quiz:[["Tu tournes le bateau pour te rapprocher du vent. Tu…",["abats","loffes","empannes"],1,"Lofer, c'est remonter vers le vent ; abattre, c'est s'en écarter."],
-["Le vent tourne et t'oblige à abattre pour garder ta vitesse au près. C'est…",["une adonnante","une refusante","une risée"],1,"Le vent « refuse » : il te fait moins bien remonter. C'est souvent le bon moment pour virer."],
-["Tu as dépassé la lay-line avant de virer. Résultat ?",["tu arrives plus vite","tu as fait de la route pour rien","ça ne change rien"],1,"Au-delà de la lay-line, tu devras abattre pour rejoindre la bouée : la distance en plus est perdue."]],
-init(s,P){const reset=()=>Object.assign(s,{x:50,y:138,h:42,v:0,t:0,tacks:0,turn:0,rem:0,dir:0,wake:[],wt:0,started:false,done:false,wind:0});reset();s.ps=mkStreaks(110);s.lay=true;s.osc=true;
- try{s.best=+localStorage.getItem('voile-louvoyage-best')||0}catch(e){s.best=0}
- const hold=(id,d)=>{const b=P.querySelector(id);b.addEventListener('pointerdown',e=>{e.preventDefault();s.turn=d;s.started=true;b.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>{if(s.turn===d)s.turn=0}));b.addEventListener('click',e=>{if(e.detail===0){s.started=true;s.h=norm(s.h+d*8)}})};
- hold('#g-l',-1);hold('#g-r',1);P.querySelector('#g-t').onclick=()=>this.tack(s);P.querySelector('#g-n').onclick=reset;
- P.querySelector('#g-lay').onchange=e=>{s.lay=e.target.checked};P.querySelector('#g-osc').onchange=e=>{s.osc=e.target.checked};s.P=P},
-tack(s){if(s.rem>0||s.done)return;s.started=true;const twa=norm(s.wind-s.h);if(Math.abs(twa)<=90){s.dir=Math.sign(twa)||1;s.rem=2*Math.abs(twa)}else{s.dir=-(Math.sign(twa)||1);s.rem=2*(180-Math.abs(twa))}s.tacks++},
-key(s,e,down){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const d=e.key==='ArrowLeft'?-1:1;if(down){s.turn=d;s.started=true}else if(s.turn===d)s.turn=0;return true}if(e.key===' '||e.key==='ArrowUp'){if(down&&!e.repeat)this.tack(s);return true}},
-pointer(s,type,x,y,W){if(type==='down'){s.turn=x<W/2?-1:1;s.started=true;s.ptr=true}else if(type==='up'&&s.ptr){s.turn=0;s.ptr=false}},
-frame(c,W,H,dt,t,s){
- if(s.started&&!s.done&&dt>0){s.t+=dt;s.wind=s.osc?10*Math.sin(s.t/7)+5*Math.sin(s.t/2.9):0;
-  if(s.rem>0){const st=Math.min(s.rem,90*dt);s.h+=s.dir*st;s.rem-=st}else s.h+=s.turn*65*dt;s.h=norm(s.h);
-  const twa=norm(s.wind-s.h),tg=polar(twa)*(s.rem>0?.6:1);s.v+=(tg-s.v)*Math.min(1,dt*(tg<s.v?1.2:.55));
-  s.x=clamp(s.x+Math.sin(s.h*R)*s.v*.55*dt,3,97);s.y=clamp(s.y-Math.cos(s.h*R)*s.v*.55*dt,3,147);
-  s.wt+=dt;if(s.wt>.3){s.wt=0;s.wake.push([s.x,s.y]);if(s.wake.length>800)s.wake.shift()}
-  if(Math.hypot(s.x-50,s.y-12)<4.5){s.done=true;if(!s.best||s.t<s.best){s.best=s.t;s.rec=true;try{localStorage.setItem('voile-louvoyage-best',String(s.t))}catch(e){}}else s.rec=false}}
- seaBg(c,W,H);const w=s.wind;streaks(c,W,H,s.ps,-Math.sin(w*R)*70,Math.cos(w*R)*70,dt);
- const sc=Math.min(W/100,H/150)*.96,ox=(W-100*sc)/2,oy=(H-150*sc)/2,X=v=>ox+v*sc,Y=v=>oy+v*sc;
- c.strokeStyle='rgba(255,255,255,.25)';c.setLineDash([4,6]);c.lineWidth=1;c.strokeRect(X(0),Y(0),100*sc,150*sc);
- const bx=X(50),by=Y(12);
- if(s.lay){c.strokeStyle='rgba(255,216,74,.75)';c.lineWidth=2;for(const sg of[-1,1]){const b=(w+180+sg*45)*R;c.beginPath();c.moveTo(bx,by);c.lineTo(bx+Math.sin(b)*220*sc,by-Math.cos(b)*220*sc);c.stroke()}}
- c.setLineDash([]);
- if(s.wake.length>1){c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=2;c.beginPath();s.wake.forEach((p,i)=>i?c.lineTo(X(p[0]),Y(p[1])):c.moveTo(X(p[0]),Y(p[1])));c.lineTo(X(s.x),Y(s.y));c.stroke()}
- const br=Math.max(7,2.4*sc);c.fillStyle='#ff7a2f';c.beginPath();c.arc(bx,by,br,0,TAU);c.fill();c.fillStyle='#fff';c.fillRect(bx-br,by-br*.25,br*2,br*.5);c.strokeStyle='#0b2233';c.lineWidth=1.5;c.beginPath();c.arc(bx,by,br,0,TAU);c.stroke();label(c,'Bouée',bx+br+6,by,{size:13});
- const px=X(s.x),py=Y(s.y),twa=norm(w-s.h);c.beginPath();c.moveTo(px,py);c.arc(px,py,Math.max(34,9*sc),(w-40-90)*R,(w+40-90)*R);c.closePath();c.fillStyle='rgba(255,99,84,.25)';c.fill();
- boatTop(c,px,py,s.h,Math.max(30,8*sc),twa,t);
- const ax=34,ay=40;arrow(c,ax+Math.sin(w*R)*18,ay-Math.cos(w*R)*18,ax-Math.sin(w*R)*18,ay+Math.cos(w*R)*18,'#fff',3,11);label(c,`vent ${w>=0?'+':''}${Math.round(w)}°`,ax+26,ay,{size:13});
- if(!s.started)label(c,'Prêt ? Appuie sur ◀ ▶ ou « Virer » pour partir',W/2,H*.62,{size:Math.min(16,W/26),align:'center'});
- if(s.done){rr(c,W/2-150,H/2-46,300,92,14);c.fillStyle='rgba(4,30,52,.8)';c.fill();label(c,'Bouée !',W/2,H/2-18,{size:30,align:'center',font:'"Oswald","Arial Narrow",sans-serif',weight:400,col:'#ffd84a'});label(c,`${mmss(s.t)} · ${s.tacks} manœuvres${s.rec?' · record !':''}`,W/2,H/2+18,{size:15,align:'center'})}},
-readout(s,P){const twa=norm(s.wind-s.h),l=twa>0;P.querySelector('#g-l').textContent=l?'◀ Abattre':'◀ Lofer';P.querySelector('#g-r').textContent=l?'Lofer ▶':'Abattre ▶';
- const msg=s.done?'Bien joué ! Recommence pour battre ton record.':!s.started?'Le bateau attend ton premier ordre.':Math.abs(twa)<35?'<b>Zone morte :</b> le bateau s\'arrête. Abats pour reprendre de la vitesse.':`Tu es au <b>${allure(twa).n.toLowerCase()}</b>, ${amures(twa)}.`;
- return`<div class="big">${mmss(s.t)}</div><div class="en">temps de course</div><div class="kv"><span>Virements et empannages</span><b>${s.tacks}</b><span>Vitesse</span><b>${fr(s.v,1)} nœuds</b><span>Angle au vent</span><b>${Math.round(Math.abs(twa))}°</b><span>Record</span><b>${s.best?mmss(s.best):'—'}</b></div><p>${msg}</p>`}});
+/* ---------- 5. Isobares ---------- */
+MODS.push({id:'isobares',name:'Dépressions et anticyclones',en:'Lows, highs and isobars',touch:true,
+icon:'<circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="7" ry="6"/><ellipse cx="12" cy="12" rx="10.5" ry="9"/>',
+lede:"Une carte météo vue d'en haut. Déplace la dépression (D), l'anticyclone (A) et le petit bateau : les isobares se resserrent, le vent tourne et forcit. Lis le vent là où se trouve le bateau.",
+hint:"Fais glisser D, A ou le bateau. Toucher ailleurs déplace le bateau.",
+controls:`<div class="btns" role="group" aria-label="Hémisphère"><button type="button" class="b" id="i-n" aria-pressed="true">Hémisphère Nord</button><button type="button" class="b" id="i-s" aria-pressed="false">Hémisphère Sud</button></div>
+<label class="chk"><input type="checkbox" id="i-f" checked> Vent en surface (le frottement le fait entrer vers la dépression)</label>`,
+learn:["Une isobare relie les points de même pression. Ici, une ligne tous les 4 hPa.","Plus les isobares sont serrées, plus le vent est fort.","Dans l'hémisphère Nord, le vent tourne autour d'une dépression dans le sens inverse des aiguilles d'une montre, et dans le sens des aiguilles autour d'un anticyclone. C'est l'inverse au Sud.","Près de la surface, le frottement fait entrer le vent vers la dépression d'une vingtaine de degrés."],
+quiz:[["Dans l'hémisphère Nord, autour d'une dépression, le vent tourne…",["dans le sens des aiguilles d'une montre","dans le sens inverse","il ne tourne pas"],1,"Sens inverse des aiguilles d'une montre autour d'une dépression dans l'hémisphère Nord. Bascule sur l'hémisphère Sud pour voir l'inverse."],
+["Des isobares très serrées annoncent…",["du vent fort","du calme","de la pluie à coup sûr"],0,"Une forte différence de pression sur une courte distance pousse l'air plus vite."],
+["Dans l'hémisphère Nord, dos au vent, la dépression est…",["devant toi","sur ta gauche","sur ta droite"],1,"C'est la loi de Buys-Ballot : dos au vent, les basses pressions sont à gauche dans l'hémisphère Nord."]],
+init(s,P){s.D={x:.36,y:.46};s.A={x:.76,y:.56};s.B={x:.2,y:.24};s.nh=true;s.fric=true;s.ps=[];s.dirty=true;s.off=document.createElement('canvas');
+ const n=P.querySelector('#i-n'),so=P.querySelector('#i-s');const hs=v=>{s.nh=v;n.setAttribute('aria-pressed',v);so.setAttribute('aria-pressed',!v)};n.onclick=()=>hs(true);so.onclick=()=>hs(false);P.querySelector('#i-f').onchange=e=>{s.fric=e.target.checked}},
+field(s,W,H){const S=Math.max(W,H)*.3,Dx=s.D.x*W,Dy=s.D.y*H,Ax=s.A.x*W,Ay=s.A.y*H;
+ return{S,p:(x,y)=>{const a=(x-Dx)/S,b=(y-Dy)/S,c2=(x-Ax)/S,d=(y-Ay)/S;return 1013-28*Math.exp(-(a*a+b*b))+22*Math.exp(-(c2*c2+d*d))},
+ w:(x,y)=>{const a=(x-Dx)/S,b=(y-Dy)/S,c2=(x-Ax)/S,d=(y-Ay)/S,e1=Math.exp(-(a*a+b*b)),e2=Math.exp(-(c2*c2+d*d)),gx=(56*e1*a-44*e2*c2)/S,gy=(56*e1*b-44*e2*d)/S,gm=Math.hypot(gx,gy)||1e-9;
+  let dx=s.nh?gy/gm:-gy/gm,dy=s.nh?-gx/gm:gx/gm;if(s.fric){const cs=Math.cos(20*R),sn=Math.sin(20*R);dx=dx*cs-gx/gm*sn;dy=dy*cs-gy/gm*sn}const kt=gm*S*1.1;return{dx,dy,kt}}}},
+iso(s,W,H,dpr){const o=s.off;o.width=Math.round(W*dpr);o.height=Math.round(H*dpr);const c=o.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);seaBg(c,W,H);
+ c.strokeStyle='rgba(255,255,255,.08)';c.lineWidth=1;for(let x=0;x<W;x+=70){c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke()}for(let y=0;y<H;y+=70){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}
+ const F=this.field(s,W,H),gs=10,nx=Math.ceil(W/gs)+1,ny=Math.ceil(H/gs)+1,v=new Float32Array(nx*ny);for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)v[j*nx+i]=F.p(i*gs,j*gs);
+ const T=[[],[[3,2]],[[2,1]],[[3,1]],[[0,1]],[[3,0],[2,1]],[[0,2]],[[3,0]],[[3,0]],[[0,2]],[[0,1],[3,2]],[[0,1]],[[3,1]],[[2,1]],[[3,2]],[]];
+ c.strokeStyle='rgba(255,255,255,.6)';c.lineWidth=1.5;c.beginPath();
+ for(let L=976;L<=1044;L+=4)for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const a=v[j*nx+i],b=v[j*nx+i+1],cc=v[(j+1)*nx+i+1],d=v[(j+1)*nx+i];const idx=(a>=L?8:0)|(b>=L?4:0)|(cc>=L?2:0)|(d>=L?1:0);if(!idx||idx===15)continue;const x0=i*gs,y0=j*gs,x1=x0+gs,y1=y0+gs;
+  const E=n=>n===0?[x0+gs*(L-a)/(b-a),y0]:n===1?[x1,y0+gs*(L-b)/(cc-b)]:n===2?[x0+gs*(L-d)/(cc-d),y1]:[x0,y0+gs*(L-a)/(d-a)];for(const[e1,e2]of T[idx]){const p=E(e1),q=E(e2);c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1])}}c.stroke();s.dirty=false;s.w=W;s.hh=H},
+pointer(s,type,x,y,W,H){if(type==='down'){let best=null,bd=40;for(const k of['D','A','B']){const d=Math.hypot(x-s[k].x*W,y-s[k].y*H);if(d<bd){bd=d;best=k}}s.drag=best||'B';if(!best)s.B={x:clamp(x/W,.04,.96),y:clamp(y/H,.04,.96)}}else if(type==='move'&&s.drag){s[s.drag]={x:clamp(x/W,.04,.96),y:clamp(y/H,.04,.96)};if(s.drag!=='B')s.dirty=true}else if(type==='up')s.drag=null},
+frame(c,W,H,dt,t,s,dpr){if(s.dirty||s.w!==W||s.hh!==H)this.iso(s,W,H,dpr);c.drawImage(s.off,0,0,W,H);const F=this.field(s,W,H);
+ const N=Math.min(650,Math.round(W*H/1300));while(s.ps.length<N)s.ps.push({x:Math.random()*W,y:Math.random()*H,l:rnd(1,4)});s.ps.length=N;
+ c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=1.4;c.lineCap='round';c.beginPath();
+ for(const p of s.ps){const w=F.w(p.x,p.y),vx=w.dx*w.kt*4,vy=w.dy*w.kt*4;p.x+=vx*dt;p.y+=vy*dt;p.l-=dt;if(p.l<0||p.x<0||p.x>W||p.y<0||p.y>H){p.x=Math.random()*W;p.y=Math.random()*H;p.l=rnd(1,4)}c.moveTo(p.x,p.y);c.lineTo(p.x-vx*.09,p.y-vy*.09)}c.stroke();
+ for(const[k,col,txt]of[['D','#d7263d','D'],['A','#1268a8','A']]){const x=s[k].x*W,y=s[k].y*H;c.fillStyle='rgba(255,255,255,.95)';c.beginPath();c.arc(x,y,22,0,TAU);c.fill();c.strokeStyle=col;c.lineWidth=3;c.stroke();c.fillStyle=col;c.font='400 26px "Oswald","Arial Narrow",sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(txt,x,y+1);label(c,`${Math.round(F.p(x,y))} hPa`,x,y+36,{size:13,align:'center'})}
+ const bx=s.B.x*W,by=s.B.y*H,w=F.w(bx,by);s.probe={p:F.p(bx,by),kt:w.kt,dx:w.dx,dy:w.dy};
+ if(w.kt>=1){const len=24+w.kt*1.4;arrow(c,bx-w.dx*len-w.dx*20,by-w.dy*len-w.dy*20,bx-w.dx*20,by-w.dy*20,'#ff5a4e',4,13)}
+ c.fillStyle='rgba(255,255,255,.2)';c.beginPath();c.arc(bx,by,20,0,TAU);c.fill();const twa=w.kt>=1?norm(Math.atan2(-w.dx,w.dy)/R):90;boatTop(c,bx,by,0,28,twa,t);label(c,w.kt<1?'calme':`${Math.round(w.kt)} nœuds`,bx+24,by+18,{size:13})},
+readout(s){const r=s.probe;if(!r)return'';const b=((Math.atan2(-r.dx,r.dy)/R)+360)%360,from=PTS[Math.round(b/22.5)%16],f=bft(r.kt);
+ return`<div class="big">${r.kt<1?'Calme':`Force ${f}`}</div><div class="en">${r.kt<1?'pas de vent':`vent de secteur ${from}, ${Math.round(r.kt)} nœuds`}</div><div class="kv"><span>Pression au bateau</span><b>${Math.round(r.p)} hPa</b><span>Vent</span><b>${r.kt<1?'—':`${Math.round(r.kt)} nœuds (${BF[f][0].toLowerCase()})`}</b><span>Hémisphère</span><b>${s.nh?'Nord':'Sud'}</b></div><p>Dos au vent, la dépression est sur ta <b>${s.nh?'gauche':'droite'}</b> : c'est la loi de Buys-Ballot. ${s.fric?'En surface, le vent entre légèrement vers la dépression.':'En altitude, sans frottement, le vent longe les isobares.'}</p>`}});
 
 /* ---------- moteur de la page ---------- */
 const $=q=>document.querySelector(q);
@@ -228,7 +219,7 @@ function loop(ts){const raw=Math.min(.05,(ts-last)/1000||0);last=ts;const dt=pau
  if(cur&&W>0){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);try{cur.frame(ctx,W,H,dt,simT,st,dpr)}catch(err){console.error(err)}
   if(ts-lastRead>120){lastRead=ts;const h=cur.readout(st,panel);if(h!==prevRead){prevRead=h;const el=$('#read');if(el)el.innerHTML=h}}}
  requestAnimationFrame(loop)}
-go('louvoyer');requestAnimationFrame(loop);
+go('isobares');requestAnimationFrame(loop);
 }
 </script>
 </body>

@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check-list Mystère — Yacht Club du Lavandou</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.png" type="image/png">
+<style>
+/* VOICE  occasion : un jeu, illustré comme une affiche de port, ton de chef de bord
+   IDEA   la fiche d'inspection d'avant départ posée à côté d'un voilier en écorché
+   PICTURE un voilier de croisière en coupe au ponton, 26 repères à inspecter dessus
+   COLOUR  bleu mer profond en bandeau, coque blanche, antifouling rouge, orange sécurité pour les anomalies, vert pour le conforme
+   TYPE    Barlow Condensed (lettrage de signalétique portuaire) + Barlow
+   LAYOUT  bandeau bleu : titre et compteurs, puis bateau (2/3) et fiche (1/3) ; dessous la check-list par zones ; téléphone : titre, bateau, fiche, liste */
+@font-face{font-family:Oswald;src:url("../assets/fonts/oswald-latin.woff2") format("woff2");font-weight:400 700;font-display:swap}
+.retour{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:600;font-size:15px;text-decoration:none}.retour:hover{text-decoration:underline}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a1620);--ink:light-dark(#0f2230,#e5eef3);--muted:light-dark(#4f616d,#9db1bd);
+--band:light-dark(#0b4f73,#062538);--card:light-dark(#ffffff,#0f2231);--tint:light-dark(#eef5f8,#152c3d);--line:light-dark(#d3dee5,#24394b);
+--orange:#ff5a1f;--orange-ink:light-dark(#c2410c,#ff8a5c);--green:#17996a;--green-ink:light-dark(#11774f,#4fd3a0);--miss:#b3121b;
+--sky1:light-dark(#8fcdea,#0d2638);--sky2:light-dark(#e9f6fb,#2b5874);--sun:light-dark(#fff1bd,#dfe8ee);--coast:light-dark(#79aca2,#1b3a43);
+--sea-a:light-dark(#1f86ae,#0e4b67);--sea-b:light-dark(#0b4f73,#05283a);--hull:light-dark(#ffffff,#dfe6ea);--hull2:light-dark(#dce5ea,#aab7bf);--hl:light-dark(#5b6b75,#3a4b56);
+--af:light-dark(#b3322b,#8a241f);--wall:light-dark(#f7ead3,#3a2d21);--wood:light-dark(#d6a86f,#6b4e33);--wood-d:light-dark(#a46f3e,#4f3824);--cush:light-dark(#2f7fa8,#2a6585);
+--metal:light-dark(#cdd7dd,#7b8a93);--engine:light-dark(#4d6370,#3b4c57);--rig:light-dark(#7a8a94,#9fb1bc);--uv:light-dark(#1b6d97,#1d5c7d);
+--plank:light-dark(#b98a55,#5d4630);--pile:light-dark(#6d5137,#3f2f22);--hut:light-dark(#fdfdfb,#cfd6db);--labf:light-dark(#0b2a3c,#ffffff);--labs:light-dark(#ffffff,#062538)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.band{padding:clamp(22px,3.5vw,44px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--band);color:#fff}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px;margin-bottom:20px}
+h1{font:700 clamp(36px,5vw,52px)/1.05 Oswald,"Arial Narrow",sans-serif;letter-spacing:-.01em;margin:0 0 6px}
+.lead{margin:0;max-width:62ch;color:#d5e8f2}
+.lead b{color:#fff}
+.stats{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px}
+.st b{display:block;font:600 30px/1 Oswald,"Arial Narrow",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.st small{font-size:14px;color:#b9d5e4}
+.go{background:var(--orange);color:#fff;border:0;border-radius:10px;min-height:48px;padding:0 20px;font-weight:600;font-size:17px;box-shadow:0 2px 0 #b63a0e}
+.go:hover{background:#ff6d38}
+.game{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.stage{background:#083a55;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.sc{overflow-x:auto;flex:1;display:flex;align-items:center;background:linear-gradient(var(--sky1) 50%,var(--sea-b) 50%)}
+#boat{display:block;width:100%;height:auto;min-width:640px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:10px 14px;font-size:14px;color:#d5e8f2}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:13px;height:13px;border-radius:50%;border:2px solid #fff;display:inline-block}
+.panel{background:var(--card);color:var(--ink);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px}
+.pz{margin:0;font-size:14px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+.panel h2{font:700 32px/1.05 Oswald,"Arial Narrow",sans-serif;margin:0;text-wrap:balance}
+.panel h3{font:600 17px/1.3 system-ui,sans-serif;margin:4px 0 -8px}
+.panel p{margin:0}
+.fiche{background:var(--tint);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.fl{font-size:14px;color:var(--muted);margin-bottom:4px!important}
+.fiche p+p{font-size:17px}
+.act{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.b{min-height:52px;border-radius:10px;border:2px solid var(--line);background:transparent;font-weight:600;font-size:17px;padding:6px 10px}
+.b.ok{border-color:var(--green);color:var(--green-ink)}
+.b.ok.on{background:var(--green);color:#fff}
+.b.ko{border-color:var(--orange);color:var(--orange-ink)}
+.b.ko.on{background:var(--orange);color:#fff}
+.b.go{border:0;color:#fff;background:var(--orange)}
+.navr{display:flex;justify-content:space-between;gap:10px}
+.gh{min-height:44px;border:1px solid var(--line);background:transparent;border-radius:10px;padding:0 14px;font-weight:500}
+.gh:hover,.b:hover{filter:brightness(1.05)}
+.kb{font-size:14px;color:var(--muted);margin-top:auto!important}
+.done{background:color-mix(in srgb,var(--green) 14%,transparent);border-radius:10px;padding:12px 14px}
+.score{display:flex;align-items:baseline;gap:6px;font-family:Oswald,"Arial Narrow",sans-serif}
+.score b{font-size:clamp(64px,8vw,88px);line-height:.9;font-weight:700;color:var(--orange-ink)}
+.score span{font-size:26px;color:var(--muted)}
+.rows{margin:0;display:grid;gap:0}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.rows dt{color:var(--muted)}
+.rows dd{margin:0;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;align-self:flex-start;border-radius:20px;padding:3px 12px;font-size:14px;font-weight:600;color:#fff;background:#6f7d87}
+.pill.found{background:var(--orange)}
+.pill.missed{background:var(--miss)}
+.pill.ok{background:var(--green)}
+#boat .hs{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+#boat{touch-action:manipulation;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#boat .hit{fill:transparent}
+#boat .dot{fill:#fff;stroke:#0b3d57;stroke-width:2.5}
+#boat .gl{fill:none;stroke:#0b3d57;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#boat .hs:hover .dot{stroke-width:4}
+#boat .hs:focus-visible .dot{stroke:var(--orange);stroke-width:4.5}
+#boat .m-ok .dot,#boat .r-ok .dot{fill:var(--green);stroke:#fff}
+#boat .m-ko .dot,#boat .r-found .dot{fill:var(--orange);stroke:#fff}
+#boat .r-missed .dot{fill:var(--miss);stroke:#fff}
+#boat .r-false .dot{fill:#6f7d87;stroke:#fff}
+#boat .m-ok .gl,#boat .m-ko .gl,#boat .r-ok .gl,#boat .r-found .gl,#boat .r-missed .gl,#boat .r-false .gl{stroke:#fff}
+#boat .r-missed .rg{fill:none;stroke:var(--miss);stroke-width:2.5;stroke-dasharray:4 3}
+#boat .sel .dot{stroke:var(--orange);stroke-width:3.5}
+#boat .pl{fill:none;stroke:var(--orange);stroke-width:3;transform-box:fill-box;transform-origin:center;animation:pl 1.6s ease-out infinite}
+@keyframes pl{from{transform:scale(1);opacity:.95}to{transform:scale(2);opacity:0}}
+#boat .lab{font:600 21px system-ui,sans-serif;fill:var(--labf);stroke:var(--labs);stroke-width:6px;paint-order:stroke;stroke-linejoin:round}
+main h2{font:700 clamp(28px,3.4vw,36px)/1.05 Oswald,"Arial Narrow",sans-serif;margin:0 0 14px}
+.zone{display:grid;grid-template-columns:200px minmax(0,1fr);gap:8px 20px;padding:14px 0;border-top:1px solid var(--line)}
+.zone h3{margin:8px 0 0;font:600 18px/1.25 system-ui,sans-serif}
+.zone h3 small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 15px 0 12px;border:1px solid var(--line);border-radius:22px;background:var(--card);font-size:15px;font-weight:500}
+.chip i{width:13px;height:13px;border-radius:50%;border:2px solid var(--muted);flex:none}
+.chip.sel{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange)}
+.chip.m-ok i,.chip.r-ok i{background:var(--green);border-color:var(--green)}
+.chip.m-ko i,.chip.r-found i{background:var(--orange);border-color:var(--orange)}
+.chip.r-missed i{background:var(--miss);border-color:var(--miss)}
+.chip.r-false i{background:#6f7d87;border-color:#6f7d87}
+#debrief{margin-bottom:36px}
+.log{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:0}
+.log li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.log time{font:600 24px/1.1 Oswald,"Arial Narrow",sans-serif;color:var(--orange-ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.log b{display:block}
+.log p{margin:2px 0 0;max-width:70ch}
+.calm{font-size:18px;background:color-mix(in srgb,var(--green) 12%,transparent);border-radius:10px;padding:14px 16px;max-width:70ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin-bottom:28px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--card);display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font:600 19px/1.25 system-ui,sans-serif}
+.card p{margin:0}
+.cst{color:var(--muted);font-style:italic}
+.sub{margin:-6px 0 18px;color:var(--muted);max-width:70ch}
+@media(max-width:900px){.game{grid-template-columns:minmax(0,1fr)}.kb{display:none}}
+@media(max-width:600px){.zone{grid-template-columns:minmax(0,1fr)}.zone h3{margin:0}.stats{gap:10px 18px}.st b{font-size:26px}.go{width:100%}}
+@media(prefers-reduced-motion:reduce){#boat .pl{animation:none;opacity:.6}}
+</style>
+</head>
+<body>
+<header class="band top">
+ <div class="wrap">
+  <a class="retour" href="../simulations.html">← Toutes les simulations</a>
+  <div class="head">
+   <div>
+    <h1>Check-list Mystère</h1>
+    <p class="lead">Sortie côtière à la journée, quatre équipiers, départ prévu à 9 h 30. Avant de larguer les amarres, inspectez les 26 points du bord : <b>8 anomalies</b> s’y cachent. Lisez chaque constat et jugez-le.</p>
+   </div>
+   <div class="stats">
+    <div class="st"><b id="sTime">0:00</b><small>temps</small></div>
+    <div class="st"><b id="sSeen">0/26</b><small>points vérifiés</small></div>
+    <div class="st"><b id="sKo">0/8</b><small>anomalies signalées</small></div>
+    <button class="go" id="go" data-act="depart">Larguer les amarres</button>
+   </div>
+  </div>
+  <div class="game">
+   <div class="stage">
+    <div class="sc" id="sc">
+<svg id="boat" viewBox="0 0 1000 560" role="group" aria-label="Voilier de croisière en coupe, amarré au ponton">
+ <defs>
+  <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
+  <linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sea-a)"/><stop offset="1" style="stop-color:var(--sea-b)"/></linearGradient>
+  <linearGradient id="gHull" x1="0" y1="0" x2="0" y2="1"><stop offset=".2" style="stop-color:var(--hull)"/><stop offset="1" style="stop-color:var(--hull2)"/></linearGradient>
+  <pattern id="wv" width="48" height="10" patternUnits="userSpaceOnUse"><path d="M0,5 q12,-5 24,0 t24,0" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/></pattern>
+  <clipPath id="hc"><path d="M200,328 Q550,336 905,314 Q884,392 836,410 C650,440 330,438 212,402 Z"/></clipPath>
+  <g id="pp"><circle cx="0" cy="-40" r="6.5" fill="#e8b58f"/><rect x="-8" y="-33" width="16" height="22" rx="6"/><rect x="-6.5" y="-12" width="5.5" height="12" fill="#26323a"/><rect x="1" y="-12" width="5.5" height="12" fill="#26323a"/></g>
+ </defs>
+ <rect width="1000" height="402" fill="url(#gSky)"/>
+ <circle cx="800" cy="88" r="30" fill="var(--sun)"/>
+ <path d="M690,128 q8,-8 16,0 q8,-8 16,0 M735,108 q6,-6 12,0 q6,-6 12,0" fill="none" stroke="var(--hl)" stroke-width="2" stroke-linecap="round"/>
+ <path d="M0,374 C120,352 230,366 330,356 C430,346 540,368 650,358 C770,346 880,362 1000,348 L1000,402 L0,402 Z" fill="var(--coast)"/>
+ <g><rect x="954" y="312" width="10" height="40" fill="#fff"/><rect x="954" y="322" width="10" height="6" fill="#c84a32"/><rect x="954" y="336" width="10" height="6" fill="#c84a32"/><rect x="952" y="306" width="14" height="6" fill="#333"/><polygon points="952,306 959,299 966,306" fill="#c84a32"/></g>
+ <rect y="398" width="1000" height="162" fill="url(#gSea)"/>
+ <rect y="448" width="1000" height="10" fill="url(#wv)" opacity=".4"/>
+ <rect y="505" width="1000" height="10" fill="url(#wv)" opacity=".3"/>
+ <!-- ponton et capitainerie -->
+ <g fill="var(--pile)"><rect x="14" y="388" width="8" height="84"/><rect x="84" y="388" width="8" height="84"/><rect x="154" y="388" width="8" height="84"/></g>
+ <rect x="0" y="386" width="196" height="11" fill="var(--plank)"/>
+ <path d="M0,391 H196" stroke="var(--pile)" stroke-width="1" stroke-dasharray="22 3"/>
+ <rect x="8" y="306" width="70" height="80" fill="var(--hut)" stroke="var(--hl)" stroke-width="1"/>
+ <polygon points="2,308 43,282 84,308" fill="#c84a32"/>
+ <rect x="34" y="348" width="17" height="38" fill="var(--sea-b)"/>
+ <rect x="14" y="318" width="14" height="14" fill="var(--sky1)" stroke="var(--hl)"/><rect x="57" y="318" width="14" height="14" fill="var(--sky1)" stroke="var(--hl)"/>
+ <rect x="106" y="340" width="4" height="46" fill="var(--pile)"/>
+ <rect x="88" y="314" width="40" height="28" rx="2" fill="#fff" stroke="var(--hl)"/>
+ <circle cx="99" cy="324" r="4.5" fill="#f2b705"/><path d="M106,322 h16 M106,328 h16 M94,334 h28" stroke="#7a8a94" stroke-width="2"/>
+ <use href="#pp" x="150" y="386" fill="#1b6d97"/>
+ <use href="#pp" x="172" y="386" fill="#ff5a1f"/>
+ <path d="M190,386 Q196,352 207,334" fill="none" stroke="var(--rig)" stroke-width="2"/>
+ <!-- gréement -->
+ <line x1="590" y1="26" x2="204" y2="326" stroke="var(--rig)" stroke-width="1.5"/>
+ <line x1="590" y1="38" x2="898" y2="312" stroke="var(--rig)" stroke-width="1.5"/>
+ <line x1="600" y1="56" x2="886" y2="298" stroke="var(--uv)" stroke-width="5" stroke-linecap="round"/>
+ <line x1="592" y1="32" x2="612" y2="290" stroke="var(--rig)" stroke-width="1.5"/>
+ <rect x="609" y="272" width="6" height="18" rx="2" fill="#9aa7b0"/>
+ <rect x="586" y="24" width="8" height="270" fill="#c3cdd3" stroke="var(--hl)" stroke-width=".8"/>
+ <rect x="583" y="19" width="14" height="6" rx="2" fill="var(--hl)"/><path d="M590,19 V8 l10,4" fill="none" stroke="var(--hl)" stroke-width="1.5"/>
+ <!-- œuvres vives -->
+ <path d="M498,432 L520,506 L590,506 L582,433 Z" fill="var(--af)"/>
+ <ellipse cx="558" cy="508" rx="48" ry="9" fill="var(--af)"/>
+ <path d="M250,414 L258,494 L284,490 L288,420 Z" fill="var(--af)"/>
+ <line x1="332" y1="421" x2="302" y2="429" stroke="#6b7a84" stroke-width="3"/><ellipse cx="299" cy="429" rx="3" ry="9" fill="#b07a3c"/>
+ <!-- coque -->
+ <ellipse cx="266" cy="298" rx="4" ry="24" fill="none" stroke="#3b4650" stroke-width="3"/>
+ <path d="M200,328 Q550,336 905,314 Q884,392 836,410 C650,440 330,438 212,402 Z" fill="url(#gHull)" stroke="var(--hl)" stroke-width="1.5"/>
+ <g clip-path="url(#hc)"><rect x="190" y="392" width="730" height="60" fill="var(--af)"/><rect x="190" y="384" width="730" height="6" fill="var(--sea-b)"/></g>
+ <path d="M232,329 L234,310 L456,310 L457,330 Z" fill="var(--hull)" stroke="var(--hl)" stroke-width="1.5"/>
+ <rect x="414" y="301" width="12" height="9" rx="2" fill="#9aa7b0"/><rect x="412" y="298" width="16" height="3" rx="1" fill="#6b7a84"/>
+ <path d="M206,328 L210,283 L250,283 L252,328" fill="none" stroke="var(--rig)" stroke-width="3"/>
+ <path d="M216,287 v9 a8,8 0 0,0 16,0 v-9" fill="none" stroke="var(--orange)" stroke-width="6" stroke-linecap="round"/>
+ <rect x="236" y="290" width="6" height="11" rx="1.5" fill="#f2b705"/>
+ <circle cx="212" cy="281" r="3.5" fill="#fff" stroke="var(--hl)"/>
+ <path d="M846,317 L848,272 L886,274 L899,312" fill="none" stroke="var(--rig)" stroke-width="3"/>
+ <circle cx="869" cy="272" r="4.5" fill="#17996a" stroke="var(--hl)"/>
+ <path d="M896,318 L900,340 M890,340 Q900,350 910,338 M895,322 h10" fill="none" stroke="#5b6b75" stroke-width="3" stroke-linecap="round"/>
+ <!-- intérieur en écorché -->
+ <path id="cut" d="M262,346 L455,346 L466,294 L768,294 L786,322 L860,319 Q850,392 826,404 C650,432 400,432 262,406 Z" fill="var(--wall)"/>
+ <g>
+  <rect x="272" y="360" width="64" height="42" rx="6" fill="var(--metal)" stroke="var(--hl)"/><line x1="300" y1="360" x2="300" y2="346" stroke="var(--hl)" stroke-width="3"/>
+  <rect x="342" y="346" width="4" height="64" fill="var(--wood-d)"/>
+  <rect x="348" y="384" width="10" height="20" rx="3" fill="#e6f0f4" stroke="var(--hl)"/><rect x="349" y="396" width="8" height="7" rx="2" fill="#c9a25a"/>
+  <rect x="370" y="348" width="52" height="10" rx="3" fill="var(--engine)"/>
+  <rect x="362" y="356" width="70" height="46" rx="6" fill="var(--engine)"/>
+  <line x1="388" y1="350" x2="388" y2="338" stroke="#f2b705" stroke-width="2.5"/><circle cx="388" cy="336" r="3" fill="none" stroke="#f2b705" stroke-width="2"/>
+  <rect x="431" y="364" width="14" height="36" rx="7" fill="none" stroke="#1d252b" stroke-width="3"/><circle cx="438" cy="371" r="5" fill="#9aa7b0"/><circle cx="438" cy="393" r="4" fill="#9aa7b0"/>
+  <path d="M395,410 C395,400 384,404 380,402" fill="none" stroke="#2f3a40" stroke-width="3"/>
+  <rect x="389" y="410" width="12" height="8" rx="2" fill="#b07a3c"/><line x1="395" y1="410" x2="408" y2="404" stroke="#b07a3c" stroke-width="3" stroke-linecap="round"/>
+  <g fill="var(--wood-d)"><rect x="446" y="356" width="13" height="3"/><rect x="450" y="372" width="13" height="3"/><rect x="454" y="388" width="13" height="3"/></g>
+  <rect x="462" y="403" width="356" height="5" fill="var(--wood-d)"/>
+  <rect x="466" y="380" width="48" height="23" fill="none" stroke="var(--wood-d)" stroke-width="2"/>
+  <rect x="470" y="386" width="18" height="15" rx="1" fill="#22292e"/><rect x="491" y="386" width="18" height="15" rx="1" fill="#22292e"/>
+  <circle cx="474" cy="385" r="2" fill="#d63a2a"/><circle cx="495" cy="385" r="2" fill="#d63a2a"/>
+  <rect x="470" y="352" width="80" height="6" fill="var(--wood-d)"/><rect x="520" y="358" width="28" height="45" fill="var(--wood)"/>
+  <rect x="478" y="347" width="42" height="5" fill="#eaf3f7" stroke="#9fb1bc" stroke-width=".8"/>
+  <rect x="468" y="306" width="26" height="13" rx="2" fill="#1a1f24"/><rect x="472" y="309" width="11" height="6" fill="#9fd4a8"/>
+  <rect x="552" y="294" width="4" height="109" fill="var(--wood-d)"/>
+  <rect x="557" y="322" width="9" height="24" rx="4" fill="#d63a2a"/><rect x="558" y="317" width="7" height="6" fill="#22292e"/>
+  <rect x="566" y="298" width="60" height="16" rx="2" fill="var(--wood)"/>
+  <rect x="568" y="364" width="58" height="39" fill="var(--wood)"/><rect x="576" y="352" width="36" height="12" fill="#c7ced3"/><rect x="584" y="342" width="18" height="10" rx="2" fill="#8c9aa3"/>
+  <rect x="632" y="298" width="110" height="18" rx="2" fill="var(--wood)"/>
+  <rect x="648" y="316" width="22" height="20" rx="5" fill="#f2b705"/><rect x="648" y="322" width="22" height="3" fill="#c98f00"/>
+  <rect x="630" y="382" width="112" height="21" rx="3" fill="var(--cush)"/>
+  <rect x="662" y="352" width="62" height="5" fill="var(--wood-d)"/><rect x="690" y="357" width="6" height="25" fill="var(--wood-d)"/>
+  <rect x="701" y="342" width="22" height="10" rx="2" fill="#fff" stroke="#d63a2a"/><path d="M712,344 v6 M709,347 h6" stroke="#d63a2a" stroke-width="2"/>
+  <rect x="672" y="410" width="16" height="9" rx="3" fill="#3b6fb6"/><path d="M680,410 V404" stroke="#3b6fb6" stroke-width="2"/>
+  <rect x="746" y="294" width="4" height="40" fill="var(--wood-d)"/>
+  <rect x="752" y="372" width="70" height="31" fill="var(--wood)"/><rect x="752" y="364" width="70" height="9" rx="3" fill="var(--cush)"/>
+  <rect x="768" y="348" width="17" height="16" rx="5" fill="var(--orange)"/><rect x="789" y="348" width="17" height="16" rx="5" fill="var(--orange)"/>
+  <rect x="824" y="319" width="3" height="64" fill="var(--wood-d)"/>
+  <g fill="none" stroke="#5b6b75" stroke-width="2"><ellipse cx="834" cy="380" rx="4" ry="2.5"/><ellipse cx="838" cy="376" rx="4" ry="2.5"/><ellipse cx="833" cy="373" rx="4" ry="2.5"/></g>
+ </g>
+ <use href="#cut" fill="none" stroke="var(--hl)" stroke-width="3"/>
+ <!-- pont -->
+ <line x1="600" y1="291" x2="762" y2="291" stroke="#f2b705" stroke-width="3"/>
+ <path d="M592,290 H480 M592,292.5 H480" stroke="var(--orange)" stroke-width="1.5"/><rect x="474" y="286" width="10" height="7" rx="1" fill="#22292e"/>
+ <path d="M594,262 L254,266" stroke="var(--rig)" stroke-width="5" stroke-linecap="round"/>
+ <path d="M262,262 Q262,250 276,249 L580,238 L588,262 Z" fill="var(--uv)"/>
+ <path d="M876,298 Q640,278 428,300" fill="none" stroke="var(--orange)" stroke-width="1.6"/>
+ <g id="rails" fill="none" stroke="var(--rig)"></g>
+ <rect y="398" width="1000" height="162" fill="var(--sea-a)" opacity=".2"/>
+ <rect y="394" width="1000" height="10" fill="url(#wv)"/>
+ <g id="hs"></g>
+ <g id="lab"></g>
+</svg>
+    </div>
+    <p class="legend" id="legend"></p>
+   </div>
+   <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+ </div>
+</header>
+<main class="band">
+ <div class="wrap">
+  <section id="debrief" hidden></section>
+  <h2>La check-list du bord</h2>
+  <div id="list"></div>
+ </div>
+</main>
+<script>
+{
+const Y=new Date().getFullYear(), M=String(new Date().getMonth()+1).padStart(2,'0');
+const Z={p:'Pont et gréement',s:'Sécurité à bord',m:'Moteur et énergie',e:'Préparation et équipage'};
+const N=8;
+const I=[
+{id:'bouee',z:'p',n:'Bouée fer à cheval',x:224,y:298,
+ ok:'La bouée fer à cheval est glissée dans son support sur le balcon arrière, sans attache. Le feu à retournement lui est relié par un bout et s’allume quand on le retourne.',
+ ko:[{c:'La bouée est attachée au balcon arrière par un nœud bien serré, « pour qu’elle ne s’envole pas ». Le feu à retournement est en place.',w:'En cas d’homme à la mer, la bouée doit partir en une seconde. Chaque seconde passée à défaire un nœud éloigne la victime de plusieurs mètres.',f:'Supprimer le nœud : la bouée tient dans son support et se libère d’une main.',at:'11 h 15',l:'Exercice d’homme à la mer : il faut 25 secondes pour défaire le nœud de la bouée. La « victime » est déjà à 40 mètres.'},
+ {c:'La bouée est dans son support. Le feu à retournement lui est relié par son bout, mais il ne s’allume pas quand on le retourne.',w:'De nuit ou dans les vagues, ce feu est le seul moyen de repérer la bouée et la personne qui s’y accroche.',f:'Changer la pile ou le feu, puis le tester avant chaque sortie.',at:'17 h 20',l:'À la nuit tombante, un exercice d’homme à la mer tourne court : sans feu, la bouée disparaît dans les vagues en moins d’une minute.'}]},
+{id:'barre',z:'p',n:'Barre de secours',x:304,y:332,
+ ok:'La barre franche de secours est rangée dans le coffre de cockpit, avec la clé qui ouvre la trappe de la mèche de safran. Un essai de montage a été fait au printemps.',
+ ko:[{c:'La barre franche de secours n’est pas dans le coffre de cockpit. Personne à bord ne sait où elle est rangée.',w:'Si une drosse de barre casse, la barre à roue ne commande plus le safran. La barre de secours se monte directement sur la mèche du safran.',f:'La retrouver (souvent sous une couchette arrière), la ranger dans le coffre de cockpit et faire un essai de montage.',at:'14 h 10',l:'Une drosse de barre casse. Sans barre de secours, impossible de gouverner : il faut demander un remorquage.'}]},
+{id:'ecoutes',z:'p',n:'Écoutes de génois',x:420,y:303,
+ ok:'Les écoutes passent dans les bonnes poulies jusqu’aux winchs. Chacune se termine par un nœud en huit.',
+ ko:[{c:'Les écoutes de génois passent bien dans leurs poulies jusqu’aux winchs. Aucune n’a de nœud à son extrémité.',w:'Sans nœud d’arrêt, une écoute choquée trop vite peut filer hors de sa poulie : le génois bat et quelqu’un doit aller la récupérer à l’avant.',f:'Faire un nœud en huit au bout de chaque écoute.',at:'11 h 25',l:'Au virement, l’écoute file hors de la poulie. Le génois fouette et un équipier doit aller le maîtriser à l’avant, dans la mer formée.'}]},
+{id:'drisses',z:'p',n:'Drisses',x:590,y:220,
+ ok:'Les drisses sont claires et sans nœud. Leurs gaines sont lisses au niveau des bloqueurs et du pied de mât.',
+ ko:[{c:'La gaine de la drisse de grand-voile est usée jusqu’à l’âme, à l’endroit où elle reste serrée dans le bloqueur.',w:'Une drisse abîmée peut casser sous la charge quand le vent forcit : la grand-voile tombe d’un coup.',f:'Remplacer la drisse, ou la raccourcir pour déplacer la zone d’usure.',at:'13 h 05',l:'Dans une rafale, la drisse de grand-voile casse. La voile s’effondre sur le pont : retour au moteur et au génois.'}]},
+{id:'ridoir',z:'p',n:'Ridoirs des haubans',x:612,y:279,
+ ok:'Ridoirs serrés. Les goupilles fendues qui bloquent les axes sont en place, écartées et protégées par du ruban adhésif.',
+ ko:[{c:'Sur le hauban bâbord, la goupille fendue qui bloque l’axe du ridoir est absente. L’axe tient… pour l’instant.',w:'Avec les vibrations, l’axe peut sortir de sa chape. Si un hauban lâche, le mât peut tomber.',f:'Mettre une goupille neuve, l’écarter et la protéger avec du ruban adhésif.',at:'12 h 40',l:'Au virement, l’axe du ridoir sort. Le hauban bâbord pend et le mât se cintre dangereusement ; vous affalez tout et rentrez au moteur.'}]},
+{id:'lignes',z:'p',n:'Lignes de vie et longes',x:722,y:289,
+ ok:'Les lignes de vie sont tendues de l’avant à l’arrière, de chaque bord. Les mousquetons des longes se referment seuls quand on les lâche.',
+ ko:[{c:'Les lignes de vie sont en place. Le mousqueton d’une des longes est grippé par le sel : il reste ouvert.',w:'Une longe qui ne se ferme pas ne retient personne. C’est la dernière protection contre la chute à la mer, surtout de nuit ou par gros temps.',f:'Rincer le mousqueton à l’eau douce et le lubrifier, ou remplacer la longe.',at:'15 h 30',l:'Un équipier s’attache pour aller prendre un ris. Son mousqueton, resté ouvert, se décroche à la première vague. Il se rattrape de justesse.'}]},
+{id:'filieres',z:'p',n:'Filières et chandeliers',x:822,y:295,
+ ok:'Les filières sont bien tendues et les chandeliers ne bougent pas à leur pied. Les laçages ont été refaits ce printemps.',
+ ko:[{c:'Le laçage qui tend la filière tribord est effiloché, à moitié rompu.',w:'Les filières sont le garde-corps du bateau. Si le laçage cède quand quelqu’un s’y appuie, c’est la chute à la mer.',f:'Refaire le laçage avec un bout neuf, de bon diamètre.',at:'10 h 55',l:'Un équipier s’appuie sur la filière dans une forte gîte : le laçage casse. Il se rattrape de justesse au hauban.'}]},
+{id:'feux',z:'p',n:'Feux de navigation',x:872,y:262,
+ ok:'Test au tableau électrique : les feux rouge et vert à l’avant, le feu blanc de poupe et le feu de mouillage s’allument.',
+ ko:[{c:'Au test du tableau électrique, les feux rouge et vert s’allument, mais pas le feu blanc de poupe.',w:'Un retard ou une brume, et vous voilà en mer de nuit. Sans feux, les autres navires ne vous voient pas ou se trompent sur votre route.',f:'Nettoyer le contact ou changer l’ampoule, puis tester à nouveau.',at:'17 h 40',l:'Retour en retard, à la nuit tombante. Sans feu de poupe, une vedette qui vous rattrape ne vous voit qu’au dernier moment et doit faire un écart brutal.'}]},
+{id:'mouillage',z:'p',n:'Ancre et chaîne',x:900,y:352,
+ ok:'L’ancre est sur son davier, bloquée par une goupille. Au fond du puits, la chaîne est attachée au bateau par un simple bout, que l’on peut couper au couteau.',
+ ko:[{c:'L’ancre est bien bloquée sur son davier. Au fond du puits, l’extrémité de la chaîne n’est attachée à rien.',w:'Si la chaîne file lors d’un mouillage d’urgence, elle part entièrement à l’eau avec l’ancre. Son extrémité doit être étalinguée, c’est-à-dire attachée au bateau.',f:'Étalinguer la chaîne avec un bout solide sur un point fort du puits à chaîne.',at:'16 h 15',l:'Panne moteur près des rochers : vous mouillez d’urgence. Toute la chaîne file et disparaît avec l’ancre.'}]},
+{id:'gilets',z:'s',n:'Gilets de sauvetage',x:787,y:345,
+ ok:'Quatre gilets autogonflants pour quatre équipiers, dont un modèle junior pour le plus jeune, 12 ans. Indicateurs de cartouche verts, révision faite il y a huit mois.',
+ ko:[{c:'Quatre gilets autogonflants. Sur l’un d’eux, l’indicateur de la cartouche est rouge.',w:'Indicateur rouge : la cartouche est percutée ou mal vissée. Ce gilet ne se gonflera pas en tombant à l’eau.',f:'Remplacer la cartouche et la pastille de percussion (kit de réarmement), puis vérifier que l’indicateur repasse au vert.',at:'17 h 50',l:'De retour au port, un équipier glisse du ponton et tombe à l’eau. Son gilet ne se gonfle pas ; on le hisse à bout de bras.'},
+ {c:'Trois gilets autogonflants en bon état, indicateurs verts. Vous êtes quatre à bord.',w:'Chaque personne à bord doit disposer d’un gilet adapté à sa taille.',f:'Emprunter ou acheter un gilet adapté avant de partir.',at:'14 h 50',l:'Le vent monte à 25 nœuds et vous faites mettre les gilets. Le plus jeune équipier n’en a pas.'}]},
+{id:'fusees',z:'s',n:'Feux de détresse',x:659,y:326,
+ ok:`Trois feux rouges à main dans le sac étanche du carré. Date de péremption : ${M}/${Y+1}.`,
+ ko:[{c:`Trois feux rouges à main dans le sac étanche du carré. Date de péremption : ${M}/${Y-1}.`,w:'Un feu périmé peut ne pas s’allumer, ou mal. C’est pourtant ce qui permet aux sauveteurs de vous repérer quand ils approchent.',f:'Les remplacer et rapporter les anciens chez un shipchandler, qui les fera détruire.',at:'09 h 50',l:'Contrôle en mer à la sortie du chenal : vos feux de détresse sont périmés. Vous êtes verbalisé, et ils n’auraient peut-être pas fonctionné.'}]},
+{id:'vhf',z:'s',n:'VHF fixe',x:481,y:313,
+ ok:'La VHF s’allume et veille sur le canal 16. Le numéro MMSI du bateau est programmé et le GPS lui transmet la position.',
+ ko:[{c:'La VHF s’allume et veille sur le canal 16. Dans son menu, la ligne « MMSI » est vide.',w:'Sans MMSI, le bouton de détresse ASN n’envoie rien : ni alerte automatique, ni position aux secours.',f:'Programmer le MMSI indiqué sur la licence radio du bateau.',at:null,l:'Pas de détresse aujourd’hui. Mais si vous aviez appuyé sur le bouton rouge de la VHF, aucune alerte ni position ne serait partie vers le CROSS.'},
+ {c:'La VHF s’allume mais reste muette : on n’entend aucune conversation, même sur le canal du port.',w:'Silence total dans une zone fréquentée : l’antenne est sans doute débranchée. La portée tombe alors à quelques centaines de mètres.',f:'Vérifier et resserrer la prise d’antenne derrière l’appareil, puis faire un essai radio avec la capitainerie.',at:'12 h 00',l:'Vous voulez écouter le bulletin météo à la VHF : rien. Le câble d’antenne était débranché derrière l’appareil.'}]},
+{id:'extincteur',z:'s',n:'Extincteur',x:561,y:333,
+ ok:'Extincteur à poudre fixé sur sa cloison, près de la cuisine. L’aiguille du manomètre est dans le vert ; dernière vérification il y a onze mois.',
+ ko:[{c:'Extincteur à poudre fixé sur sa cloison, près de la cuisine. L’aiguille du manomètre est dans le rouge.',w:'Aiguille dans le rouge : l’extincteur a perdu sa pression et ne fonctionnera pas. À bord, un feu se propage en quelques secondes.',f:'Le faire recharger ou le remplacer avant de partir.',at:'12 h 50',l:'La poêle prend feu. Vous saisissez l’extincteur : il crachote et s’arrête. La couverture anti-feu sauve la situation.'},
+ {c:'L’extincteur est en bon état, manomètre dans le vert. Il est rangé au fond du coffre avant, sous les sacs de voile.',w:'Un extincteur doit pouvoir être attrapé en deux secondes, près de la cuisine ou de la descente.',f:'Le remettre sur son support, à portée de main.',at:'12 h 50',l:'La poêle prend feu. Il faut une minute pour sortir l’extincteur de sous les sacs de voile ; le rideau de la cuisine a brûlé.'}]},
+{id:'gaz',z:'s',n:'Gaz du réchaud',x:604,y:382,
+ ok:`Le flexible de gaz est souple et sans craquelure, date limite ${Y+3}. Le robinet de la bouteille est fermé quand on ne cuisine pas.`,
+ ko:[{c:`Le flexible de gaz est durci et craquelé par endroits. Date limite imprimée dessus : ${Y-2}.`,w:'Le gaz est plus lourd que l’air : une fuite s’accumule dans les fonds du bateau et peut exploser à la moindre étincelle.',f:'Remplacer le flexible par un modèle aux normes, et fermer le robinet de la bouteille après chaque usage.',at:'12 h 30',l:'Au moment du déjeuner, une odeur de gaz envahit la cabine. Il faut tout couper, aérer longuement et renoncer au repas chaud.'}]},
+{id:'trousse',z:'s',n:'Trousse de secours',x:712,y:347,
+ ok:'La trousse est complète et rangée avec sa liste : pansements, compresses, désinfectant, bandes, couverture de survie, médicaments contre le mal de mer.',
+ ko:[{c:'La trousse a servi l’été dernier et n’a jamais été complétée : il ne reste qu’une bande et quelques pansements.',w:'En mer, les secours sont loin. Coupures aux mains et chocs à la tête sont les blessures les plus courantes à bord.',f:'Compléter la trousse d’après sa liste et vérifier les dates de péremption.',at:'11 h 40',l:'Un équipier se coupe la main en ouvrant une boîte. Plus de compresses ni de désinfectant : on improvise avec un torchon.'}]},
+{id:'pompe',z:'s',n:'Pompe de cale',x:680,y:418,
+ ok:'La pompe électrique démarre quand on soulève son flotteur. Le levier de la pompe manuelle est clipsé à côté d’elle.',
+ ko:[{c:'La pompe électrique démarre quand on soulève son flotteur. Le levier de la pompe manuelle reste introuvable.',w:'Sans levier, la pompe manuelle ne sert à rien. Si les batteries sont à plat, c’est pourtant le seul moyen de vider l’eau.',f:'Retrouver ou racheter un levier et l’attacher près de la pompe.',at:'15 h 20',l:'Le presse-étoupe fuit et l’eau monte dans les fonds. La pompe électrique peine, le levier de la pompe manuelle est introuvable : on écope au seau.'},
+ {c:'La pompe électrique ronronne quand on soulève son flotteur, mais l’eau des fonds ne baisse pas. Sa crépine est couverte de cheveux et de débris.',w:'Une crépine bouchée empêche la pompe d’aspirer : elle tourne à vide, chauffe, et l’eau continue de monter.',f:'Nettoyer la crépine et assécher les fonds avant le départ.',at:'15 h 20',l:'Le presse-étoupe fuit et l’eau monte. La pompe électrique tourne mais n’aspire rien : il faut plonger les mains dans les fonds pour déboucher la crépine.'}]},
+{id:'cartes',z:'s',n:'Cartes et marées',x:515,y:350,
+ ok:`Carte papier de la zone, éditée il y a trois ans et tenue à jour. Annuaire des marées ${Y}, règle Cras et compas de relèvement à la table à cartes.`,
+ ko:[{c:'À la table à cartes : une tablette et le traceur GPS. Aucune carte papier de la zone à bord.',w:'Une batterie à plat ou une tablette qui surchauffe, et vous n’avez plus de position. La carte papier ne tombe jamais en panne.',f:'Embarquer la carte papier de la zone, et savoir s’en servir.',at:'14 h 00',l:'La tablette s’éteint, le traceur affiche « pas de position ». Sans carte papier, vous rentrez à vue en longeant prudemment la côte.'},
+ {c:`Carte papier de la zone à jour, règle Cras et compas de relèvement. L’annuaire des marées à bord est celui de ${Y-2}.`,w:'Les horaires et les hauteurs de marée changent chaque année. Un vieil annuaire donne des heures fausses, de quoi s’échouer à l’entrée d’un port.',f:'Prendre l’annuaire de l’année, ou noter les horaires du jour depuis une source officielle (SHOM).',at:'16 h 50',l:'Vous rentrez à l’heure calculée avec le vieil annuaire. La mer est plus basse que prévu et la quille touche le fond à l’entrée du port.'}]},
+{id:'gazole',z:'m',n:'Réservoir de gazole',x:304,y:382,
+ ok:'La jauge indique un réservoir aux trois quarts : environ huit heures de moteur.',
+ ko:[{c:'La jauge indique un huitième de réservoir. Personne n’a fait le plein au dernier retour.',w:'Le moteur est votre sécurité pour rentrer contre le vent ou le courant, ou dans un chenal étroit. Il faut partir avec une bonne réserve.',f:'Faire le plein à la station carburant du port avant de partir.',at:'16 h 30',l:'Le vent tombe, vous rentrez au moteur. À un mille du port, le moteur s’arrête : panne sèche.'}]},
+{id:'decanteur',z:'m',n:'Préfiltre à gazole',x:353,y:394,
+ ok:'Le bol transparent du préfiltre décanteur est propre : gazole clair, ni eau ni dépôt au fond.',
+ ko:[{c:'Dans le bol transparent du préfiltre décanteur, une couche d’eau et des dépôts noirs se sont accumulés au fond.',w:'L’eau dans le gazole bouche les filtres et arrête le moteur, souvent quand la mer agitée remue le fond du réservoir.',f:'Purger le décanteur, changer le filtre si besoin et faire vérifier le réservoir.',at:'15 h 00',l:'Dans la mer agitée, le moteur tousse puis cale. Il faut purger le circuit de gazole, la tête dans le compartiment moteur, en pleine houle.'}]},
+{id:'huile',z:'m',n:'Huile moteur',x:388,y:356,
+ ok:'La jauge à huile montre un niveau juste sous le repère maxi. L’huile est propre.',
+ ko:[{c:'La jauge à huile ne marque presque rien : le niveau est sous le repère mini.',w:'Sans assez d’huile, le moteur chauffe, s’use et peut casser. L’alarme de pression d’huile se déclenche souvent trop tard.',f:'Faire l’appoint avec l’huile recommandée et chercher une éventuelle fuite.',at:'09 h 40',l:'Dans le chenal, l’alarme de pression d’huile hurle. Vous coupez le moteur et hissez la voile en catastrophe au milieu des bateaux.'}]},
+{id:'courroie',z:'m',n:'Courroie d’alternateur',x:440,y:382,
+ ok:'La courroie est souple et sans craquelure. Sous le pouce, elle s’enfonce d’environ un centimètre.',
+ ko:[{c:'La courroie est craquelée et lâche. Une fine poussière noire recouvre le moteur autour d’elle.',w:'Sur beaucoup de moteurs, la courroie entraîne l’alternateur et la pompe à eau. Si elle casse : plus de charge, et le moteur chauffe.',f:'La remplacer (une courroie de rechange doit toujours être à bord) et la retendre.',at:'16 h 05',l:'La courroie casse. L’alarme de température sonne : vous coupez le moteur et finissez à la voile, batteries non rechargées.'}]},
+{id:'vanne',z:'m',n:'Vanne d’eau de mer',x:395,y:417,
+ ok:'La vanne de prise d’eau du moteur est ouverte, le filtre à eau de mer est propre. Au démarrage, l’eau coule bien à l’échappement.',
+ ko:[{c:'La vanne de prise d’eau de refroidissement du moteur est en position fermée, levier en travers du tuyau.',w:'Sans eau de mer, le moteur n’est plus refroidi. La turbine de la pompe tourne à sec et se détruit en quelques minutes.',f:'Ouvrir la vanne (levier dans l’axe du tuyau), puis vérifier au démarrage que l’eau sort à l’échappement.',at:'09 h 45',l:'Un quart d’heure après le départ, l’alarme de température hurle. La turbine de la pompe a brûlé ; retour pénible au ponton, à la voile.'}]},
+{id:'batteries',z:'m',n:'Batteries',x:490,y:394,
+ ok:'Batterie moteur : 12,7 V au repos. Batterie de service : 12,6 V. Le coupe-batterie est sur « ON ».',
+ ko:[{c:'Batterie de service : 12,6 V au repos. Batterie moteur : 11,9 V au repos. Le coupe-batterie est sur « ON ».',w:'Une batterie au plomb bien chargée affiche environ 12,7 V au repos. À 11,9 V, elle est presque vide : le démarreur risque de ne pas lancer le moteur.',f:'Recharger au quai, puis chercher la cause : alternateur, régulateur ou appareil resté allumé.',at:'13 h 15',l:'Après la pause déjeuner au mouillage, le démarreur claque sans lancer le moteur. Il faut lever l’ancre à la main et repartir à la voile.'}]},
+{id:'meteo',z:'e',n:'Bulletin météo',x:108,y:328,
+ ok:'Bulletin côtier de ce matin, 7 h : ouest 4 à 5, rafales 6 l’après-midi, mer agitée. Aucun BMS en cours.',
+ ko:[{c:'Le bulletin que vous avez lu date d’hier soir : ouest 3 à 4. Personne n’a regardé celui de ce matin, affiché à la capitainerie.',w:'Les prévisions évoluent d’un jour à l’autre. Celui du matin pouvait annoncer un BMS, bulletin météo spécial pour coup de vent.',f:'Consulter le bulletin du jour juste avant de partir : Météo-France, VHF ou capitainerie.',at:'14 h 20',l:'Le vent monte brutalement à force 7 : un BMS avait été émis ce matin. Vous rentrez au près sous trois ris, équipage malade.'}]},
+{id:'briefing',z:'e',n:'Briefing de l’équipage',x:161,y:328,
+ ok:'L’équipage a fait le tour du bateau : gilets, VHF et appel de détresse, extincteurs, bouée, démarrage du moteur et manœuvre d’homme à la mer.',
+ ko:[{c:'Deux équipiers embarquent pour la première fois. Ils posent leurs sacs et attendent le départ ; aucun tour du bateau n’est prévu.',w:'Si le chef de bord tombe à l’eau ou se blesse, les autres doivent savoir où sont les gilets, comment appeler à la VHF et comment arrêter le bateau.',f:'Faire un briefing de dix minutes au ponton, en montrant chaque équipement.',at:'15 h 50',l:'Le chef de bord glisse et se foule le poignet. Personne d’autre ne sait se servir de la VHF ni démarrer le moteur.'}]},
+{id:'avis',z:'e',n:'Avis de départ',x:43,y:340,
+ ok:'Un proche connaît votre programme : cap au sud-ouest, retour prévu à 16 h 30. Sans nouvelles à 18 h, il appellera le 196, numéro d’urgence en mer.',
+ ko:[{c:'Personne à terre ne sait où vous allez ni à quelle heure vous comptez rentrer.',w:'Si vous ne pouvez plus communiquer, personne ne donnera l’alerte. Les recherches commenceraient beaucoup trop tard.',f:'Laisser votre programme et votre heure de retour à un proche ou à la capitainerie.',at:null,l:'Pas d’incident aujourd’hui. Mais en cas d’avarie sans moyen de communiquer, personne n’aurait signalé votre retard.'}]}
+];
+const fr=s=>s.replace(/ ([:;!?»])/g,' $1').replace(/« /g,'« ');
+for(const it of I){it.ok=fr(it.ok);for(const k of it.ko){for(const p of ['c','w','f','l'])k[p]=fr(k[p])}}
+const byId=Object.fromEntries(I.map(i=>[i.id,i]));
+const $=s=>document.querySelector(s);
+const svg=$('#boat'),sc=$('#sc'),panel=$('#panel');
+const narrow=()=>matchMedia('(max-width:900px)').matches;
+let S;
+
+function fresh(){
+ const ids=I.map(i=>i.id);
+ for(let k=ids.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[ids[k],ids[j]]=[ids[j],ids[k]]}
+ const faults={};
+ for(const id of ids.slice(0,N))faults[id]=Math.floor(Math.random()*byId[id].ko.length);
+ return {faults,marks:{},sel:I[0].id,el:0,run:false,done:false,conf:false,view:'score'};
+}
+const isF=id=>id in S.faults;
+const fault=id=>byId[id].ko[S.faults[id]];
+const constat=id=>isF(id)?fault(id).c:byId[id].ok;
+const rs=id=>isF(id)?(S.marks[id]==='ko'?'found':'missed'):(S.marks[id]==='ko'?'false':'ok');
+const RL={found:'Anomalie trouvée',missed:'Anomalie manquée',false:'Fausse alerte',ok:'Conforme'};
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const judged=()=>I.filter(i=>S.marks[i.id]).length;
+const idx=id=>I.findIndex(i=>i.id===id);
+
+function deckY(x){let a=0,b=1;for(let k=0;k<30;k++){const t=(a+b)/2,xt=(1-t)**2*200+2*(1-t)*t*550+t*t*905;if(xt<x)a=t;else b=t}const t=(a+b)/2;return (1-t)**2*328+2*(1-t)*t*336+t*t*314}
+function rails(){
+ const xs=[300,380,470,560,650,740,810];
+ const top=[[250,283],...xs.map(x=>[x,deckY(x)-46]),[848,272]];
+ const mid=[[251,306],...xs.map(x=>[x,deckY(x)-24]),[847,295]];
+ const pl=p=>'M'+p.map(q=>q[0]+','+q[1].toFixed(1)).join(' L');
+ $('#rails').innerHTML=xs.map(x=>{const y=deckY(x);return `<line x1="${x}" y1="${y.toFixed(1)}" x2="${x}" y2="${(y-46).toFixed(1)}" stroke-width="2.5"/>`}).join('')+`<path d="${pl(top)}" stroke-width="1.4"/><path d="${pl(mid)}" stroke-width="1.4"/>`;
+}
+const GL={none:'M0,0 L0,0.1',check:'M-5,0.5 L-1.5,4 L5,-3.5',bang:'M0,-6 L0,1.5 M0,5.6 L0,5.7',cross:'M-4,-4 L4,4 M4,-4 L-4,4'};
+function markers(){
+ $('#hs').innerHTML=I.map(it=>{
+  let cls='',g='none';
+  if(S.done){const r=rs(it.id);cls='r-'+r;g=r==='missed'?'bang':r==='false'?'cross':'check'}
+  else if(S.marks[it.id]){cls='m-'+S.marks[it.id];g=S.marks[it.id]==='ok'?'check':'bang'}
+  const sel=it.id===S.sel;
+  return `<g class="hs ${cls}${sel?' sel':''}" data-id="${it.id}" transform="translate(${it.x},${it.y})" tabindex="0" role="button" aria-label="${it.n}">
+   <circle class="hit" r="24"/>${S.done&&rs(it.id)==='missed'?'<circle class="rg" r="17"/>':''}${sel?'<circle class="pl" r="12"/>':''}
+   <circle class="dot" r="11.5"/><path class="gl" d="${GL[g]}" ${g==='none'?'style="stroke-width:6"':''}/></g>`}).join('');
+ const it=byId[S.sel];
+ if(it){const right=it.x<760;$('#lab').innerHTML=`<text class="lab" x="${it.x+(right?20:-20)}" y="${it.y+7}" text-anchor="${right?'start':'end'}">${it.n}</text>`}
+ else $('#lab').innerHTML='';
+}
+function legend(){
+ const sw=(c,t)=>`<span><i class="sw" style="background:${c}"></i>${t}</span>`;
+ $('#legend').innerHTML=S.done
+  ?sw('var(--orange)','anomalie trouvée')+sw('var(--miss)','anomalie manquée')+sw('#6f7d87','fausse alerte')+sw('var(--green)','conforme')
+  :sw('#fff','à vérifier')+sw('var(--green)','conforme')+sw('var(--orange)','à corriger');
+}
+function result(){
+ let found=0,miss=0,fa=0,okr=0;
+ for(const it of I){const r=rs(it.id);if(r==='found')found++;else if(r==='missed')miss++;else if(r==='false')fa++;else if(S.marks[it.id]==='ok')okr++}
+ const nOk=I.length-N,raw=found*10+okr*2-fa*4,max=N*10+nOk*2;
+ return {found,miss,fa,okr,left:I.length-judged(),score:Math.max(0,Math.round(100*raw/max))};
+}
+function verdict(s){
+ if(s>=95)return ['Chef de bord exemplaire','Rien ne vous échappe. L’équipage peut partir l’esprit tranquille.'];
+ if(s>=75)return ['Bon chef de bord','Quelques détails ont filé : relisez-les avant votre prochaine sortie.'];
+ if(s>=50)return ['À revoir avant de partir','Plusieurs anomalies auraient gâché la sortie, ou pire.'];
+ return ['Retour au ponton','Ce bateau n’aurait pas dû quitter le port aujourd’hui.'];
+}
+function best(){try{return +localStorage.getItem('clm-best')||0}catch(e){return 0}}
+function renderPanel(){
+ const it=byId[S.sel];
+ if(S.done){
+  if(S.view==='item'&&it){
+   const r=rs(it.id),f=isF(it.id)?fault(it.id):null;
+   panel.innerHTML=`<p class="pz"><span>${Z[it.z]}</span></p><h2>${it.n}</h2><span class="pill ${r}">${RL[r]}${!S.marks[it.id]?' (non vérifié)':''}</span>
+    <div class="fiche"><p class="fl">Le constat</p><p>${constat(it.id)}</p></div>
+    ${f?`<h3>Pourquoi c’est important</h3><p>${f.w}</p><h3>La correction</h3><p>${f.f}</p>`:`<p>Ce point était conforme : rien à corriger.</p>`}
+    <div class="navr"><button class="gh" data-act="score">← Retour au bilan</button></div>`;
+   return;
+  }
+  const R=result(),[v,sub]=verdict(R.score);
+  panel.innerHTML=`<p class="pz"><span>Bilan de l’inspection</span></p><div class="score"><b>${R.score}</b><span>/100</span></div><h2>${v}</h2><p>${sub}</p>
+   <dl class="rows"><div><dt>Anomalies trouvées</dt><dd>${R.found} sur ${N}</dd></div><div><dt>Fausses alertes</dt><dd>${R.fa}</dd></div><div><dt>Points non vérifiés</dt><dd>${R.left}</dd></div><div><dt>Temps</dt><dd>${fmt(S.el)}</dd></div><div><dt>Meilleur score</dt><dd>${best()}/100</dd></div></dl>
+   <div class="act"><button class="b go" data-act="new">Nouvelle inspection</button><button class="gh" data-act="journal">Journal de bord ↓</button></div>
+   <p class="kb">Touchez un repère pour revoir le détail d’un point.</p>`;
+  return;
+ }
+ if(S.conf){
+  const left=I.length-judged();
+  panel.innerHTML=`<p class="pz"><span>Avant de partir</span></p><h2>Larguer maintenant ?</h2><p>Il reste <b>${left} point${left>1?'s':''}</b> non vérifié${left>1?'s':''}. S’il s’y cache une anomalie, elle vous suivra en mer.</p>
+   <div class="act"><button class="b go" data-act="sail">Larguer quand même</button><button class="b" data-act="back">Continuer l’inspection</button></div>`;
+  return;
+ }
+ const m=S.marks[it.id],all=judged()===I.length;
+ panel.innerHTML=`<p class="pz"><span>${Z[it.z]}</span><span>${idx(it.id)+1} sur ${I.length}</span></p><h2>${it.n}</h2>
+  <div class="fiche"><p class="fl">Ce que vous constatez</p><p>${constat(it.id)}</p></div>
+  <div class="act"><button class="b ok${m==='ok'?' on':''}" data-act="ok" aria-pressed="${m==='ok'}">Conforme</button><button class="b ko${m==='ko'?' on':''}" data-act="ko" aria-pressed="${m==='ko'}">À corriger</button></div>
+  ${all?`<div class="done"><b>Les 26 points sont vérifiés.</b> Larguez les amarres quand vous êtes prêt : la mer dira si vous avez tout vu.</div>`:''}
+  <div class="navr"><button class="gh" data-act="prev">← Précédent</button><button class="gh" data-act="next">Suivant →</button></div>
+  <p class="kb">Clavier : C pour conforme, A pour à corriger, flèches pour changer de point.</p>`;
+}
+function renderList(){
+ $('#list').innerHTML=Object.keys(Z).map(z=>{
+  const its=I.filter(i=>i.z===z),n=its.filter(i=>S.marks[i.id]).length;
+  return `<div class="zone"><h3>${Z[z]}<small>${n} sur ${its.length} vérifié${n>1?'s':''}</small></h3><div class="chips">${its.map(i=>{
+   const c=S.done?'r-'+rs(i.id):(S.marks[i.id]?'m-'+S.marks[i.id]:'');
+   return `<button class="chip ${c}${i.id===S.sel?' sel':''}" data-id="${i.id}"><i></i>${i.n}</button>`}).join('')}</div></div>`}).join('');
+}
+function renderDebrief(){
+ const d=$('#debrief');
+ if(!S.done){d.hidden=true;d.innerHTML='';return}
+ const tm=a=>parseInt(a)*60+parseInt(a.split('h')[1]);
+ const missed=I.filter(i=>rs(i.id)==='missed');
+ const timed=missed.filter(i=>fault(i.id).at).sort((a,b)=>tm(fault(a.id).at)-tm(fault(b.id).at));
+ const untimed=missed.filter(i=>!fault(i.id).at);
+ const faulty=I.filter(i=>isF(i.id)),falses=I.filter(i=>rs(i.id)==='false');
+ d.hidden=false;
+ d.innerHTML=`<h2 id="journal">Journal de bord</h2>
+  ${missed.length?`<p class="sub">Les anomalies laissées au ponton se sont invitées à bord.</p>
+   ${timed.length?`<ol class="log">${timed.map(i=>`<li><time>${fault(i.id).at}</time><div><b>${i.n}</b><p>${fault(i.id).l}</p></div></li>`).join('')}</ol>`:''}
+   ${untimed.length?`<ol class="log">${untimed.map(i=>`<li><time>Et si…</time><div><b>${i.n}</b><p>${fault(i.id).l}</p></div></li>`).join('')}</ol>`:''}`
+  :`<p class="calm">Navigation sans histoire : bon vent, équipage serein, rien à noter au journal.</p>`}
+  <h2>Les ${N} anomalies cachées</h2>
+  <div class="cards">${faulty.map(i=>{const r=rs(i.id),f=fault(i.id);return `<article class="card"><span class="pill ${r}">${RL[r]}</span><h3>${i.n}</h3><p class="cst">${f.c}</p><p><b>Pourquoi :</b> ${f.w}</p><p><b>Correction :</b> ${f.f}</p></article>`}).join('')}</div>
+  ${falses.length?`<h2>Fausses alertes</h2><div class="cards">${falses.map(i=>`<article class="card"><span class="pill">Fausse alerte</span><h3>${i.n}</h3><p class="cst">${i.ok}</p><p>Ce point était conforme : rien à corriger.</p></article>`).join('')}</div>`:''}`;
+}
+function renderStats(){
+ $('#sTime').textContent=fmt(S.el);
+ $('#sSeen').textContent=judged()+'/'+I.length;
+ $('#sKo').textContent=I.filter(i=>S.marks[i.id]==='ko').length+'/'+N;
+ const g=$('#go');g.textContent=S.done?'Nouvelle inspection':'Larguer les amarres';g.dataset.act=S.done?'new':'depart';
+}
+function render(){markers();legend();renderPanel();renderList();renderDebrief();renderStats()}
+function reveal(id){
+ const it=byId[id];if(!it||sc.scrollWidth<=sc.clientWidth+2)return;
+ const k=svg.clientWidth/1000;sc.scrollTo({left:it.x*k-sc.clientWidth/2,behavior:'smooth'});
+}
+function select(id,from){
+ S.sel=id;S.conf=false;if(S.done)S.view='item';else S.run=true;
+ render();
+ if(from!=='marker')reveal(id);
+ if(narrow()&&from!=='panel'){const r=panel.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)panel.scrollIntoView({block:'start',behavior:'smooth'})}
+}
+function step(d){const i=idx(S.sel);select(I[(i+d+I.length)%I.length].id,'panel')}
+function mark(v){
+ if(S.done)return;
+ S.marks[S.sel]=v;S.run=true;S.conf=false;
+ const i=idx(S.sel);let nx=null;
+ for(let k=1;k<=I.length;k++){const c=I[(i+k)%I.length];if(!S.marks[c.id]){nx=c.id;break}}
+ if(nx){S.sel=nx;reveal(nx)}
+ render();
+}
+function sail(){
+ S.done=true;S.run=false;S.conf=false;S.view='score';
+ try{const sc0=result().score;if(sc0>best())localStorage.setItem('clm-best',String(sc0))}catch(e){}
+ render();
+ panel.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function act(a){
+ if(a==='ok'||a==='ko')mark(a);
+ else if(a==='next')step(1);
+ else if(a==='prev')step(-1);
+ else if(a==='depart'){if(judged()<I.length&&!S.conf){S.conf=true;render();if(narrow())panel.scrollIntoView({block:'start',behavior:'smooth'})}else sail()}
+ else if(a==='sail')sail();
+ else if(a==='back'){S.conf=false;render()}
+ else if(a==='new'){S=fresh();render();window.scrollTo({top:0,behavior:'smooth'})}
+ else if(a==='score'){S.view='score';render()}
+ else if(a==='journal'){const j=$('#journal');if(j)j.scrollIntoView({behavior:'smooth'})}
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(b){act(b.dataset.act);return}
+ const h=e.target.closest('[data-id]');if(h)select(h.dataset.id,h.closest('#hs')?'marker':'list');
+});
+svg.addEventListener('click',e=>{if(e.target.closest('[data-id]'))return;const m=svg.getScreenCTM();if(!m)return;const q=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse()),k=svg.getBoundingClientRect().width/1000;
+ let best=null,bd=1e9;for(const it of I){const d=Math.hypot(it.x-q.x,it.y-q.y);if(d<bd){bd=d;best=it}}if(best&&bd*k<30){select(best.id,'marker');const g=svg.querySelector(`.hs[data-id="${best.id}"]`);if(g)g.focus({preventScroll:true})}});
+svg.addEventListener('keydown',e=>{const h=e.target.closest('.hs');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select(h.dataset.id,'marker');const g=svg.querySelector(`.hs[data-id="${h.dataset.id}"]`);if(g)g.focus()}});
+document.addEventListener('keydown',e=>{
+ if(S.done||e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA/.test(e.target.tagName))return;
+ const k=e.key.toLowerCase();
+ if(k==='c')mark('ok');else if(k==='a')mark('ko');
+ else if(e.key==='ArrowRight'&&!e.target.closest('.sc')){e.preventDefault();step(1)}
+ else if(e.key==='ArrowLeft'&&!e.target.closest('.sc')){e.preventDefault();step(-1)}
+});
+setInterval(()=>{if(S&&S.run&&!S.done){S.el++;$('#sTime').textContent=fmt(S.el)}},1000);
+function start(d){
+ const ok=d&&d.faults&&Object.keys(d.faults).length===N&&Object.keys(d.faults).every(id=>byId[id]&&byId[id].ko[d.faults[id]])&&byId[d.sel];
+ S=ok?d:fresh();
+ rails();render();
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
