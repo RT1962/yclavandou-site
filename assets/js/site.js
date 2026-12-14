@@ -15,6 +15,9 @@
     el.textContent = new Date().getFullYear();
   });
 
+  var o = document.getElementById("apero-o");
+  if (o) o.addEventListener("click", function () { window.location.href = "simulations.html"; });
+
   /* Copier l'IBAN */
   document.querySelectorAll("[data-copier]").forEach(function (b) {
     b.addEventListener("click", function () {

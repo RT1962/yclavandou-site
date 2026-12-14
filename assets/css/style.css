@@ -264,6 +264,15 @@ p { margin: 0 0 1em; }
 .carte-corps h3 { margin-bottom: .2rem; }
 .carte-media { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .carte-media.entier { object-fit: contain; background: #fff; padding: .6rem 0; }
+.apero { position: relative; }
+.apero svg { position: absolute; left: 0; top: .6rem; width: 100%; height: calc(100% - 1.2rem); pointer-events: none; }
+.apero ellipse { fill: transparent; pointer-events: all; cursor: default; -webkit-tap-highlight-color: transparent; }
+/* Au doigt, la zone est un peu plus large que la lettre. */
+@media (pointer: coarse) { .apero ellipse { stroke: transparent; stroke-width: 60px; } }
+.titre-page { font-size: clamp(2rem, 5vw, 3rem); text-transform: uppercase; }
+.tuile { color: inherit; text-decoration: none; transition: transform .15s ease, box-shadow .15s ease; }
+.tuile:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(14, 29, 79, .16); }
+.tuile h2 { font-size: 1.35rem; margin: 0 0 .2rem; }
 .carte .meta { color: var(--texte-doux); font-size: .95rem; margin: 0; }
 .carte .meta strong { color: var(--bleu-fonce); }
 .carte .actions { margin-top: auto; padding-top: .8rem; display: flex; flex-wrap: wrap; gap: .5rem; }
