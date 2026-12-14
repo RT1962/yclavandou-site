@@ -11,6 +11,8 @@
    ============================================================ */
 
 var SIMULATIONS = [
+  { titre: "Remonter au vent jusqu'à une bouée", description: "Prends la barre et tire des bords pour rejoindre une bouée face au vent.", lien: "simulations/remonter-au-vent.html", image: "assets/img/simu-remonter-au-vent.jpg" },
+  { titre: "Marque au vent", description: "Trois voiliers, une bouée : qui doit s'écarter ? Décide, puis passe devant le jury.", lien: "simulations/marque-au-vent.html", image: "assets/img/simu-marque-au-vent.jpg" },
 ];
 
 /* Rien à modifier en dessous de cette ligne. */

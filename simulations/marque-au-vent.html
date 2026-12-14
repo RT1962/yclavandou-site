@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marque au vent — Yacht Club du Lavandou</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.png" type="image/png">
+<style>
+/* VOICE  occasion : un débriefing de régate au bar du club, malicieux mais juste
+   IDEA   la bouée au vent vue du ciel, trois bateaux comme trois feux : vert, rouge, orange
+   PICTURE le plan d'eau turquoise, la zone des trois longueurs en pointillé, la bouée rose, les bateaux qui jouent la scène
+   COLOUR  fond bleu-vert profond ; PAPO vert, Long John Silver noir et rouge, OSCAVA ambre ; bouée rose
+   TYPE    Barlow Condensed pour titres et noms de bateaux, Barlow pour le texte
+   LAYOUT  plan d'eau à gauche avec sa frise de temps, à droite la situation, la question puis le verdict ; téléphone : tout empilé, question juste sous la scène */
+@font-face{font-family:Oswald;src:url("../assets/fonts/oswald-latin.woff2") format("woff2");font-weight:400 700;font-display:swap}
+.retour{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}.retour:hover{text-decoration:underline}
+:root{color-scheme:dark;--bg:#0a2a36;--panel:#0f3a48;--panel2:#124556;--line:#1f5d70;--ink:#eef6f8;--muted:#a3c2cb;--papo:#2bb673;--ljs:#e5484d;--osc:#f4b13a;--mark:#ff4fa0;--btn:#14556a}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:2px solid var(--osc);outline-offset:2px}
+.band{padding:clamp(16px,2.6vw,32px) max(4vw,16px)}
+.wrap{max-width:1280px;margin:0 auto}
+h1{font:700 clamp(36px,5vw,54px)/1 Oswald,"Arial Narrow",sans-serif;margin:0 0 6px}
+.lead{margin:0;color:var(--muted);max-width:62ch}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px 28px;margin-bottom:14px}
+.cast{display:flex;flex-wrap:wrap;gap:8px}
+.who{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.who i{width:14px;height:14px;border-radius:50%;flex:none}
+.who b{display:block;font:700 17px/1.1 Oswald,"Arial Narrow",sans-serif;letter-spacing:.02em}
+.who small{color:var(--muted);font-size:13px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.tab{border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 14px;min-height:40px;font-weight:600;font-size:15px;display:flex;align-items:center;gap:6px}
+.tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab .ok{color:var(--papo)}.tab.on .ok{color:#137a48}
+.tab[disabled]{opacity:.45;cursor:default}
+.game{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+.stage{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#1f88a0}
+#cv{display:block;width:100%;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.tl{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px}
+.tlrow{display:flex;align-items:center;gap:10px}
+.pb{min-width:48px;min-height:44px;border:0;border-radius:10px;background:var(--osc);color:#2a1800;font-weight:700;font-size:16px;padding:0 14px;display:flex;align-items:center;gap:6px}
+.pb[disabled]{opacity:.4;cursor:default}
+.tt{font:600 15px Oswald,"Arial Narrow",sans-serif;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap;min-width:3.4em;text-align:right}
+.rng{position:relative;flex:1;height:44px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;position:relative;z-index:1}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#f4f8f9 var(--p,0%),#5d93a2 var(--p,0%),#5d93a2 var(--r,0%),#24596a var(--r,0%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#f4f8f9 var(--p,0%),#5d93a2 var(--p,0%),#5d93a2 var(--r,0%),#24596a var(--r,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--bg);margin-top:-8px;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--bg)}
+.kmk{position:absolute;top:30px;transform:translateX(-50%);font:700 12px/1 Oswald,"Arial Narrow",sans-serif;color:var(--muted);pointer-events:none}
+.tlrow2{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:4px 12px;min-height:36px;font-size:14px;font-weight:500}
+.chip.on{background:var(--btn);border-color:#2a7a90}
+.side{display:grid;gap:12px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.box h2{font:700 30px/1.05 Oswald,"Arial Narrow",sans-serif;margin:0 0 6px}
+.box h3{font:700 20px/1.1 Oswald,"Arial Narrow",sans-serif;margin:0 0 8px;letter-spacing:.01em}
+.kick{font:600 14px Oswald,"Arial Narrow",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}
+.box p{margin:0 0 10px}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.facts li button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:transparent;border:0;border-radius:10px;padding:6px 8px;font-size:15px;line-height:1.4}
+.facts li button:hover{background:rgba(255,255,255,.05)}
+.facts li.cur button{background:rgba(244,177,58,.12)}
+.num{flex:none;width:24px;height:24px;border-radius:50%;background:#e8f1f3;color:#0a2a36;font:700 14px/24px Oswald,"Arial Narrow",sans-serif;text-align:center}
+.facts .wait{color:var(--muted);font-size:14px;padding:4px 8px}
+#act{scroll-margin-top:12px}
+#act .q{font-weight:600;font-size:17px;margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:10px 12px;min-height:48px;font-size:16px;line-height:1.35}
+.opt:hover:not([disabled]){border-color:#3b8ca2;background:#16526a}
+.opt .l{flex:none;width:26px;height:26px;border-radius:8px;background:rgba(255,255,255,.1);font:700 15px/26px Oswald,"Arial Narrow",sans-serif;text-align:center}
+.opt[disabled]{cursor:default}
+.opt.good{border-color:var(--papo);background:rgba(43,182,115,.16)}
+.opt.bad{border-color:var(--ljs);background:rgba(229,72,77,.14)}
+.opt.mid{border-color:var(--osc);background:rgba(244,177,58,.14)}
+.opt.dim{opacity:.55}
+.fb{margin-top:12px;border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.06);font-size:15px}
+.fb b.t{display:block;font:700 19px/1.15 Oswald,"Arial Narrow",sans-serif;margin-bottom:4px}
+.fb.good b.t{color:#5fdc9c}.fb.bad b.t{color:#ff8a8d}.fb.mid b.t{color:var(--osc)}
+.cta{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pri{min-height:48px;border:0;border-radius:10px;background:var(--osc);color:#2a1800;font-weight:700;font-size:17px;padding:0 20px}
+.pri:hover{background:#ffc35a}
+.sec{min-height:48px;border:1px solid var(--line);border-radius:10px;background:transparent;font-weight:600;padding:0 16px}
+.vd{display:grid;gap:8px;margin:4px 0 12px}
+.vd>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;background:var(--panel2);border-radius:12px;padding:10px 12px}
+.vd i{width:12px;height:12px;border-radius:50%;margin-top:6px}
+.vd b{font:700 17px/1.2 Oswald,"Arial Narrow",sans-serif;letter-spacing:.02em}
+.vd span:not(.tag){display:block;font-size:15px;color:#d6e6ea}
+.tag{display:inline-block;font:700 12px/1 Oswald,"Arial Narrow",sans-serif;letter-spacing:.05em;text-transform:uppercase;border-radius:6px;padding:4px 6px;margin-left:6px;vertical-align:2px}
+.tag.g{background:var(--papo);color:#05281a}.tag.r{background:var(--ljs);color:#fff}.tag.o{background:var(--osc);color:#2a1800}
+.note{border-left:3px solid var(--osc);padding:6px 0 6px 12px;margin:0 0 12px;font-size:15px}
+.note b{color:var(--osc)}
+.ev{font-size:15px;background:rgba(255,79,160,.1);border:1px solid rgba(255,79,160,.35);border-radius:10px;padding:8px 12px;margin:0 0 12px}
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px}
+.rules li{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:8px}
+.rules li b{font:700 15px/1.4 Oswald,"Arial Narrow",sans-serif;color:var(--osc)}
+.score{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.score b{font:700 28px/1 Oswald,"Arial Narrow",sans-serif;font-variant-numeric:tabular-nums}
+.score small{color:var(--muted);font-size:14px}
+.big{font:700 64px/.9 Oswald,"Arial Narrow",sans-serif;color:var(--osc)}
+.big small{font-size:26px;color:var(--muted)}
+.recap{display:grid;gap:6px;margin:10px 0 12px}
+.recap div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:6px 0;font-size:15px}
+.foot{color:var(--muted);font-size:13px;margin:16px 0 0;max-width:80ch}
+@media(max-width:900px){.game{grid-template-columns:minmax(0,1fr)}.cast .who{flex:1 1 220px}}
+@media(max-width:600px){.box{padding:14px 14px}.box h2{font-size:26px}.who{padding:6px 10px}.who b{font-size:16px}.tab{padding:6px 11px}.facts li button{font-size:14px}}
+</style>
+</head>
+<body>
+<div class="band">
+ <div class="wrap">
+  <a class="retour" href="../simulations.html">← Toutes les simulations</a>
+  <div class="top">
+   <div><h1>Marque au vent</h1><p class="lead">Trois voiliers, une bouée et toujours la même question : qui doit s’écarter ? Regardez la scène, décidez pour OSCAVA, puis passez devant le jury.</p></div>
+  </div>
+  <div class="cast" aria-label="Les équipages">
+   <div class="who"><i style="background:var(--papo)"></i><div><b>PAPO</b><small>toujours prioritaire</small></div></div>
+   <div class="who"><i style="background:var(--ljs);box-shadow:inset 0 0 0 3px #22262c"></i><div><b>LONG JOHN SILVER</b><small>toujours en faute</small></div></div>
+   <div class="who"><i style="background:var(--osc)"></i><div><b>OSCAVA</b><small>ça dépend… de vous</small></div></div>
+  </div>
+  <div style="height:14px"></div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Situations"></div>
+  <div class="game">
+   <div>
+    <div class="stage"><canvas id="cv" aria-label="Plan d’eau vu du dessus : la bouée au vent, la zone des trois longueurs et les trois voiliers"></canvas></div>
+    <div class="tl">
+     <div class="tlrow">
+      <button class="pb" id="bPlay" aria-label="Lecture">▶</button>
+      <div class="rng" id="rng"><input type="range" id="tl" min="0" max="20" step="0.05" value="0" aria-label="Moment de la scène"></div>
+      <span class="tt" id="tT">0,0 s</span>
+     </div>
+     <div class="tlrow2">
+      <button class="chip" id="bReplay">⟲ Revoir</button>
+      <button class="chip" id="bSlow" aria-pressed="false">Ralenti</button>
+      <button class="chip on" id="bTr" aria-pressed="true">Sillages</button>
+     </div>
+    </div>
+   </div>
+   <div class="side">
+    <section class="box" id="act" aria-live="polite"></section>
+    <section class="box" id="factsBox"><h3>Les faits</h3><ul class="facts" id="facts"></ul></section>
+    <section class="box" id="rulesBox"><h3>Les règles en jeu</h3><ul class="rules" id="rules"></ul></section>
+    <section class="box score"><div><small>Votre score</small><br><b id="score">0</b> <small id="scoreMax">/ 16</small></div><small id="best"></small></section>
+   </div>
+  </div>
+  <p class="foot">Les règles sont résumées en langage courant, d’après les Règles de course à la voile 2025-2028. En cas de réclamation, seul le texte officiel fait foi. Distances à l’échelle : une longueur de coque fait 10 m, la zone a un rayon de trois longueurs.</p>
+ </div>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const ty=s=>String(s).replace(/ ([!?;:»])/g,' $1').replace(/« /g,'« ');
+const fr=(v,d=1)=>v.toFixed(d).replace('.',',');
+
+/* ───── moteur de trajectoires : monde en mètres, y vers le nord, cap compas, vent du nord ───── */
+const D2R=Math.PI/180,DT=0.05,BEAM=3.4,ZR=30,MR=.9;
+const n180=a=>((a%360)+540)%360-180;
+function run(st,cmds,T){
+ let x=st.x,y=st.y,h=st.h,v=st.v,t=0,i=0;const S=[];const q=cmds.slice();
+ let c=null,cs=0,cd=0,rate=0,v0=0,vT=null;
+ const next=()=>{c=q.shift()||null;if(!c)return;cs=t;cd=c.until!=null?Math.max(0,c.until-t):(c.d||0);v0=v;vT=c.v!=null?c.v:null;
+  let ht=c.h;if(c.aim)ht=Math.atan2(c.aim[0]-x,c.aim[1]-y)/D2R;
+  if(c.abeam!=null)cd=1e9;
+  rate=cd>0&&cd<1e8?(c.by!=null?c.by:ht!=null?n180(ht-h):0)/cd:0;if(cd===0&&c.v!=null)v=c.v};
+ next();
+ for(;;i++){t=i*DT;
+  while(c&&(t-cs>=cd-1e-9||c.abeam!=null&&(-x*Math.sin(h*D2R)-y*Math.cos(h*D2R))<=c.abeam))next();
+  S.push([x,y,h,v]);if(t>=T-1e-9)break;
+  if(c){h+=rate*DT;if(vT!=null)v=v0+(vT-v0)*Math.min(1,(t+DT-cs)/cd)}
+  x+=v*Math.sin(h*D2R)*DT;y+=v*Math.cos(h*D2R)*DT}
+ return S}
+function place(h,v,cmds,T,tA,ax,ay){const S=run({x:0,y:0,h,v},cmds,T),s=S[Math.round(tA/DT)];return{x:ax-s[0],y:ay-s[1],h,v}}
+function at(S,t){const f=t/DT,i=Math.max(0,Math.min(S.length-1,Math.floor(f))),j=Math.min(S.length-1,i+1),k=Math.max(0,Math.min(1,f-i)),a=S[i],b=S[j];
+ return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+n180(b[2]-a[2])*k,a[3]+(b[3]-a[3])*k]}
+const HW=k=>k>1?1.7*Math.sqrt(Math.max(0,(5.25-k)/4.25)):k<-4.6?1.4:1.7;
+function cline(p){const s=Math.sin(p[2]*D2R),c=Math.cos(p[2]*D2R),o=[];for(let k=-4.9;k<=5.21;k+=.5)o.push([p[0]+s*k,p[1]+c*k,HW(k)]);return o}
+function gapBoats(p,q){let m=1e9;const B=cline(q);for(const a of cline(p))for(const b of B)m=Math.min(m,Math.hypot(a[0]-b[0],a[1]-b[1])-a[2]-b[2]);return m}
+function gapMark(p){let m=1e9;for(const a of cline(p))m=Math.min(m,Math.hypot(a[0],a[1])-a[2]-MR);return m}
+
+/* ───── géométrie des quatre situations ───── */
+const GEO=(()=>{
+ const xy=(a,q)=>[(q-a)*.707107,(q+a)*.707107]; // a : le long de la layline tribord (0 = par le travers de la bouée), q : décalage au vent
+ const G={};
+ {const T=22;
+  const osc0=[{until:3.5}],
+   oA=[{until:5},{d:3,h:315,v:1.4},{d:3,v:3},{abeam:1.5},{d:4,h:225,v:3.4}],
+   oB=[{d:1.1,h:128,v:2.7},{d:1.9},{d:1.2,h:45,v:3},{d:1.5},{d:3,h:315,v:1.5},{d:3,v:3},{abeam:2},{d:4,h:225,v:3.4}],
+   oC=[{d:1.2,v:3.8},{until:9.4},{d:3,h:315,v:1.6},{d:3,v:3},{abeam:2},{d:4,h:225,v:3.4}],
+   pA=[{until:7.7},{d:1.1,h:352,v:2.1},{d:1.4},{d:1.6,h:315,v:2.6},{until:15.4},{d:1.2,h:285},{until:18.6},{d:4,h:225,v:3.6}],
+   pB=[{until:11},{d:1,h:300},{abeam:1},{d:4,h:225,v:3.6}],
+   pC=[{until:5.2},{d:.8,h:260,v:2.7},{d:.9},{d:1.2,h:315,v:3},{abeam:-.8},{d:4,h:225,v:3.6}],
+   lj=[{until:1.8},{d:3,h:225,v:3.5}];
+  const P=xy(-6,7.5);
+  G.s1={T,td:3.5,
+   st:{papo:place(315,3,[{until:11}],T,11,P[0],P[1]),osc:place(45,3,[{until:5},{d:3,h:315,v:1.4}],T,8,9.53,-4.59),ljs:place(315,3,[{until:1.8}],T,1.8,...xy(-.8,2.4))},
+   cmd:{A:{papo:pA,osc:osc0.concat(oA),ljs:lj},B:{papo:pB,osc:osc0.concat(oB),ljs:lj},C:{papo:pC,osc:osc0.concat(oC),ljs:lj}}};
+ }
+ {const T=27;
+  const o=[{until:11.6},{d:.8,h:302},{abeam:0.2},{d:4,h:212,v:2.2},{d:2,v:3}],
+   l=[{until:4},{d:3,h:315,v:1.3},{d:4,v:1.6},{d:1.2,h:290,v:2.6},{abeam:-2},{d:3,h:252,v:4}],
+   p=[{abeam:1},{d:4,h:225,v:3.6}],
+   turn=[{d:1,h:190},{d:1.4},{d:8,by:360,v:1.8},{d:2,v:3.2}];
+  G.s2={T,td:14.5,
+   st:{papo:place(315,3,[],T,0,...xy(-4,3.6)),osc:place(315,3,[],T,7,...xy(-18,3.2)),ljs:place(45,3,[{until:4},{d:3,h:315,v:1.3}],T,7,...xy(-7,7.0))},
+   cmd:{A:{papo:p,osc:o,ljs:l},B:{papo:p,osc:o.concat(turn),ljs:l},C:{papo:p,osc:o,ljs:l}},Tb:{B:31}};
+ }
+ {const T=31,W=xy;
+  const o=[{until:4.5},{d:3,h:45,v:1.5},{d:2,v:2.8},{until:12.1},{d:3,h:315,v:1.6},{d:2.5,v:3},{until:19.4},{aim:W(1,4.4),d:1.4},{abeam:0.3},{d:3,h:220,v:3.4}],
+   p=[{until:11.1},{d:.9,h:270,v:2.6},{d:.6},{d:1,h:315,v:3},{until:17.4},{aim:W(1.5,5),d:1.2},{abeam:0.3},{d:4,h:225,v:3.6}],
+   l=[{until:19.5},{d:2.5,h:75,v:1.8},{d:2.5},{d:3,h:315,v:1.4},{d:3,v:3}],
+   turn2=[{d:1.2,h:205},{d:1.2},{d:13,by:720,v:2.1},{d:2,v:3.2}];
+  const L0=W(-8,2.6);
+  G.s3={T,td:13.4,
+   st:{papo:place(315,3,[],T,12.5,...W(-21.5,15)),osc:place(315,3,[],T,4.5,...W(-22,3.2)),ljs:{x:L0[0],y:L0[1],h:20,v:0}},
+   cmd:{A:{papo:p,osc:o,ljs:l},B:{papo:p,osc:o.concat(turn2),ljs:l},C:{papo:p,osc:o,ljs:l}},Tb:{B:46}};
+ }
+ {const T=26,W=xy;
+  const p0=[{until:10.4},{d:1,h:304},{d:.4},{d:.8,h:315}],
+   pA=p0.concat([{abeam:-5},{d:4.5,h:235,v:3.3}]),pB=p0.concat([{abeam:-3},{d:4.5,h:235,v:3.3}]),
+   l=[{abeam:0},{d:4.5,h:215,v:3.7}],
+   oA=[{until:7.6},{d:1,h:298,v:3.55},{d:1.6},{d:1,h:315},{abeam:0.6},{d:3.5,h:215,v:3.5}],
+   oB=[{until:7.6},{d:1.2,v:2.5},{d:3},{d:1,v:3.2},{abeam:-2},{d:4,h:235,v:3.4}];
+  G.s4={T,td:7.6,
+   st:{papo:place(315,2.7,[],T,4,...W(-28.7,8.6)),osc:place(315,3.4,[],T,4,...W(-53,6.6)),ljs:place(315,3.8,[],T,4,...W(-41.7,3))},
+   cmd:{A:{papo:pA,osc:oA,ljs:l},B:{papo:pB,osc:oB,ljs:l}}};
+ }
+ return G})();
+
+/* ───── les règles, en langage courant ───── */
+const RULES={
+ '10':'Bâbord amures s’écarte de tribord amures.',
+ '11':'Deux bateaux engagés au même bord : celui au vent s’écarte de celui sous le vent.',
+ '12':'Au même bord sans engagement : celui qui est route libre derrière s’écarte.',
+ '13':'Pendant un virement de bord, on s’écarte de tout le monde.',
+ '15':'Qui devient prioritaire doit d’abord laisser à l’autre la place de s’écarter.',
+ '18.2':'Le bateau route libre devant à l’entrée de la zone a droit à la place à la marque.',
+ '18.3':'Virer de bord dans la zone ne donne aucun droit à la place face à un bateau tribord.',
+ '31':'On ne touche pas une marque.',
+ '43':'Contraint à la faute par la faute d’un autre : exonéré, si le jury en est convaincu.',
+ '44':'Pénalité : un tour pour une marque touchée, deux tours pour une faute de priorité.',
+ '60.2':'Pour réclamer : héler « Proteste ! » et, à partir de 6 m, montrer le pavillon rouge.'};
+
+/* ───── contenu des situations ───── */
+const SC=[
+ {id:'s1',title:'Virer sous son nez',
+  brief:'OSCAVA tire un bord bâbord amures vers la bouée. PAPO arrive tribord amures, juste au-dessus de la layline. Devant, Long John Silver enroule déjà la bouée… à sa façon. Lancez la scène : c’est vous qui barrez OSCAVA.',
+  rules:['10','13','15','18.3','31','44'],
+  keys:{c:[[0.4,'PAPO arrive tribord amures, OSCAVA bâbord amures. Long John Silver est déjà sur la bouée.'],[2.2,'Long John Silver serre tellement la bouée qu’il la touche en abattant… et file sans se retourner.'],[3.5,'OSCAVA est dans la zone, bâbord amures, et sa route croise celle de PAPO.']],
+   A:[[8.6,'OSCAVA finit son virement juste sous l’étrave de PAPO, qui doit lofer au-dessus du près pour l’éviter.'],[13,'OSCAVA enroule la bouée devant un PAPO furieux, pavillon rouge en l’air.']],
+   B:[[7.4,'OSCAVA abat et passe derrière la poupe de PAPO.'],[15.5,'Elle vire dans son sillage et enroule juste derrière lui.']],
+   C:[[7.5,'PAPO abat en catastrophe pour ne pas percuter OSCAVA.'],[14.5,'OSCAVA vire devant et enroule la première. PAPO réclame.']]},
+  ev:{c:[{t:2.2,star:'ljs'},{t:2.6,who:'ljs',say:'Pas vu, pas pris !'}],
+   A:[{t:4.8,who:'osc',say:'Je vire !'},{t:8,who:'papo',say:'Hé ! Je dois lofer !'},{t:10.4,who:'papo',say:'Proteste !'},{t:10.4,who:'papo',flag:1}],
+   B:[{t:3.8,who:'osc',say:'J’abats, je passe derrière.'},{t:8.6,who:'papo',say:'Merci !'}],
+   C:[{t:4.6,who:'papo',say:'Tribord !!'},{t:6.2,who:'osc',say:'Ça passe !'},{t:8.8,who:'papo',say:'Proteste !'},{t:8.8,who:'papo',flag:1}]},
+  steps:[{play:3.5},{choice:1},{play:'end'},{q:0},{q:1},{verdict:1}],
+  choice:{prompt:'OSCAVA est dans la zone, bâbord amures, et PAPO arrive tribord. Que faites-vous ?',
+   opts:[{id:'A',label:'Virer tout de suite, juste sous le vent de PAPO',pts:0,tone:'bad',t:'Raté : deux tours de pénalité',fb:'En virant sous son nez, OSCAVA oblige PAPO à lofer au-dessus du près. Pendant son virement, elle devait s’écarter (règle 13), puis laisser à PAPO le temps de réagir (règle 15). Et virer dans la zone ne lui donne aucun droit à la place face à lui (règle 18.3).'},
+    {id:'B',label:'Abattre, passer derrière PAPO, puis virer',pts:2,tone:'good',t:'Bien joué',fb:'Bâbord amures, OSCAVA s’écarte de PAPO (règle 10). Elle perd une longueur, mais aucune pénalité : elle reste dans le match.'},
+    {id:'C',label:'Garder le cap et passer devant PAPO',pts:0,tone:'bad',t:'Raté : deux tours de pénalité',fb:'Bâbord amures, OSCAVA devait s’écarter de PAPO (règle 10). PAPO a dû abattre pour éviter la collision : faute nette.'}]},
+  qs:[{at:2.2,prompt:'Long John Silver a touché la bouée en l’enroulant, puis a filé. Que devait-il faire ?',
+    opts:['Rien : il n’a gêné personne','Un tour de pénalité, avec un virement et un empannage, dès que possible et à l’écart des autres','Deux tours de pénalité','Abandonner la course'],ok:1,
+    expl:'Toucher une marque est une faute en soi (règle 31), même sans gêner personne. La pénalité est d’un seul tour, avec un virement et un empannage, à faire au plus vite en s’écartant des autres (règle 44). Sans ce tour, il risque la disqualification.'},
+   {at:3.5,prompt:'Si OSCAVA vire dans la zone, a-t-elle droit à la place à la marque face à PAPO ?',
+    opts:['Oui, dès qu’elle est dans la zone','Non : virer dans la zone ne donne aucun droit face à un bateau tribord','Oui, si elle finit son virement avant que PAPO arrive'],ok:1,
+    expl:'Virer dans la zone ne donne aucun droit à la place face à un bateau tribord (règle 18.3). La règle vise justement les virements de dernière seconde sous le nez des bateaux qui arrivent tribord sur la layline.'}],
+  verdict(ch){const o={A:['r','Deux tours, ou la disqualification','Elle a viré sous le nez de PAPO et l’a forcé à lofer.'],B:['g','Course propre','Une longueur de perdue, zéro pénalité.'],C:['r','Deux tours, ou la disqualification','Bâbord amures, elle a forcé PAPO à abattre.']}[ch];
+   return{lines:[['papo','g','Rien à se reprocher','Tribord amures sur la layline, il a suivi sa route.'],['ljs','r','Disqualifié s’il ne fait pas son tour','Il a touché la bouée et a continué comme si de rien n’était.'],['osc',o[0],o[1],o[2]]],
+    dep:'Si OSCAVA avait viré deux ou trois longueurs plus tôt, assez loin pour que PAPO n’ait jamais à changer de route, son virement aurait été parfaitement régulier.',
+    tac:'Bâbord amures près de la bouée, deux options sans risque : passer derrière le bateau tribord, ou virer assez tôt pour qu’il n’ait rien à changer. Virer sous son nez dans la zone, c’est presque toujours deux tours.'}}},
+ {id:'s2',title:'La place à l’intérieur',
+  brief:'OSCAVA navigue tribord amures sur la layline depuis longtemps. Long John Silver arrive bâbord amures, passe devant elle et vire… dans la zone. PAPO, lui, enroule déjà en tête. Regardez la scène, puis jugez.',
+  rules:['11','13','15','18.3','31','43','44','60.2'],
+  keys:{c:[[1.8,'PAPO enroule en tête. Long John Silver, bâbord amures, passe à bonne distance devant OSCAVA.'],[5.5,'Long John Silver vire de bord dans la zone, devant OSCAVA.'],[10.5,'OSCAVA, plus rapide, s’engage à l’intérieur, entre Long John Silver et la bouée.'],[13.2,'Long John Silver referme la porte : OSCAVA, coincée, touche la bouée.']],
+   A:[[19,'Chacun repart vers la bouée suivante, sans rien dire.']],B:[[24,'OSCAVA s’écarte et fait son tour de pénalité.']],C:[[15,'OSCAVA hèle « Proteste ! » et montre le pavillon rouge.']]},
+  ev:{c:[{t:4.2,who:'ljs',say:'Je vire !'},{t:9.6,who:'osc',say:'Je passe à l’intérieur !'},{t:11.6,who:'osc',say:'De la place !'},{t:12.3,who:'ljs',say:'Débrouille-toi !'},{t:13.2,star:'osc'}],
+   B:[{t:20.5,who:'osc',say:'Je fais mon tour.'}],C:[{t:14.6,who:'osc',say:'Proteste !'},{t:14.6,who:'osc',flag:1}]},
+  steps:[{play:13.7},{q:0},{q:1},{choice:1},{play:'end'},{verdict:1}],
+  qs:[{at:5.5,prompt:'Long John Silver vient de virer dans la zone. Peut-il exiger qu’OSCAVA lui laisse la place à la marque ?',
+    opts:['Oui, puisqu’il est devant','Non : il a viré dans la zone, il n’a pas droit à la place face à OSCAVA','Oui, s’il hèle assez fort'],ok:1,
+    expl:'En virant dans la zone, Long John Silver n’a aucun droit à la place face à OSCAVA, tribord amures depuis son entrée dans la zone (règle 18.3). Et pendant son virement, il doit s’écarter (règle 13).'},
+   {at:10.5,prompt:'OSCAVA s’engage à l’intérieur, entre Long John Silver et la bouée. En a-t-elle le droit ?',
+    opts:['Non, elle arrivait route libre derrière','Oui : engagée sous le vent, elle devient prioritaire et Long John Silver doit s’écarter','Seulement si Long John Silver lui fait signe'],ok:1,
+    expl:'Les deux bateaux sont tribord : celui sous le vent est prioritaire (règle 11). OSCAVA doit seulement laisser à Long John Silver le temps de s’écarter (règle 15). En refermant la porte, c’est lui qui ne s’écarte pas.'}],
+  choice:{prompt:'OSCAVA vient de toucher la bouée. Que fait-elle ?',
+   opts:[{id:'A',label:'Rien : ce n’est pas sa faute',pts:0,tone:'bad',t:'Risqué',fb:'Personne n’est exonéré d’office. Si un concurrent réclame pour la bouée touchée, OSCAVA devra se justifier seule. Et Long John Silver, lui, s’en tire sans rien.'},
+    {id:'B',label:'Un tour de pénalité, tout de suite',pts:1,tone:'mid',t:'Prudent, mais coûteux',fb:'Le tour efface la bouée touchée (règle 44) : plus rien à craindre. Mais OSCAVA perd des places, et Long John Silver s’en tire sans rien.'},
+    {id:'C',label:'Héler « Proteste ! », montrer le pavillon rouge et réclamer contre Long John Silver',pts:2,tone:'good',t:'Le bon réflexe',fb:'Si le jury retient que Long John Silver ne lui a pas laissé la place, OSCAVA est exonérée (règle 43) et lui est disqualifié. À partir de 6 m, le pavillon rouge est obligatoire (règle 60.2).'}]},
+  verdict(ch,x){const o={A:['o','En danger','Si quelqu’un réclame pour la bouée touchée, elle devra prouver seule qu’elle y a été contrainte.'],B:['g','Pénalité faite','Rien à lui reprocher, mais des places perdues pour une faute qui n’était pas la sienne.'],C:['g','Exonérée','La bouée touchée est la conséquence de la faute de Long John Silver (règle 43).']}[ch];
+   return{lines:[['papo','g','Hors de l’incident','En tête, il a enroulé avant tout le monde.'],['ljs','r',ch==='C'?'Disqualifié':'S’en tire… cette fois',ch==='C'?'Il a viré dans la zone, puis n’a pas laissé de place à OSCAVA.':'Personne n’a réclamé contre lui : le jury n’en saura rien.'],['osc',o[0],o[1],o[2]]],
+    ev:`Mesure à l’instant du contact : ${fr(x.space)} m entre Long John Silver et la bouée, pour un bateau de 3,4 m de large. Une dizaine de centimètres de chaque côté : pas de quoi enrouler proprement.`,
+    dep:'Si Long John Silver avait laissé cinq ou six mètres, le jury aurait pu juger la place suffisante. OSCAVA, qui touche quand même, aurait alors été disqualifiée faute d’avoir fait son tour. En cas de doute sur l’espace, le tour de pénalité est l’assurance.',
+    tac:'Quand un bateau vire dans la zone devant vous, la porte intérieure vous est ouverte : prenez-la franchement et hélez tôt. Si ça coince, réclamez.'}}},
+ {id:'s3',title:'En panne sur la bouée',
+  brief:'Long John Silver a voulu virer trop près de la bouée : le voilà planté bout au vent, bâbord amures, en travers de la layline. OSCAVA arrive tribord amures, PAPO aussi, un peu plus au vent. Regardez, puis jugez.',
+  rules:['10','13','14','43','44','60.2'],
+  keys:{c:[[1.5,'Long John Silver est arrêté bâbord amures, en plein sur la route des bateaux tribord.'],[5.5,'Pour l’éviter, OSCAVA n’a pas le choix : elle lofe et vire de bord.'],[11.6,'Désormais bâbord amures, OSCAVA coupe la route de PAPO, qui doit abattre.']],
+   A:[[23,'PAPO enroule en tête, OSCAVA derrière. Long John Silver repart enfin.']],B:[[34,'Après la bouée, OSCAVA s’écarte et fait ses deux tours.']],C:[[23,'PAPO enroule en tête, OSCAVA derrière, pavillon rouge en l’air.']]},
+  ev:{c:[{t:1,who:'ljs',say:'Je suis planté !'},{t:3.6,who:'osc',say:'Bâbord ! Dégage !'},{t:5.2,who:'osc',say:'Je vire, pas le choix !'},{t:10.3,who:'papo',say:'Tribord !!'},{t:12.3,who:'papo',say:'Proteste !'},{t:12.3,who:'papo',flag:1}],
+   B:[{t:31,who:'osc',say:'Deux tours…'}],C:[{t:13.8,who:'osc',say:'Proteste, Long John !'},{t:13.8,who:'osc',flag:1}]},
+  steps:[{play:13.4},{q:0},{q:1},{choice:1},{play:'end'},{verdict:1}],
+  qs:[{at:1.5,prompt:'Qui est en faute le premier ?',
+    opts:['Long John Silver : bâbord amures, il doit s’écarter des bateaux tribord, même arrêté','OSCAVA : elle n’avait qu’à passer ailleurs','Personne : un bateau arrêté n’a pas de bord'],ok:0,
+    expl:'Un bateau arrêté garde le bord du côté d’où vient le vent : ici, bâbord. Long John Silver doit s’écarter d’OSCAVA, tribord amures (règle 10). Planté en travers de sa route, il ne le fait pas.'},
+   {at:11.6,prompt:'OSCAVA a obligé PAPO à abattre. Peut-elle être exonérée ?',
+    opts:['Non, jamais : elle était bâbord amures','Oui, si le jury admet que c’est Long John Silver qui l’a contrainte à virer','Oui, automatiquement'],ok:1,
+    expl:'Quand la faute d’un bateau en contraint un autre à enfreindre une règle, ce dernier est exonéré (règle 43). Mais rien n’est automatique : il faut convaincre le jury que la faute de Long John Silver est la vraie cause.'}],
+  choice:{prompt:'PAPO a réclamé contre OSCAVA. Que fait-elle ?',
+   opts:[{id:'A',label:'Rien, et elle croise les doigts',pts:0,tone:'bad',t:'Risqué',fb:'Devant le jury, sur la réclamation de PAPO, OSCAVA devra se défendre seule. Et Long John Silver, que personne n’a mis en cause, risque de s’en tirer.'},
+    {id:'B',label:'Deux tours de pénalité',pts:1,tone:'mid',t:'Sûr, mais coûteux',fb:'Les deux tours règlent l’incident avec PAPO (règle 44). Mais OSCAVA perd beaucoup de terrain, et Long John Silver n’est pas inquiété.'},
+    {id:'C',label:'« Proteste ! », pavillon rouge, et réclamer contre Long John Silver',pts:2,tone:'good',t:'Le bon réflexe',fb:'Si le jury retient que Long John Silver l’a contrainte, OSCAVA est exonérée (règle 43) et lui est disqualifié.'}]},
+  verdict(ch){const o={A:['o','Tout dépend du jury','Sur la réclamation de PAPO, elle n’est exonérée que si elle prouve que Long John Silver l’a contrainte.'],B:['g','Pénalité faite','Dossier clos, mais beaucoup de terrain perdu.'],C:['g','Exonérée','Contrainte par la faute de Long John Silver (règle 43).']}[ch];
+   return{lines:[['papo','g','Prioritaire de bout en bout','Tribord amures, il a abattu pour éviter le contact, comme il le devait (règle 14), et il a réclamé.'],['ljs','r',ch==='C'?'Disqualifié':'S’en tire si personne ne réclame',ch==='C'?'Bâbord amures, il ne s’est pas écarté d’OSCAVA.':'Personne n’a réclamé contre lui.'],['osc',o[0],o[1],o[2]]],
+    dep:'Le jury se demandera si OSCAVA avait une autre issue. Abattre sous l’arrière de Long John Silver ? Elle passait sous la layline et devait de toute façon revirer devant PAPO : l’argument tient. Mais si elle avait vu le bateau planté de loin et attendu le dernier moment, le jury pourrait juger qu’elle s’est mise elle-même dans le pétrin.',
+    tac:'Un bateau arrêté sur la bouée, ça se voit de loin : plus tôt on le repère, plus on a d’options. Et si l’on est contraint à la faute, on réclame contre celui qui l’a provoquée.'}}},
+ {id:'s4',title:'La porte fermée',
+  brief:'PAPO entre dans la zone seul, route libre devant. Derrière, Long John Silver, plus rapide, arrive pile sur la layline et vise l’intérieur. OSCAVA suit les deux. Lancez la scène : c’est vous qui barrez OSCAVA.',
+  rules:['11','12','18.2','44','60.2'],
+  keys:{c:[[4,'PAPO entre dans la zone route libre devant : Long John Silver est encore derrière lui.'],[7.6,'Long John Silver, plus rapide, s’engage à l’intérieur et réclame de la place.']],
+   A:[[14.8,'Long John Silver enroule serré, PAPO est repoussé au large.'],[18.6,'OSCAVA s’engouffre à son tour à l’intérieur : PAPO doit encore s’écarter.']],
+   B:[[14.8,'Long John Silver enroule serré, PAPO est repoussé au large.'],[20.5,'OSCAVA enroule proprement dans le sillage de PAPO.']]},
+  ev:{c:[{t:5.6,who:'ljs',say:'De la place, moussaillon !'},{t:6.9,who:'papo',say:'Tu n’étais pas engagé !'},{t:15.6,who:'papo',say:'Proteste !'},{t:15.6,who:'papo',flag:1}],
+   A:[{t:9,who:'osc',say:'Moi aussi, de la place !'},{t:18,who:'papo',say:'Toi non plus !'}],
+   B:[{t:8.4,who:'osc',say:'Je reste derrière.'}]},
+  steps:[{play:7.6},{choice:1},{play:'end'},{q:0},{q:1},{verdict:1}],
+  choice:{prompt:'Long John Silver plonge à l’intérieur de PAPO. Et OSCAVA ?',
+   opts:[{id:'A',label:'Suivre Long John Silver à l’intérieur et réclamer de la place',pts:0,tone:'bad',t:'Raté : deux tours de pénalité',fb:'Comme Long John Silver, OSCAVA était route libre derrière PAPO quand il est entré dans la zone. Elle lui doit la place à la marque (règle 18.2) et le repousse encore plus au large.'},
+    {id:'B',label:'Rester à l’extérieur et passer dans le sillage de PAPO',pts:2,tone:'good',t:'Bien vu',fb:'PAPO est entré dans la zone route libre devant : il a droit à la place pour enrouler. En restant derrière, OSCAVA enroule proprement… et Long John Silver finira devant le jury.'}]},
+  qs:[{at:4,prompt:'Pourquoi PAPO peut-il refuser la place à Long John Silver ?',
+    opts:['Parce qu’il est tribord amures','Parce qu’il était route libre devant en entrant dans la zone','Parce que Long John Silver est sous le vent'],ok:1,
+    expl:'Tout se joue à l’entrée de la zone : un bateau qui y entre route libre devant a droit à la place à la marque, même si celui de derrière s’engage ensuite à l’intérieur (règle 18.2). Les deux étant tribord, le bord ne départage personne.'},
+   {at:14.8,prompt:'Sous le vent de PAPO, Long John Silver n’est-il pas prioritaire ?',
+    opts:['Si : sous le vent, on a toujours raison','En ligne droite oui, mais à la bouée, PAPO a droit à la place pour enrouler','Non, parce qu’il va plus vite'],ok:1,
+    expl:'Sous le vent, Long John Silver est bien prioritaire en ligne droite (règle 11). Mais dans la zone, la place à la marque prime : il doit laisser PAPO enrouler. Il ne l’a pas fait : c’est lui qui est en faute.'}],
+  verdict(ch){const o={A:['r','Deux tours, ou la disqualification','Elle aussi devait la place à PAPO, et l’a repoussé au large.'],B:['g','Course propre','Et Long John Silver, disqualifié, lui laisse une place au classement.']}[ch];
+   return{lines:[['papo','g','Dans son droit','Entré dans la zone route libre devant, il avait droit à la place pour enrouler, et il a réclamé.'],['ljs','r','Disqualifié','Il n’a pas laissé à PAPO la place à laquelle il avait droit.'],['osc',o[0],o[1],o[2]]],
+    dep:'Tout tient à l’instant où PAPO entre dans la zone. Si Long John Silver avait déjà été engagé à ce moment-là, même d’un mètre, c’est PAPO qui lui aurait dû la place. D’où les grands cris au passage de la zone…',
+    tac:'À l’approche de la bouée, regardez qui entre le premier dans la zone. Si vous arrivez derrière sans engagement, la porte est fermée : n’insistez pas, enroulez dans le sillage et ressortez au vent.'}}}];
+
+const BO={papo:{n:'PAPO',hull:'#27b26f',deck:'#e9f7ef',sail:'#fbfaf3',edge:'rgba(20,50,40,.55)',spi:'#2bb673',spi2:'#e9fff3',lab:'#2bb673',labT:'#05281a'},
+ ljs:{n:'LONG JOHN SILVER',hull:'#22262c',deck:'#3a3f47',sail:'#30353d',edge:'#9aa6b0',spi:'#1b1e22',spi2:'#e5484d',lab:'#e5484d',labT:'#ffffff'},
+ osc:{n:'OSCAVA',hull:'#f4b13a',deck:'#fff4dc',sail:'#fbfaf3',edge:'rgba(70,45,10,.55)',spi:'#f4b13a',spi2:'#ff7a1a',lab:'#f4b13a',labT:'#2a1800'}};
+const ORDER=['ljs','papo','osc'];
+
+/* ───── état ───── */
+const fresh=()=>({sc:0,t:0,playing:false,slow:false,tr:true,view:'game',P:SC.map(()=>({step:-1,ch:null,ans:[],pts:0,done:false,rev:0,choicePts:null}))});
+let S,best=0;try{best=+localStorage.getItem('mav-best')||0}catch(e){}
+const cache={};
+function data(i,ch){const s=SC[i],g=GEO[s.id],b=ch||Object.keys(g.cmd)[0],k=s.id+b;
+ if(!cache[k]){const T=(g.Tb&&g.Tb[b])||g.T,o={T};for(const n of ORDER)o[n]=run(g.st[n],g.cmd[b][n],T);cache[k]=o}return cache[k]}
+const P=()=>S.P[S.sc],cur=()=>SC[S.sc],geo=()=>GEO[cur().id];
+const D=()=>data(S.sc,P().ch);
+function keys(){const s=cur(),p=P();let k=s.keys.c.slice();if(p.ch&&s.keys[p.ch])k=k.concat(s.keys[p.ch]);return k}
+function events(){const s=cur(),p=P();let e=s.ev.c.slice();if(p.ch&&s.ev[p.ch])e=e.concat(s.ev[p.ch]);return e}
+function maxT(){const p=P();return p.ch?D().T:geo().td}
+
+/* ───── dessin ───── */
+const cv=$('#cv'),cx=cv.getContext('2d');let W=0,H=0,DPR=1,SCL=1;let VX=2,VY=-10;
+function size(){const w=cv.parentElement.clientWidth;let h=w<640?Math.min(w*1.05,innerHeight*.62):Math.min(w*.74,innerHeight*.72);h=Math.round(Math.max(300,h));DPR=devicePixelRatio||1;
+ if(w!==W||h!==H){W=w;H=h;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cv.style.height=H+'px'}const ph=W<560;VX=ph?4:2;VY=ph?-8:-10;SCL=ph?Math.min(W/86,H/70):Math.min(W/100,H/76)}
+new ResizeObserver(()=>{size();draw()}).observe(cv.parentElement);
+const w2s=(x,y)=>[W/2+(x-VX)*SCL,H/2-(y-VY)*SCL];
+let seed=7;const sr=()=>(seed=seed*16807%2147483647)/2147483647;
+const RIP=Array.from({length:110},()=>({x:sr(),y:sr(),l:.6+sr()}));
+let anim=0;
+function hull(c){c.beginPath();c.moveTo(0,5.25);c.bezierCurveTo(1.2,4.2,1.75,2,1.75,-.5);c.bezierCurveTo(1.75,-3,1.55,-4.6,1.4,-5);c.lineTo(-1.4,-5);c.bezierCurveTo(-1.55,-4.6,-1.75,-3,-1.75,-.5);c.bezierCurveTo(-1.75,2,-1.2,4.2,0,5.25);c.closePath()}
+function boat(k,p,ghost,tt){
+ const b=BO[k],[sx,sy]=w2s(p[0],p[1]),s=SCL;cx.save();cx.translate(sx,sy);cx.rotate(p[2]*D2R);cx.scale(s,-s);
+ if(!ghost){cx.save();cx.translate(.45,-.55);hull(cx);cx.fillStyle='rgba(5,40,52,.28)';cx.fill();cx.restore()}
+ hull(cx);cx.fillStyle=b.hull;cx.fill();cx.lineWidth=k==='ljs'?.22:.12;cx.strokeStyle=k==='ljs'?'#e5484d':b.edge;cx.stroke();
+ cx.fillStyle=b.deck;cx.beginPath();cx.roundRect(-1.1,-1.7,2.2,3.7,.5);cx.fill();
+ cx.fillStyle=k==='ljs'?'#191c20':'rgba(255,255,255,.75)';cx.beginPath();cx.roundRect(-.95,-4.5,1.9,2.4,.35);cx.fill();
+ const twa=n180(0-p[2]),aw=Math.abs(twa),side=twa>=0?1:-1,luff=aw<32||p[3]<.35;
+ let f;if(luff)f=Math.sin(tt*13+(k.length))*7;else f=Math.max(7,Math.min(82,(aw-25)*.62))*side;
+ const spi=!luff&&aw>=118&&p[3]>1.6;
+ cx.lineJoin='round';
+ // foc ou spi
+ if(spi){cx.save();cx.translate(side*.9,7.4);cx.rotate(-side*.15);cx.beginPath();cx.ellipse(0,0,2.5,1.9,0,0,7);cx.fillStyle=b.spi;cx.fill();
+  cx.beginPath();cx.ellipse(0,0,2.5,.55,0,0,7);cx.fillStyle=b.spi2;cx.fill();cx.lineWidth=.1;cx.strokeStyle='rgba(0,0,0,.35)';cx.beginPath();cx.ellipse(0,0,2.5,1.9,0,0,7);cx.stroke();cx.restore();
+  cx.strokeStyle='rgba(30,30,30,.5)';cx.lineWidth=.08;cx.beginPath();cx.moveTo(0,5);cx.lineTo(side*.9-2.2,7);cx.moveTo(0,5);cx.lineTo(side*.9+2.2,7);cx.stroke()}
+ else{const g=luff?f*.8:f*.82,ex=-Math.sin(g*D2R)*3.7,ey=4.9-Math.cos(g*D2R)*3.7;cx.beginPath();cx.moveTo(0,4.9);
+  cx.quadraticCurveTo(ex*.5-(luff?0:side*.55),(4.9+ey)/2,ex,ey);cx.lineTo(0,4.9);cx.fillStyle=b.sail;cx.fill();cx.lineWidth=.09;cx.strokeStyle=k==='ljs'?b.edge:'rgba(40,60,70,.55)';cx.stroke()}
+ // grand-voile
+ const bx=-Math.sin(f*D2R)*4.6,by=1.2-Math.cos(f*D2R)*4.6;
+ cx.beginPath();cx.moveTo(0,1.2);
+ if(luff){for(let i=1;i<=7;i++){const u=i/7;cx.lineTo(bx*u+Math.sin(tt*16+i*1.9)*.28,1.2+(by-1.2)*u)}}else cx.quadraticCurveTo(bx*.5-side*.75,(1.2+by)/2,bx,by);
+ cx.lineTo(0,1.2);cx.fillStyle=b.sail;cx.fill();cx.lineWidth=.09;cx.strokeStyle=k==='ljs'?b.edge:'rgba(40,60,70,.55)';cx.stroke();
+ cx.strokeStyle=k==='ljs'?'#7c8791':'#4c5d66';cx.lineWidth=.2;cx.beginPath();cx.moveTo(0,1.2);cx.lineTo(bx,by);cx.stroke();
+ cx.fillStyle='#1d2329';cx.beginPath();cx.arc(0,1.2,.2,0,7);cx.fill();
+ cx.restore()}
+function flag(p){const sb=w2s(p[0]-Math.sin(p[2]*D2R)*4.6,p[1]-Math.cos(p[2]*D2R)*4.6);const x=sb[0],y=sb[1];
+ cx.strokeStyle='#f2f2f2';cx.lineWidth=1.5;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x,y-16);cx.stroke();cx.fillStyle='#e5262c';cx.fillRect(x,y-16,11,8);cx.strokeStyle='rgba(0,0,0,.35)';cx.lineWidth=1;cx.strokeRect(x,y-16,11,8)}
+function pill(x,y,t,bg,fg,font){cx.font=font||'700 12px Oswald,"Arial Narrow",sans-serif';const w=cx.measureText(t).width+12;x=Math.max(4,Math.min(W-w-4,x-w/2));y=Math.max(4,Math.min(H-22,y));
+ cx.fillStyle=bg;cx.beginPath();cx.roundRect(x,y,w,18,9);cx.fill();cx.fillStyle=fg;cx.textAlign='left';cx.textBaseline='middle';cx.fillText(t,x+6,y+9.5);cx.textBaseline='alphabetic'}
+function bubble(x,y,t,col,slot){cx.font='600 14px system-ui,sans-serif';const w=cx.measureText(t).width+20,h=28;let bx=Math.max(6,Math.min(W-w-6,x-w/2)),by=y-58-slot*34;if(by<6)by=y+30+slot*34;by=Math.max(6,Math.min(H-h-6,by));
+ cx.fillStyle='rgba(255,255,255,.96)';cx.beginPath();cx.roundRect(bx,by,w,h,9);cx.fill();cx.strokeStyle=col;cx.lineWidth=2;cx.stroke();
+ const tx=Math.max(bx+10,Math.min(bx+w-10,x)),below=by>y;cx.fillStyle='rgba(255,255,255,.96)';cx.beginPath();if(below){cx.moveTo(tx-6,by+1);cx.lineTo(tx,by-8);cx.lineTo(tx+6,by+1)}else{cx.moveTo(tx-6,by+h-1);cx.lineTo(tx,by+h+8);cx.lineTo(tx+6,by+h-1)}cx.fill();
+ cx.fillStyle='#0a2a36';cx.textAlign='left';cx.fillText(ty(t),bx+10,by+19)}
+function star(x,y,k){const r=10+4*Math.sin(k*20);cx.save();cx.translate(x,y);cx.fillStyle='#ffde59';cx.strokeStyle='#e5262c';cx.lineWidth=2;cx.beginPath();for(let i=0;i<16;i++){const a=i*Math.PI/8,rr=i%2?r*.45:r;cx.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}cx.closePath();cx.fill();cx.stroke();cx.restore()}
+function draw(){
+ if(!W||!S)return;cx.setTransform(DPR,0,0,DPR,0,0);const d=D(),t=S.t,s=SCL;
+ const g=cx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#38a5bb');g.addColorStop(1,'#1f7d96');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+ // risées qui descendent avec le vent
+ cx.lineCap='round';const span=Math.max(W,H)+60;for(const r of RIP){const x=(r.x*span)%span-30,y=((r.y*span+anim*14*r.l)%span)-30;cx.strokeStyle='rgba(10,70,90,.22)';cx.lineWidth=1.4;cx.beginPath();cx.moveTo(x-6*r.l,y);cx.quadraticCurveTo(x,y-3,x+6*r.l,y);cx.stroke()}
+ // laylines
+ const o=w2s(0,0);cx.setLineDash([2,7]);cx.strokeStyle='rgba(255,255,255,.35)';cx.lineWidth=1.5;for(const sx of [1,-1]){const e=w2s(sx*70,-70);cx.beginPath();cx.moveTo(...o);cx.lineTo(...e);cx.stroke()}cx.setLineDash([]);
+ cx.font='500 12px system-ui,sans-serif';cx.fillStyle='rgba(255,255,255,.7)';
+ for(const [sx,lab] of [[1,'layline tribord'],[-1,'layline bâbord']]){const q=w2s(sx*31,-31);cx.save();cx.translate(q[0],q[1]);cx.rotate(sx*Math.PI/4);cx.textAlign='center';cx.fillText(lab,0,-6);cx.restore()}
+ // zone
+ cx.setLineDash([10,7]);cx.strokeStyle='rgba(255,255,255,.75)';cx.lineWidth=2;cx.beginPath();cx.arc(o[0],o[1],ZR*s,0,7);cx.stroke();cx.setLineDash([]);
+ {const a=-Math.PI*.3,lx=o[0]+Math.cos(a)*ZR*s,ly=o[1]+Math.sin(a)*ZR*s;pill(lx+40,ly-9,'zone des 3 longueurs','rgba(8,42,54,.8)','#fff','600 12px system-ui,sans-serif')}
+ // sillages
+ if(S.tr)for(const k of ORDER){const A=d[k];cx.strokeStyle=k==='ljs'?'rgba(229,72,77,.5)':k==='papo'?'rgba(43,182,115,.55)':'rgba(244,177,58,.6)';cx.lineWidth=2;cx.beginPath();let first=true;for(let u=0;u<=t;u+=.2){const p=at(A,u),q=w2s(p[0],p[1]);first?cx.moveTo(...q):cx.lineTo(...q);first=false}cx.stroke()}
+ // bouée
+ const mr=Math.max(5,MR*s);cx.fillStyle='rgba(5,40,52,.3)';cx.beginPath();cx.arc(o[0]+2,o[1]+2,mr,0,7);cx.fill();cx.fillStyle='#ff4fa0';cx.beginPath();cx.arc(o[0],o[1],mr,0,7);cx.fill();cx.strokeStyle='#fff';cx.lineWidth=Math.max(1.5,mr*.3);cx.beginPath();cx.arc(o[0],o[1],mr*.55,0,7);cx.stroke();
+ // bateaux
+ const now={};for(const n of ORDER){now[n]=at(d[n],t);boat(n,now[n],false,anim)}
+ const ev=events();
+ for(const e of ev)if(e.flag&&t>=e.t)flag(now[e.who]);
+ for(const e of ev)if(e.star&&t>=e.t-.05&&t<e.t+1.8){const p=now[e.star],m=Math.hypot(p[0],p[1])||1;const q=w2s(p[0]/m*MR,p[1]/m*MR);star(q[0],q[1],t)}
+ // noms
+ for(const n of ORDER){const p=now[n],q=w2s(p[0],p[1]);pill(q[0],q[1]+6*s/3.4+12,n==='ljs'&&W<520?'L. J. SILVER':BO[n].n,BO[n].lab,BO[n].labT)}
+ // bulles
+ let slot={};const live=ev.filter(e=>e.say&&t>=e.t&&t<e.t+2.6);for(const e of live){const q=w2s(now[e.who][0],now[e.who][1]),sl=Object.values(slot).filter(v=>Math.abs(v-q[0])<160).length;slot[e.t+e.who]=q[0];bubble(q[0],q[1],e.say,BO[e.who].lab,sl)}
+ // vent et échelle
+ cx.fillStyle='rgba(8,42,54,.78)';cx.beginPath();cx.roundRect(10,10,64,78,10);cx.fill();cx.fillStyle='#fff';cx.font='700 13px Oswald,"Arial Narrow",sans-serif';cx.textAlign='center';cx.fillText('VENT',42,28);
+ cx.strokeStyle='#fff';cx.lineWidth=3;cx.beginPath();cx.moveTo(42,36);cx.lineTo(42,74);cx.stroke();cx.beginPath();cx.moveTo(33,66);cx.lineTo(42,79);cx.lineTo(51,66);cx.closePath();cx.fillStyle='#fff';cx.fill();
+ const bl=10*s;cx.fillStyle='rgba(8,42,54,.78)';cx.beginPath();cx.roundRect(10,H-34,bl+116,24,8);cx.fill();cx.fillStyle='#fff';cx.fillRect(18,H-24,bl,4);cx.font='600 12px system-ui,sans-serif';cx.textAlign='left';cx.fillText('10 m, 1 longueur',24+bl,H-17);
+}
+
+/* ───── interface ───── */
+const act=$('#act');
+function setT(t){S.t=Math.max(0,Math.min(t,P().rev));syncTL()}
+function syncTL(){const tl=$('#tl'),m=maxT();tl.max=m;tl.value=S.t;const pc=S.t/m*100,rv=Math.min(100,P().rev/m*100);tl.style.setProperty('--p',pc+'%');tl.style.setProperty('--r',rv+'%');
+ $('#tT').textContent=fr(S.t)+' s';const pl=$('#bPlay');pl.textContent=S.playing?'❚❚':'▶';pl.setAttribute('aria-label',S.playing?'Pause':'Lecture');
+ const ks=keys();document.querySelectorAll('#facts li').forEach((li,i)=>{const k=ks[i];if(!k)return;const nx=ks[i+1];li.classList.toggle('cur',S.t>=k[0]-.15&&(!nx||S.t<nx[0]-.15))})}
+function renderMarks(){const r=$('#rng');r.querySelectorAll('.kmk').forEach(e=>e.remove());const m=maxT();keys().forEach((k,i)=>{if(k[0]>P().rev+1e-6)return;const e=document.createElement('span');e.className='kmk';e.style.left=`calc(12px + (100% - 24px) * ${k[0]/m})`;e.textContent=i+1;r.appendChild(e)})}
+function renderTabs(){$('#tabs').innerHTML=SC.map((s,i)=>`<button class="tab${S.view==='game'&&i===S.sc?' on':''}" role="tab" aria-selected="${S.view==='game'&&i===S.sc}" data-tab="${i}">${i+1}. ${ty(s.title)}${S.P[i].done?' <span class="ok" aria-label="terminée">✓</span>':''}</button>`).join('')+
+ `<button class="tab${S.view==='end'?' on':''}" data-tab="end" ${S.P.every(p=>p.done)?'':'disabled'}>Bilan</button>`}
+function renderFacts(){const ks=keys(),p=P();const shown=ks.filter(k=>k[0]<=p.rev+1e-6);
+ $('#facts').innerHTML=shown.length?shown.map((k,i)=>`<li><button data-seek="${k[0]}"><span class="num">${i+1}</span><span>${ty(k[1])}</span></button></li>`).join(''):'<li class="wait">Les faits apparaîtront au fil de la scène.</li>';
+ $('#rules').innerHTML=cur().rules.map(r=>`<li><b>${r}</b><span>${ty(RULES[r])}</span></li>`).join('');syncTL()}
+function total(){return S.P.reduce((a,p)=>a+p.pts,0)}
+function renderScore(){$('#score').textContent=total();$('#best').textContent=best?`Meilleur score : ${best} / 16`:''}
+function optBtns(opts,picked,okIdx,tones){return`<div class="opts">${opts.map((o,i)=>{let c='';if(picked!=null){c=tones?tones[i]:(i===okIdx?'good':i===picked?'bad':'dim');if(tones&&i!==picked)c='dim'}
+ return`<button class="opt ${c}" data-opt="${i}" ${picked!=null?'disabled':''}><span class="l">${'ABCD'[i]}</span><span>${ty(typeof o==='string'?o:o.label)}</span></button>`}).join('')}</div>`}
+function renderAct(){const s=cur(),p=P();renderTabs();renderScore();
+ if(S.view==='end'){renderEnd();return}
+ const st=s.steps[p.step];
+ if(p.step<0){act.innerHTML=`<p class="kick">Situation ${S.sc+1} sur 4</p><h2>${ty(s.title)}</h2><p>${ty(s.brief)}</p><div class="cta"><button class="pri" data-go="start">Lancer la scène</button></div>`;return}
+ if(st.play!=null){act.innerHTML=`<p class="kick">Situation ${S.sc+1} sur 4</p><h2>${ty(s.title)}</h2><p>${ty(S.playing?'La scène se joue… Regardez bien qui fait quoi.':'Scène en pause : reprenez la lecture pour continuer.')}</p><div class="cta"><button class="sec" data-go="skip">Aller au moment clé ⏭</button></div>`;return}
+ if(st.q!=null){const q=s.qs[st.q],a=p.ans[st.q];
+  act.innerHTML=`<p class="kick">Question ${p.ans.filter(x=>x!=null).length+(a==null?1:0)} · situation ${S.sc+1}</p><p class="q">${ty(q.prompt)}</p>${optBtns(q.opts,a,q.ok)}${a!=null?`<div class="fb ${a===q.ok?'good':'bad'}"><b class="t">${a===q.ok?'Exact':'Pas tout à fait'}</b>${ty(q.expl)}</div><div class="cta"><button class="pri" data-go="next">Continuer</button></div>`:''}`;return}
+ if(st.choice!=null){const c=s.choice,pk=p.ch?c.opts.findIndex(o=>o.id===p.ch):null,o=pk!=null?c.opts[pk]:null;
+  act.innerHTML=`<p class="kick">À vous de décider</p><p class="q">${ty(c.prompt)}</p>${optBtns(c.opts,pk,null,pk!=null?c.opts.map(x=>x.tone):null)}${o?`<div class="fb ${o.tone}"><b class="t">${ty(o.t)}</b>${ty(o.fb)}</div><div class="cta"><button class="pri" data-go="next">Voir la suite de la scène</button></div>`:''}`;return}
+ if(st.verdict){const ctx={};if(s.id==='s2'){const d=D(),tt=13.2,a=at(d.osc,tt),b=at(d.ljs,tt);ctx.space=gapBoats(a,b)+BEAM+gapMark(a)}
+  const v=s.verdict(p.ch,ctx),col={papo:'var(--papo)',ljs:'var(--ljs)',osc:'var(--osc)'},tn={g:'en règle',r:'en faute',o:'à risque'};
+  act.innerHTML=`<p class="kick">Devant le jury</p><h2>Le verdict</h2>${v.ev?`<p class="ev">${ty(v.ev)}</p>`:''}<div class="vd">${v.lines.map(l=>`<div><i style="background:${col[l[0]]}"></i><div><b>${BO[l[0]].n}</b><span class="tag ${l[1]}">${tn[l[1]]}</span><span><b style="font:600 15px system-ui,sans-serif">${ty(l[2])}.</b> ${ty(l[3])}</span></div></div>`).join('')}</div>
+  <p class="note"><b>Ça dépend…</b> ${ty(v.dep)}</p><p class="note" style="border-color:var(--papo)"><b style="color:var(--papo)">La tactique.</b> ${ty(v.tac)}</p>
+  <p style="color:var(--muted);font-size:15px">Points sur cette situation : <b style="color:var(--ink)">${p.pts} / 4</b></p>
+  <div class="cta">${S.sc<3?`<button class="pri" data-go="nextsc">Situation suivante</button>`:S.P.every(x=>x.done)?`<button class="pri" data-go="end">Voir le bilan</button>`:`<button class="pri" data-go="todo">Situation à terminer</button>`}<button class="sec" data-go="redo">Rejouer cette situation</button></div>`}}
+function renderEnd(){const tt=total();const lab=tt>=14?'Juge international':tt>=10?'Régatier averti':tt>=6?'Équipier prometteur':'Encore un tour de bouée';
+ act.innerHTML=`<p class="kick">Bilan</p><h2>${lab}</h2><div class="big">${tt}<small> / 16</small></div><div class="recap">${SC.map((s,i)=>`<div><span>${i+1}. ${ty(s.title)}</span><b>${S.P[i].pts} / 4</b></div>`).join('')}</div>
+ <p>${ty('Retenez la règle des trois feux : PAPO a toujours raison parce qu’il connaît ses droits, Long John Silver a toujours tort parce qu’il les ignore… et le sort d’OSCAVA dépend de ce qu’elle fait dans la zone.')}</p>
+ <div class="cta"><button class="pri" data-go="restart">Tout recommencer</button></div>`}
+function ensureVisible(){const r=act.getBoundingClientRect();if(r.top>innerHeight-140||r.top<0)scrollBy({top:r.top-Math.max(innerHeight*.4,innerHeight-380),behavior:'smooth'})}
+function toStage(){if(innerWidth>=900)return;const r=$('.stage').getBoundingClientRect();if(r.top<0||r.top>innerHeight*.3)scrollBy({top:r.top-8,behavior:'smooth'})}
+function advance(){const s=cur(),p=P();const st=s.steps[p.step];
+ if(!st){return}
+ if(st.play!=null){const tgt=st.play==='end'?D().T:st.play;S.target=tgt;if(p.rev<tgt){if(S.t<p.rev-.01)S.t=p.rev;S.playing=true}else{S.playing=false;p.step++;return advance()}}
+ else if(st.q!=null){S.playing=false;setT(s.qs[st.q].at)}
+ else if(st.choice!=null){S.playing=false}
+ else if(st.verdict){S.playing=false;if(!p.done){p.done=true;const tt=total();if(S.P.every(x=>x.done)&&tt>best){best=tt;try{localStorage.setItem('mav-best',String(best))}catch(e){}}}}
+ renderAll();if(!S.playing)ensureVisible();else toStage()}
+function renderAll(){renderFacts();renderMarks();renderAct();syncTL();draw();$('#factsBox').hidden=$('#rulesBox').hidden=S.view==='end'}
+function go(a){const p=P(),s=cur();
+ if(a==='start'){p.step=0;S.t=0;advance()}
+ else if(a==='next'){p.step++;advance()}
+ else if(a==='skip'){const st=s.steps[p.step];if(st&&st.play!=null){const tgt=st.play==='end'?D().T:st.play;p.rev=Math.max(p.rev,tgt);S.t=tgt;S.playing=false;p.step++;advance()}}
+ else if(a==='nextsc'){selSc(S.sc+1)}
+ else if(a==='end'){S.view='end';S.playing=false;renderAll();if(innerWidth<900)act.scrollIntoView({block:'start',behavior:'smooth'})}
+ else if(a==='todo'){const i=S.P.findIndex(x=>!x.done);selSc(i<0?0:i)}
+ else if(a==='redo'){S.P[S.sc]={step:-1,ch:null,ans:[],pts:0,done:false,rev:0};S.t=0;S.playing=false;renderAll()}
+ else if(a==='restart'){const b=S;S=fresh();S.tr=b.tr;S.slow=b.slow;renderAll();scrollTo({top:0,behavior:'smooth'})}}
+function selSc(i){S.view='game';S.sc=i;S.playing=false;const p=P();S.t=p.step<0?0:Math.min(S.t,p.rev);renderAll();if(innerWidth<900)$('#tabs').scrollIntoView({block:'start',behavior:'smooth'})}
+function pick(i){const s=cur(),p=P(),st=s.steps[p.step];if(!st)return;
+ if(st.q!=null&&p.ans[st.q]==null){p.ans[st.q]=i;if(i===s.qs[st.q].ok)p.pts+=1;renderAct();renderScore()}
+ else if(st.choice!=null&&!p.ch){const o=s.choice.opts[i];p.ch=o.id;p.pts+=o.pts;renderAll()}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-opt],[data-tab],[data-seek]');if(!b)return;
+ if(b.dataset.go)go(b.dataset.go);else if(b.dataset.opt!=null)pick(+b.dataset.opt);else if(b.dataset.tab){if(b.dataset.tab==='end'){S.view='end';S.playing=false;renderAll()}else selSc(+b.dataset.tab)}
+ else if(b.dataset.seek){S.playing=false;setT(+b.dataset.seek);renderAct();draw();toStage()}});
+$('#bPlay').addEventListener('click',()=>{const p=P();if(S.view!=='game')return;if(p.step<0){go('start');return}
+ if(S.playing){S.playing=false}else{const st=cur().steps[p.step];if(st&&st.play!=null){S.playing=true}else{if(S.t>=p.rev-.01)S.t=0;S.replay=true;S.playing=true}}renderAct();syncTL()});
+$('#bReplay').addEventListener('click',()=>{const p=P();if(p.step<0)return;S.t=0;const st=cur().steps[p.step];if(!(st&&st.play!=null))S.replay=true;S.playing=true;renderAct();syncTL();toStage()});
+$('#tl').addEventListener('input',e=>{S.playing=false;setT(+e.target.value);renderAct();draw()});
+const tog=(id,k)=>$(id).addEventListener('click',()=>{S[k]=!S[k];$(id).classList.toggle('on',S[k]);$(id).setAttribute('aria-pressed',S[k]);draw()});
+tog('#bTr','tr');
+$('#bSlow').addEventListener('click',()=>{S.slow=!S.slow;$('#bSlow').classList.toggle('on',S.slow);$('#bSlow').setAttribute('aria-pressed',S.slow)});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea')&&e.key!==' ')return;if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key===' '&&!e.target.closest('button')){e.preventDefault();$('#bPlay').click()}
+ else if(e.key==='ArrowLeft'&&!e.target.closest('input')){S.playing=false;setT(S.t-.5);draw()}
+ else if(e.key==='ArrowRight'&&!e.target.closest('input')){S.playing=false;setT(S.t+.5);draw()}});
+let last=performance.now();
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;anim+=dt;
+ if(S&&S.playing&&S.view==='game'){const p=P(),sp=S.slow?.55:1.5;
+  if(S.replay){S.t=Math.min(p.rev,S.t+dt*sp);if(S.t>=p.rev-1e-6){S.playing=false;S.replay=false;renderAct()}}
+  else{S.t+=dt*sp;if(S.t>p.rev)p.rev=S.t;if(S.t>=S.target){S.t=S.target;p.rev=Math.max(p.rev,S.target);S.playing=false;p.step++;advance()}else if(Math.floor(p.rev*4)!==Math.floor((p.rev-dt*sp)*4)){renderFacts();renderMarks()}}
+  syncTL()}
+ draw();requestAnimationFrame(frame)}
+function start(d){S=d&&d.P&&d.P.length===SC.length?d:fresh();S.playing=false;$('#bTr').classList.toggle('on',S.tr);$('#bSlow').classList.toggle('on',S.slow);size();renderAll();requestAnimationFrame(frame)}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

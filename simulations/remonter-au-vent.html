@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remonter au vent — Yacht Club du Lavandou</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.png" type="image/png">
+<style>
+@font-face{font-family:"Oswald";src:url("../assets/fonts/oswald-latin.woff2") format("woff2");font-weight:200 700;font-display:swap}
+:root{color-scheme:light;--bg:#f3f8fb;--ink:#0b2233;--mute:#4a6274;
+--sea:#2342d8;--card:#ffffff;--line:#d3e3ee;--coral:#ff5a4e;--coral-ink:#c8352b;
+--good:#e3f6ea;--good-ink:#17703f;--bad:#fde8e6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Oswald","Arial Narrow",Arial,sans-serif;font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
+header{background:var(--sea);color:#fff;padding-bottom:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h1{text-transform:uppercase}
+.retour{display:inline-flex;align-items:center;min-height:44px;color:#fff;font-weight:700;font-size:15px;text-decoration:none}.retour:hover{text-decoration:underline}
+header p{margin:10px 0 0;max-width:60ch;font-size:18px;opacity:.95}
+a:focus-visible,button:focus-visible,input:focus-visible,.stage:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.wave{display:block;width:100%;height:28px}
+.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:28px;align-items:start}
+.stage{position:relative;border-radius:18px;overflow:hidden;background:#0d5a93;height:clamp(400px,46vw,580px);box-shadow:0 10px 30px rgba(5,40,70,.18)}
+.stage canvas{display:block;width:100%;height:100%}
+.pause{position:absolute;right:10px;bottom:10px;min-height:44px;padding:0 14px;border-radius:10px;border:0;background:rgba(4,30,52,.6);color:#fff;font:700 14px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer}
+.hint{font-size:14px;color:var(--mute);margin:8px 2px 0}
+.panel h2{font-size:clamp(28px,3vw,36px)}
+.en{font-style:italic;color:var(--mute);margin:2px 0 0;font-size:15px}
+.lede{margin:12px 0 4px}
+.rng{display:block;margin:12px 0 0}
+.rng span{display:flex;justify-content:space-between;gap:10px;font-weight:800;font-size:15px}
+.rng output{font-weight:800;color:var(--coral-ink);white-space:nowrap}
+input[type=range]{width:100%;height:40px;accent-color:var(--coral);cursor:pointer}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.b{min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--sea);background:var(--card);color:var(--ink);font:800 15px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.b.p{background:var(--coral);border-color:var(--coral);color:#fff}
+.b[aria-pressed=true]{background:var(--sea);color:#fff}
+.chk{display:flex;gap:10px;align-items:center;margin:12px 0 0;font-size:15px;min-height:44px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--coral)}
+.chal{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:var(--card);border:2px dashed var(--coral)}
+.chal p{margin:0 0 8px}
+.small{font-size:14px;color:var(--mute)}
+.read{margin-top:18px;border-top:3px solid var(--ink);padding-top:12px}
+.read .big{font:400 clamp(28px,3vw,36px)/1.05 "Oswald","Arial Narrow",Arial,sans-serif;color:var(--coral-ink)}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:10px 0;font-size:15px}
+.kv span{color:var(--mute)}.kv b{text-align:right;white-space:nowrap}
+.meter{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--coral);border-radius:6px}
+.read p{margin:10px 0 0;font-size:15px}
+.below{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+.card h3{font-size:24px;margin-bottom:8px}
+.card ul{margin:0;padding-left:20px}.card li{margin:6px 0}
+.qn{font-size:14px;color:var(--mute);margin:0}.qt{font-weight:800;margin:4px 0 10px}
+.ch{display:grid;gap:8px}
+.ch button{text-align:left;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 15px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer}
+.ch button:hover:not(:disabled){border-color:var(--sea)}
+.ch .good{background:var(--good);border-color:var(--good-ink)}.ch .bad{background:var(--bad);border-color:var(--coral)}
+.fb{margin:10px 0 0;font-size:15px}.fb .b{display:block;margin-top:10px}
+.score{font:400 30px "Oswald","Arial Narrow",Arial,sans-serif;margin:0 0 10px;color:var(--coral-ink)}
+footer{padding:8px max(5vw,16px) 36px;color:var(--mute);font-size:14px}
+@media(max-width:900px){.grid,.below{grid-template-columns:minmax(0,1fr)}.stage{height:clamp(360px,92vw,500px)}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<a class="retour" href="../simulations.html">← Toutes les simulations</a>
+<h1>Remonter au vent jusqu'à une bouée</h1>
+<p style="padding-bottom:22px">Un bateau ne peut pas avancer face au vent : il faut zigzaguer. Prends la barre, puis vérifie avec le petit quiz.</p>
+</div></header>
+<svg class="wave" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V10C1100 26 1000 26 900 14S700 0 600 12 400 28 300 16 100 0 0 12Z" fill="var(--sea)"/></svg>
+
+<main class="band" style="padding-top:18px"><div class="wrap">
+<div class="grid">
+<div>
+<div class="stage" id="stage" tabindex="0" role="img" aria-label="Scène animée du module"><canvas id="cv"></canvas><button type="button" class="pause" id="pause">Pause</button></div>
+<p class="hint" id="hint"></p>
+</div>
+<div class="panel" id="panel"></div>
+</div>
+<div class="below">
+<div class="card"><h3>À retenir</h3><ul id="learn"></ul></div>
+<div class="card"><h3>Petit quiz</h3><div id="quiz"></div></div>
+</div>
+</div></main>
+<footer>Simulations simplifiées à but pédagogique : les vitesses, forces et durées sont indicatives. Elles ne remplacent ni un bulletin météo officiel ni une formation sur l'eau.</footer>
+
+<script>
+{
+const TAU=Math.PI*2,R=Math.PI/180;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const norm=a=>((a+180)%360+360)%360-180;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const lerp=(a,b,t)=>a+(b-a)*t;
+const fr=(n,d=0)=>n.toFixed(d).replace('.',',');
+const BFT=[1,4,7,11,17,22,28,34,41,48,56,64];
+const bft=k=>{let f=0;while(f<12&&k>=BFT[f])f++;return f};
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>{const A=hex(a),B=hex(b);t=clamp(t,0,1);return`rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')})`};
+const hhmm=h=>{let H=Math.floor(h),M=Math.round((h-H)*60);if(M===60){H++;M=0}return`${String(H%24).padStart(2,'0')} h ${String(M).padStart(2,'0')}`};
+const mmss=t=>`${Math.floor(t/60)} min ${String(Math.floor(t%60)).padStart(2,'0')} s`;
+const POL=[[0,0],[32,0],[38,3.6],[45,5.2],[52,5.8],[60,6.1],[75,6.5],[90,6.8],[110,7],[120,6.9],[135,6.5],[150,5.8],[165,5.2],[180,4.9]];
+const polar=twa=>{const a=Math.abs(twa);for(let i=1;i<POL.length;i++)if(a<=POL[i][0]){const[p0,v0]=POL[i-1],[p1,v1]=POL[i];return v0+(v1-v0)*(a-p0)/(p1-p0)}return 4.9};
+const ALL=[
+ {max:40,n:"Vent debout",en:"head to wind",tip:"Les voiles faseyent (elles battent) et le bateau s'arrête : impossible d'avancer face au vent."},
+ {max:60,n:"Près",en:"close-hauled",tip:"Voiles bordées serré : on remonte au vent, le bateau gîte."},
+ {max:80,n:"Bon plein",en:"close reach",tip:"Un peu plus ouvert que le près : plus rapide et plus confortable."},
+ {max:100,n:"Travers",en:"beam reach",tip:"Le vent arrive perpendiculairement au bateau : allure rapide et facile."},
+ {max:135,n:"Largue",en:"broad reach",tip:"Voiles choquées (relâchées) : souvent l'allure la plus rapide."},
+ {max:165,n:"Grand largue",en:"broad reach, deep",tip:"Vent de trois-quarts arrière : le bateau roule un peu, on reste vigilant."},
+ {max:181,n:"Vent arrière",en:"running",tip:"Voiles grandes ouvertes. Attention à l'empannage involontaire : la bôme traverse d'un coup !"}];
+const allure=twa=>ALL.find(a=>Math.abs(twa)<a.max)||ALL[6];
+const amures=twa=>twa>=0?"tribord amures":"bâbord amures";
+const BF=[
+ ["Calme","mer d'huile, lisse comme un miroir",0,"Pas de vent : moteur ou patience."],
+ ["Très légère brise","quelques rides en écailles",0.1,"Le bateau avance à peine, les voiles pendent."],
+ ["Légère brise","vaguelettes aux crêtes lisses",0.2,"Parfait pour une première sortie."],
+ ["Petite brise","très petites vagues, premiers moutons",0.6,"Idéal pour apprendre : le bateau gîte un peu."],
+ ["Jolie brise","petites vagues, moutons nombreux",1,"Belle navigation, toute la toile."],
+ ["Bonne brise","vagues modérées, beaucoup de moutons",2,"On prend un premier ris dans la grand-voile."],
+ ["Vent frais","lames, crêtes d'écume blanche, embruns",3,"Deux ris et foc réduit : limite pour des débutants."],
+ ["Grand frais","la mer grossit, l'écume s'étire en traînées",4,"Bulletin météo spécial à la côte : si on débute, on reste au port."],
+ ["Coup de vent","lames moyennes, tourbillons d'écume",5.5,"Au port ! Au large, on réduit au minimum et on se protège."],
+ ["Fort coup de vent","grosses lames, épaisses traînées d'écume",7,"Au port, amarres doublées."],
+ ["Tempête","très grosses lames, la mer devient blanche",9,"Situation de survie au large."],
+ ["Violente tempête","lames exceptionnellement hautes",11.5,"Situation de survie au large."],
+ ["Ouragan","mer entièrement blanche, air plein d'écume",14,"Situation de survie au large."]];
+const KT=[[0,1],[1,3],[4,6],[7,10],[11,16],[17,21],[22,27],[28,33],[34,40],[41,47],[48,55],[56,63],[64,0]];
+const ktTxt=f=>f===0?"moins de 1 nœud":f===12?"64 nœuds et plus":`${KT[f][0]} à ${KT[f][1]} nœuds`;
+const kmTxt=f=>f===0?"moins de 2 km/h":f===12?"118 km/h et plus":`${Math.round(KT[f][0]*1.852)} à ${Math.round(KT[f][1]*1.852)} km/h`;
+const PTS=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSO","SO","OSO","O","ONO","NO","NNO"];
+
+/* ---------- dessin commun ---------- */
+function seaBg(c,W,H){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1d86c6');g.addColorStop(1,'#0c548c');c.fillStyle=g;c.fillRect(0,0,W,H)}
+function rr(c,x,y,w,h,r){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h)}
+function arrow(c,x1,y1,x2,y2,col,w=3,hd=12){const a=Math.atan2(y2-y1,x2-x1),L=Math.hypot(x2-x1,y2-y1);if(L<2)return;c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w;c.lineCap='round';c.beginPath();c.moveTo(x1,y1);c.lineTo(x2-Math.cos(a)*hd*.6,y2-Math.sin(a)*hd*.6);c.stroke();c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-Math.cos(a-.42)*hd,y2-Math.sin(a-.42)*hd);c.lineTo(x2-Math.cos(a+.42)*hd,y2-Math.sin(a+.42)*hd);c.closePath();c.fill()}
+function label(c,t,x,y,o={}){const{size=13,col='#fff',align='left',weight=800,halo='rgba(4,30,52,.6)',font='system-ui,sans-serif'}=o;c.font=`${weight} ${size}px ${font}`;c.textAlign=align;c.textBaseline='middle';c.lineJoin='round';c.lineWidth=4;c.strokeStyle=halo;c.strokeText(t,x,y);c.fillStyle=col;c.fillText(t,x,y)}
+function mkStreaks(n){return Array.from({length:n},()=>({x:Math.random(),y:Math.random(),s:rnd(.7,1.3),l:rnd(.5,1)}))}
+function streaks(c,W,H,ps,vx,vy,dt,al=.35){const sp=Math.hypot(vx,vy);if(sp<.5){c.fillStyle=`rgba(255,255,255,${al*.6})`;for(const p of ps)c.fillRect(p.x*W,p.y*H,2,2);return}const len=clamp(sp*.14,5,46);c.strokeStyle=`rgba(255,255,255,${al})`;c.lineWidth=1.5;c.lineCap='round';c.beginPath();for(const p of ps){p.x+=vx*p.s*dt/W;p.y+=vy*p.s*dt/H;if(p.x<-.05)p.x+=1.1;if(p.x>1.05)p.x-=1.1;if(p.y<-.05)p.y+=1.1;if(p.y>1.05)p.y-=1.1;const x=p.x*W,y=p.y*H;c.moveTo(x,y);c.lineTo(x-vx/sp*len*p.l,y-vy/sp*len*p.l)}c.stroke()}
+function hull(c,L,dx,dy){c.beginPath();c.moveTo(dx,-L/2+dy);c.bezierCurveTo(dx+L*.24,-L*.22+dy,dx+L*.2,L*.32+dy,dx+L*.14,L/2+dy);c.lineTo(dx-L*.14,L/2+dy);c.bezierCurveTo(dx-L*.2,L*.32+dy,dx-L*.24,-L*.22+dy,dx,-L/2+dy);c.closePath()}
+function sail(c,mx,my,len,phi,depth){const ex=mx-Math.sin(phi)*len,ey=my+Math.cos(phi)*len,s=phi<0?-1:1,nx=-Math.cos(phi)*s,ny=-Math.sin(phi)*s;const qx=(mx+ex)/2+nx*depth,qy=(my+ey)/2+ny*depth;c.beginPath();c.moveTo(mx,my);c.quadraticCurveTo(qx,qy,ex,ey);c.lineTo(mx,my);c.fillStyle='rgba(255,255,255,.95)';c.fill();c.strokeStyle='#0b2233';c.lineWidth=1.3;c.stroke();return[ex,ey]}
+/* bateau vu de dessus ; h = cap en degrés (0 = haut), twa = angle du vent (+ = vent par tribord) */
+function boatTop(c,x,y,h,L,twa,t){c.save();c.translate(x,y);c.rotate(h*R);hull(c,L,3,4);c.fillStyle='rgba(0,20,40,.25)';c.fill();hull(c,L,0,0);c.fillStyle='#fdfdfb';c.fill();c.lineWidth=1.5;c.strokeStyle='#0b2233';c.stroke();c.fillStyle='#cfe0ea';rr(c,-L*.09,L*.14,L*.18,L*.24,3);c.fill();
+ const a=Math.abs(twa),side=twa>=0?1:-1,luff=a<35;const phi=luff?Math.sin(t*16)*6*R:clamp((a-25)*.48,3,85)*side*R;const dep=luff?L*.08*Math.sin(t*28):L*.09;
+ sail(c,0,-L*.44,L*.3,phi*.9,dep*.7);const e=sail(c,0,-L*.12,L*.5,phi,dep);c.strokeStyle='#0b2233';c.lineWidth=2.4;c.beginPath();c.moveTo(0,-L*.12);c.lineTo(e[0],e[1]);c.stroke();c.fillStyle='#0b2233';c.beginPath();c.arc(0,-L*.12,L*.035,0,TAU);c.fill();c.restore()}
+/* bateau vu de profil (étrave à gauche) */
+function boatSide(c,x,y,ang,sc,main,jib,flag,t,lean=0){c.save();c.translate(x,y);c.rotate(ang);
+ c.beginPath();c.moveTo(-46*sc,-8*sc);c.lineTo(42*sc,-8*sc);c.lineTo(39*sc,3*sc);c.quadraticCurveTo(-8*sc,11*sc,-40*sc,1*sc);c.closePath();c.fillStyle='#fbfbf7';c.fill();c.strokeStyle='#0b2233';c.lineWidth=1.5;c.stroke();c.fillStyle='#ff5a4e';c.fillRect(-40*sc,-4*sc,79*sc,2.4*sc);
+ c.rotate(lean*R);const mx=-4*sc,top=-100*sc,dk=-8*sc;c.strokeStyle='#0b2233';c.lineWidth=2.2*Math.max(sc,.6);c.beginPath();c.moveTo(mx,dk);c.lineTo(mx,top);c.stroke();c.lineWidth=1;c.beginPath();c.moveTo(-44*sc,dk);c.lineTo(mx,top+6*sc);c.stroke();
+ if(main>0){const hy=lerp(dk-6*sc,top+4*sc,main);c.beginPath();c.moveTo(mx+1,hy);c.quadraticCurveTo(mx+30*sc,lerp(hy,dk,.55),36*sc,dk-6*sc);c.lineTo(mx+1,dk-6*sc);c.closePath();c.fillStyle='rgba(255,255,255,.96)';c.fill();c.strokeStyle='#0b2233';c.lineWidth=1.2;c.stroke()}
+ c.strokeStyle='#0b2233';c.lineWidth=2;c.beginPath();c.moveTo(mx,dk-6*sc);c.lineTo(38*sc,dk-6*sc);c.stroke();
+ if(jib>0){const hx=lerp(-44*sc,mx,.88*jib),hy=lerp(dk,top+6*sc,.88*jib);c.beginPath();c.moveTo(hx,hy);c.lineTo(-41*sc,dk-2*sc);c.quadraticCurveTo(lerp(-30,-12,jib)*sc,dk-4*sc,lerp(-26,-9,jib)*sc,dk-5*sc);c.closePath();c.fillStyle='rgba(255,255,255,.96)';c.fill();c.strokeStyle='#0b2233';c.lineWidth=1.2;c.stroke()}
+ if(flag){const L=Math.abs(flag),d=Math.sign(flag);c.beginPath();c.moveTo(mx,top);for(let i=0;i<=8;i++){const u=i/8;c.lineTo(mx+d*u*L,top+Math.sin(t*9+u*5)*u*3*sc)}for(let i=8;i>=0;i--){const u=i/8;c.lineTo(mx+d*u*L,top+8*sc*(1-u*.4)+Math.sin(t*9+u*5)*u*3*sc)}c.closePath();c.fillStyle='#ff5a4e';c.fill()}
+ c.restore()}
+
+const MODS=[];
+/* ---------- 2. Remonter au vent ---------- */
+MODS.push({id:'louvoyer',name:'Remonter au vent',en:'Beating to windward',touch:true,
+icon:'<path d="M8 21l8-5-8-5 8-5"/><circle cx="12" cy="3" r="1.6"/>',
+lede:"Petit jeu : rejoins la bouée, qui est face au vent. Comme on ne peut pas aller droit dessus, il faut louvoyer, c'est-à-dire remonter en zigzag en virant de bord. Le vent tourne un peu : à toi d'en profiter.",
+hint:"Maintiens ◀ ▶ (ou touche la gauche ou la droite de la scène) pour tourner. Espace ou « Virer » pour virer de bord.",
+controls:`<div class="btns"><button type="button" class="b" id="g-l">◀ Lofer</button><button type="button" class="b" id="g-r">Abattre ▶</button><button type="button" class="b p" id="g-t">Virer de bord</button></div>
+<label class="chk"><input type="checkbox" id="g-lay" checked> Montrer les lay-lines (routes directes vers la bouée)</label>
+<label class="chk"><input type="checkbox" id="g-osc" checked> Le vent tourne (adonnantes et refusantes)</label>
+<div class="btns"><button type="button" class="b" id="g-n">Recommencer</button></div>`,
+learn:["Pour atteindre un point au vent, on tire des bords au près, en zigzag, en virant de bord.","Lofer, c'est se rapprocher du vent. Abattre, c'est s'en éloigner.","Le vent n'est jamais fixe. Une rotation qui permet de mieux remonter est une adonnante, l'inverse une refusante : on vire de bord dans les refusantes.","Les lay-lines sont les routes au près qui mènent pile à la bouée : les dépasser, c'est faire du chemin pour rien."],
+quiz:[["Tu tournes le bateau pour te rapprocher du vent. Tu…",["abats","loffes","empannes"],1,"Lofer, c'est remonter vers le vent ; abattre, c'est s'en écarter."],
+["Le vent tourne et t'oblige à abattre pour garder ta vitesse au près. C'est…",["une adonnante","une refusante","une risée"],1,"Le vent « refuse » : il te fait moins bien remonter. C'est souvent le bon moment pour virer."],
+["Tu as dépassé la lay-line avant de virer. Résultat ?",["tu arrives plus vite","tu as fait de la route pour rien","ça ne change rien"],1,"Au-delà de la lay-line, tu devras abattre pour rejoindre la bouée : la distance en plus est perdue."]],
+init(s,P){const reset=()=>Object.assign(s,{x:50,y:138,h:42,v:0,t:0,tacks:0,turn:0,rem:0,dir:0,wake:[],wt:0,started:false,done:false,wind:0});reset();s.ps=mkStreaks(110);s.lay=true;s.osc=true;
+ try{s.best=+localStorage.getItem('voile-louvoyage-best')||0}catch(e){s.best=0}
+ const hold=(id,d)=>{const b=P.querySelector(id);b.addEventListener('pointerdown',e=>{e.preventDefault();s.turn=d;s.started=true;b.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>b.addEventListener(ev,()=>{if(s.turn===d)s.turn=0}));b.addEventListener('click',e=>{if(e.detail===0){s.started=true;s.h=norm(s.h+d*8)}})};
+ hold('#g-l',-1);hold('#g-r',1);P.querySelector('#g-t').onclick=()=>this.tack(s);P.querySelector('#g-n').onclick=reset;
+ P.querySelector('#g-lay').onchange=e=>{s.lay=e.target.checked};P.querySelector('#g-osc').onchange=e=>{s.osc=e.target.checked};s.P=P},
+tack(s){if(s.rem>0||s.done)return;s.started=true;const twa=norm(s.wind-s.h);if(Math.abs(twa)<=90){s.dir=Math.sign(twa)||1;s.rem=2*Math.abs(twa)}else{s.dir=-(Math.sign(twa)||1);s.rem=2*(180-Math.abs(twa))}s.tacks++},
+key(s,e,down){if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const d=e.key==='ArrowLeft'?-1:1;if(down){s.turn=d;s.started=true}else if(s.turn===d)s.turn=0;return true}if(e.key===' '||e.key==='ArrowUp'){if(down&&!e.repeat)this.tack(s);return true}},
+pointer(s,type,x,y,W){if(type==='down'){s.turn=x<W/2?-1:1;s.started=true;s.ptr=true}else if(type==='up'&&s.ptr){s.turn=0;s.ptr=false}},
+frame(c,W,H,dt,t,s){
+ if(s.started&&!s.done&&dt>0){s.t+=dt;s.wind=s.osc?10*Math.sin(s.t/7)+5*Math.sin(s.t/2.9):0;
+  if(s.rem>0){const st=Math.min(s.rem,90*dt);s.h+=s.dir*st;s.rem-=st}else s.h+=s.turn*65*dt;s.h=norm(s.h);
+  const twa=norm(s.wind-s.h),tg=polar(twa)*(s.rem>0?.6:1);s.v+=(tg-s.v)*Math.min(1,dt*(tg<s.v?1.2:.55));
+  s.x=clamp(s.x+Math.sin(s.h*R)*s.v*.55*dt,3,97);s.y=clamp(s.y-Math.cos(s.h*R)*s.v*.55*dt,3,147);
+  s.wt+=dt;if(s.wt>.3){s.wt=0;s.wake.push([s.x,s.y]);if(s.wake.length>800)s.wake.shift()}
+  if(Math.hypot(s.x-50,s.y-12)<4.5){s.done=true;if(!s.best||s.t<s.best){s.best=s.t;s.rec=true;try{localStorage.setItem('voile-louvoyage-best',String(s.t))}catch(e){}}else s.rec=false}}
+ seaBg(c,W,H);const w=s.wind;streaks(c,W,H,s.ps,-Math.sin(w*R)*70,Math.cos(w*R)*70,dt);
+ const sc=Math.min(W/100,H/150)*.96,ox=(W-100*sc)/2,oy=(H-150*sc)/2,X=v=>ox+v*sc,Y=v=>oy+v*sc;
+ c.strokeStyle='rgba(255,255,255,.25)';c.setLineDash([4,6]);c.lineWidth=1;c.strokeRect(X(0),Y(0),100*sc,150*sc);
+ const bx=X(50),by=Y(12);
+ if(s.lay){c.strokeStyle='rgba(255,216,74,.75)';c.lineWidth=2;for(const sg of[-1,1]){const b=(w+180+sg*45)*R;c.beginPath();c.moveTo(bx,by);c.lineTo(bx+Math.sin(b)*220*sc,by-Math.cos(b)*220*sc);c.stroke()}}
+ c.setLineDash([]);
+ if(s.wake.length>1){c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=2;c.beginPath();s.wake.forEach((p,i)=>i?c.lineTo(X(p[0]),Y(p[1])):c.moveTo(X(p[0]),Y(p[1])));c.lineTo(X(s.x),Y(s.y));c.stroke()}
+ const br=Math.max(7,2.4*sc);c.fillStyle='#ff7a2f';c.beginPath();c.arc(bx,by,br,0,TAU);c.fill();c.fillStyle='#fff';c.fillRect(bx-br,by-br*.25,br*2,br*.5);c.strokeStyle='#0b2233';c.lineWidth=1.5;c.beginPath();c.arc(bx,by,br,0,TAU);c.stroke();label(c,'Bouée',bx+br+6,by,{size:13});
+ const px=X(s.x),py=Y(s.y),twa=norm(w-s.h);c.beginPath();c.moveTo(px,py);c.arc(px,py,Math.max(34,9*sc),(w-40-90)*R,(w+40-90)*R);c.closePath();c.fillStyle='rgba(255,99,84,.25)';c.fill();
+ boatTop(c,px,py,s.h,Math.max(30,8*sc),twa,t);
+ const ax=34,ay=40;arrow(c,ax+Math.sin(w*R)*18,ay-Math.cos(w*R)*18,ax-Math.sin(w*R)*18,ay+Math.cos(w*R)*18,'#fff',3,11);label(c,`vent ${w>=0?'+':''}${Math.round(w)}°`,ax+26,ay,{size:13});
+ if(!s.started)label(c,'Prêt ? Appuie sur ◀ ▶ ou « Virer » pour partir',W/2,H*.62,{size:Math.min(16,W/26),align:'center'});
+ if(s.done){rr(c,W/2-150,H/2-46,300,92,14);c.fillStyle='rgba(4,30,52,.8)';c.fill();label(c,'Bouée !',W/2,H/2-18,{size:30,align:'center',font:'"Oswald","Arial Narrow",sans-serif',weight:400,col:'#ffd84a'});label(c,`${mmss(s.t)} · ${s.tacks} manœuvres${s.rec?' · record !':''}`,W/2,H/2+18,{size:15,align:'center'})}},
+readout(s,P){const twa=norm(s.wind-s.h),l=twa>0;P.querySelector('#g-l').textContent=l?'◀ Abattre':'◀ Lofer';P.querySelector('#g-r').textContent=l?'Lofer ▶':'Abattre ▶';
+ const msg=s.done?'Bien joué ! Recommence pour battre ton record.':!s.started?'Le bateau attend ton premier ordre.':Math.abs(twa)<35?'<b>Zone morte :</b> le bateau s\'arrête. Abats pour reprendre de la vitesse.':`Tu es au <b>${allure(twa).n.toLowerCase()}</b>, ${amures(twa)}.`;
+ return`<div class="big">${mmss(s.t)}</div><div class="en">temps de course</div><div class="kv"><span>Virements et empannages</span><b>${s.tacks}</b><span>Vitesse</span><b>${fr(s.v,1)} nœuds</b><span>Angle au vent</span><b>${Math.round(Math.abs(twa))}°</b><span>Record</span><b>${s.best?mmss(s.best):'—'}</b></div><p>${msg}</p>`}});
+
+/* ---------- moteur de la page ---------- */
+const $=q=>document.querySelector(q);
+const cv=$('#cv'),ctx=cv.getContext('2d'),stage=$('#stage'),panel=$('#panel');
+let W=0,H=0,dpr=1,cur=null,st={},simT=0,last=0,lastRead=0,prevRead='';
+let paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pb=$('#pause');const setPause=v=>{paused=v;pb.textContent=v?'▶ Animer':'❚❚ Pause'};setPause(paused);pb.onclick=e=>{e.stopPropagation();setPause(!paused)};pb.addEventListener('pointerdown',e=>e.stopPropagation());
+const FMT={h:hhmm,bf:v=>`force ${v}`};
+function quiz(m){const q=$('#quiz');let i=0,ok=0;const show=()=>{if(i>=m.quiz.length){q.innerHTML=`<p class="score">${ok} / ${m.quiz.length}</p><p>${ok===m.quiz.length?'Sans faute, bravo !':'Rejoue avec la scène pour vérifier les réponses.'}</p><button type="button" class="b" id="qz-r">Recommencer le quiz</button>`;q.querySelector('#qz-r').onclick=()=>{i=0;ok=0;show()};return}
+ const[t,ch,ans,ex]=m.quiz[i];q.innerHTML=`<p class="qn">Question ${i+1} sur ${m.quiz.length}</p><p class="qt">${t}</p><div class="ch">${ch.map((x,j)=>`<button type="button" data-j="${j}">${x}</button>`).join('')}</div><p class="fb" aria-live="polite"></p>`;
+ q.querySelectorAll('.ch button').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;q.querySelectorAll('.ch button').forEach(x=>{x.disabled=true;if(+x.dataset.j===ans)x.classList.add('good')});if(j===ans)ok++;else b.classList.add('bad');const fb=q.querySelector('.fb');fb.innerHTML=`<b>${j===ans?'Bien vu !':'Pas tout à fait.'}</b> ${ex}`;const nb=document.createElement('button');nb.type='button';nb.className='b';nb.textContent=i+1<m.quiz.length?'Question suivante':'Voir mon score';nb.onclick=()=>{i++;show()};fb.appendChild(nb);nb.focus({preventScroll:true})})};show()}
+function go(id){const m=MODS.find(x=>x.id===id)||MODS[0];cur=m;st={};prevRead='';
+ panel.innerHTML=`<h2>À toi de jouer</h2><p class="en">${m.en}</p><p class="lede">${m.lede}</p><div>${m.controls}</div><div class="read" id="read" aria-live="off"></div>`;
+ panel.querySelectorAll('input[type=range]').forEach(r=>{const o=panel.querySelector(`output[data-for="${r.id}"]`);r._sync=()=>{if(o)o.textContent=(r.dataset.f?FMT[r.dataset.f](+r.value):r.value)+(r.dataset.u||'')};r.addEventListener('input',r._sync);r._sync()});
+ $('#learn').innerHTML=m.learn.map(x=>`<li>${x}</li>`).join('');$('#hint').textContent=m.hint;stage.setAttribute('aria-label',`Scène animée : ${m.name}`);stage.style.touchAction=m.touch?'none':'pan-y';
+ quiz(m);m.init(st,panel)}
+const ro=new ResizeObserver(()=>{const r=cv.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);st.dirty=true});ro.observe(cv);
+const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointerdown',e=>{if(!cur.pointer)return;cv.setPointerCapture(e.pointerId);cur.pointer(st,'down',...pos(e),W,H)});
+cv.addEventListener('pointermove',e=>{cur.pointer&&cur.pointer(st,'move',...pos(e),W,H)});
+['pointerup','pointercancel'].forEach(ev=>cv.addEventListener(ev,e=>{cur.pointer&&cur.pointer(st,'up',...pos(e),W,H)}));
+stage.addEventListener('keydown',e=>{if(cur.key&&cur.key(st,e,true))e.preventDefault()});
+stage.addEventListener('keyup',e=>{if(cur.key&&cur.key(st,e,false))e.preventDefault()});
+function loop(ts){const raw=Math.min(.05,(ts-last)/1000||0);last=ts;const dt=paused?0:raw;simT+=dt;
+ if(cur&&W>0){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);try{cur.frame(ctx,W,H,dt,simT,st,dpr)}catch(err){console.error(err)}
+  if(ts-lastRead>120){lastRead=ts;const h=cur.readout(st,panel);if(h!==prevRead){prevRead=h;const el=$('#read');if(el)el.innerHTML=h}}}
+ requestAnimationFrame(loop)}
+go('louvoyer');requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
